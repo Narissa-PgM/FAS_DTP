@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Science Technology Partnership | Candidate work sample</title>
+<style>
+:root{--red:#a51c30;--dark:#751426;--ink:#22303a;--muted:#55636e;--line:#d9e0e3;--bg:#f4f6f7;--blue:#416b7d;--green:#35644e;--gold:#9a7037}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Cambria,Georgia,serif}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--dark)}
+:focus-visible{outline:3px solid #286f9c;outline-offset:2px}
+h1,h2,h3,h4,p{margin:0}
+.wrap{max-width:1240px;margin:auto;padding:0 24px}
+.mast{background:#fff;border-top:5px solid var(--red);border-bottom:1px solid var(--line);padding:22px 0 16px}
+.mast .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.eyebrow{font-size:11.5px;letter-spacing:.1em;color:var(--dark);font-weight:700;text-transform:uppercase}
+.mast h1{font-size:clamp(28px,3.2vw,40px);line-height:1.1;margin:4px 0 4px}
+.mast .sub{font-size:16px;color:#33424d}
+.mission{font-size:14px;color:#3d4a54;margin-top:6px;max-width:820px}.mission a{font-size:12px}
+.mast-links{display:flex;gap:6px;flex-wrap:wrap}
+.mast-links a{font-size:13.5px;text-decoration:none;border:1px solid #bcc7cd;border-radius:6px;padding:7px 11px;background:#fff}
+.mast-links a.primary{background:var(--dark);color:#fff;border-color:var(--dark)}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 12px #20304008}
+nav .wrap{display:flex;gap:2px;overflow:auto;padding-top:6px;padding-bottom:6px}
+nav button{border:0;background:none;padding:8px 12px;border-radius:5px;white-space:nowrap;font-size:14px;cursor:pointer}
+nav button:hover,nav button[aria-current=true]{background:#f8eeee;color:var(--dark)}
+main{padding:14px 0 40px}
+section{scroll-margin-top:64px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:14px 0}
+.panel>h2{font-size:25px;line-height:1.2;margin:3px 0 4px}
+.lede{color:var(--muted);max-width:92ch}
+.flag{display:inline-block;background:#fff3e6;border:1px solid #b87e51;color:var(--dark);font-size:11.5px;font-weight:700;letter-spacing:.05em;padding:4px 9px;border-radius:4px;margin:8px 0}
+.source{font-size:12.5px;color:var(--muted);margin-top:8px}
+.grid{display:grid;gap:10px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:#fff;min-width:0}
+.ctx .tile{background:#f8f7f4;border:0;border-left:3px solid #d7c5a7;display:flex;gap:12px;align-items:center;font-size:14px}
+.ctx strong{font-size:26px;color:#594524;white-space:nowrap}
+.kpi{border-top:3px solid var(--blue)}
+.kpi .lab{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kpi strong{display:block;font-size:32px;line-height:1.15;color:var(--dark);font-variant-numeric:tabular-nums}
+.kpi small{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:4px;background:#f1f3f4;border:1px solid var(--line);border-radius:8px;padding:4px;margin:12px 0}
+.tabs button{flex:1;border:0;background:none;border-radius:5px;padding:9px 8px;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--dark);color:#fff}
+.report{border-top:3px solid var(--red);padding-top:14px}
+.report h3{font-size:clamp(21px,2.4vw,28px);line-height:1.2}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.fig{margin:0;border:1px solid #dce2e5;border-radius:9px;background:#fff;padding:10px 12px;min-width:0}
+.fig-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.zoom{font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:5px;background:#f4f6f7;cursor:pointer}
+.fig svg{display:block;width:100%;max-width:440px;height:auto;max-height:170px;margin:6px auto 2px;font-family:Cambria,Georgia,serif}
+.fig figcaption{font-size:12.5px;color:var(--muted)}
+svg .v{font-size:11.5px;font-weight:700;fill:#22303a}svg .a{font-size:10.5px;fill:#55636e}svg .l{font-size:11.5px;fill:#22303a}
+.rbody{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#edf1f3;font-size:12.5px;color:#314754}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow:auto;border:1px solid var(--line);border-radius:8px}
+.call{border-left:4px solid var(--red);border-radius:0 8px 8px 0;background:#faf1f2;padding:12px 14px;margin-top:12px}
+.call .lab{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--dark)}
+.btn{border:1px solid #bcc7cd;border-radius:6px;background:#fff;padding:7px 12px;cursor:pointer;font-size:14px}
+.btn.primary{background:var(--dark);border-color:var(--dark);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.controls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0}
+.controls label{display:block;font-size:12.5px;font-weight:700;background:#f7f9fa;border:1px solid #dce2e4;border-radius:7px;padding:8px 9px}
+.controls input{width:100%;margin-top:4px}
+.controls output{float:right;font-weight:400}
+.bar{display:inline-block;width:70px;height:8px;background:#e6ebee;border-radius:4px;vertical-align:middle;margin-right:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px;border:1px solid}
+.t-ok{color:#35644e;background:#e5efe9;border-color:#b9d3c4}.t-def{color:#7a5a20;background:#faf1e2;border-color:#e2cfa6}.t-gov{color:#416b7d;background:#eaf0f3;border-color:#c3d2da}.t-no{color:#a51c30;background:#faecee;border-color:#e3b7bf}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.steps{margin:6px 0;padding-left:20px;font-size:14.5px}.steps li{margin:4px 0}
+.plan .tile{border-top:3px solid var(--blue)}.plan .tile:nth-child(2){border-top-color:var(--gold)}.plan .tile:nth-child(3){border-top-color:var(--red)}
+.plan h3{font-size:18px;margin:2px 0 4px}
+.cov-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.cov{border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:8px;padding:11px 12px}
+.cov:nth-child(2){border-top-color:var(--red)}.cov:nth-child(3){border-top-color:var(--gold)}
+.cov h3{font-size:16px;margin-bottom:6px}.cov ul{list-style:none;margin:0;padding:0}
+.cov li{display:flex;flex-direction:column;gap:2px;padding:7px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.3}.cov li:first-child{border-top:0}
+.cov li button,.cov li a{align-self:flex-start;border:0;background:none;padding:0;color:#294f60;font-size:13px;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.decide{font-weight:700;margin-top:8px}
+dialog{width:min(820px,calc(100% - 24px));max-height:88vh;border:1px solid var(--line);border-radius:12px;padding:20px 22px;box-shadow:0 20px 80px #192b3d45}
+dialog::backdrop{background:#26333d88}
+dialog svg{display:block;width:100%;max-width:760px;height:auto;margin:auto;font-family:Cambria,Georgia,serif}
+dialog .more{font-size:14.5px}dialog .more p{margin:6px 0}
+footer{padding:12px 0 28px;font-size:13px;color:var(--muted)}
+@media(max-width:980px){.controls{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.cov-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.wrap{padding:0 14px}.panel{padding:16px}.g3,.g2,.figs,.rbody,.split,.cov-grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.ctx .tile{display:block}.tabs button{padding:8px 4px;font-size:14px}}
+@media print{@page{size:letter;margin:.5in}body{background:#fff;font-size:11pt}.mast,nav,footer,.no-print,main>section:not(#reports),#reports>.tabs,#reports>.lede,#reports>h2,#reports>.eyebrow,dialog{display:none!important}.panel{border:0;padding:0;margin:0}.zoom{display:none}.fig{break-inside:avoid}.fig svg{max-height:125pt}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<style id="nf-css">html,body{scroll-behavior:auto!important}
+main{transition:opacity .16s ease}
+html.nf-out main{opacity:0}
+@media(prefers-reduced-motion:reduce){main{transition:none}}
+</style></head>
+<body><script id="nf-js">/* Section changes: quick fade-out, jump, fade-in. Never an animated scroll. */
+(function(){
+'use strict';
+var D=document,H=D.documentElement;
+if(window.__navfade)return;window.__navfade=1;
+var inst=function(o){return o&&typeof o==='object'?Object.assign({},o,{behavior:'instant'}):o};
+var ws=window.scrollTo.bind(window),wb=window.scrollBy.bind(window);
+window.scrollTo=function(a,b){return typeof a==='object'?ws(inst(a)):ws(a,b)};window.scroll=window.scrollTo;
+window.scrollBy=function(a,b){return typeof a==='object'?wb(inst(a)):wb(a,b)};
+var siv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(a){return siv.call(this,typeof a==='object'?inst(a):a)};
+['scrollTo','scroll','scrollBy'].forEach(function(k){var f=Element.prototype[k];if(f)Element.prototype[k]=function(a,b){return typeof a==='object'?f.call(this,inst(a)):f.call(this,a,b)}});
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var main=function(){return D.querySelector('main')};
+function isNav(t){
+ if(t.matches('a.skip,[aria-haspopup="dialog"],[data-info],[data-def],[download],[target]'))return false;
+ if(t.tagName==='A'){var h=t.getAttribute('href')||'';if(h.charAt(0)!=='#'||h.length<2)return false;var g=D.getElementById(decodeURIComponent(h.slice(1)));return !!g&&!g.closest('dialog')}
+ if(t.matches('[onclick*="jump("],[onclick*="openArea("],[onclick^="go("]'))return true;
+ if(t.closest('dialog'))return t.matches('[data-go]:not([data-go*="#"])');
+ if(t.matches('[data-go]'))return t.getAttribute('data-go').indexOf('#')<0;
+ if(t.matches('[data-open^="go:"]'))return true;
+ var m=main();if(m&&m.contains(t))return false;
+ if(t.getAttribute('aria-selected')==='true')return false;
+ return t.matches('[role=tab],.tab,[aria-controls],button[class*="nav"],[class*="nav"] button,button[id*="Nav"]');
+}
+var busy=false;
+window.addEventListener('click',function(e){
+ if(e.__nf||busy||e.defaultPrevented||e.button>0||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ var t=e.target.closest&&e.target.closest('a,button,[role=tab],[data-go],[data-open]');if(!t||!isNav(t))return;
+ var m=main();if(!m||reduce)return;
+ e.preventDefault();e.stopImmediatePropagation();busy=true;H.classList.add('nf-out');
+ setTimeout(function(){var ev=new MouseEvent('click',{bubbles:true,cancelable:true,view:window});ev.__nf=1;t.dispatchEvent(ev);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){H.classList.remove('nf-out');busy=false})})},150);
+ setTimeout(function(){H.classList.remove('nf-out');busy=false},900);
+},true);
+})();
+</script>
+<header class="mast"><div class="wrap">
+<div>
+<p class="eyebrow">Independent candidate work sample · 003807SR</p>
+<h1>Social Science Technology Partnership</h1>
+<p class="sub">FAS Divisional Technology Partner · HUIT · Briefing for divisional leadership</p>
+<p class="mission">Built around the Division’s purpose of “creating and passing on social science knowledge.” <a href="https://socialscience.fas.harvard.edu" target="_blank" rel="noopener">Division of Social Science</a></p>
+</div>
+<div class="mast-links"><a class="primary" href="#reports" onclick="go('reports');return false">Leadership reports</a><a href="sample-leadership-reports.pdf">Report pack (PDF)</a><a href="career-profile.html">Career profile</a><a href="mailto:sawatdee@me.com">sawatdee@me.com</a></div>
+</div></header>
+<nav aria-label="Sections"><div class="wrap">
+<button onclick="go('reports')">Reports</button><button onclick="go('intake')">Intake and priorities</button><button onclick="go('roadmap')">Roadmap and capacity</button><button onclick="go('investments')">Investments</button><button onclick="go('escalations')">Escalations</button><button onclick="go('lifecycle')">Lifecycle and change</button><button onclick="go('enterprise')">Enterprise and shared</button><button onclick="go('plan')">First 90 days</button><button onclick="go('coverage')">Posting coverage</button><button onclick="go('sources')">Sources</button>
+</div></nav>
+<main class="wrap">
+
+<section class="panel ctx no-print" id="context">
+<p class="eyebrow">Published context</p>
+<h2>A new partner role for the Division of Social Science</h2>
+<div class="grid g3" style="margin-top:10px">
+<div class="tile"><strong>10</strong>departments and undergraduate degree programs</div>
+<div class="tile"><strong>~2 dozen</strong>research centers, museums and institutes</div>
+<div class="tile"><strong>Nov–Feb</strong>Divisional Technology Partners in place, November 2026 to February 2027</div>
+</div>
+<p class="source">Division counts from the Division of Social Science “About” page. Timing from the FAS administrative services directory (checked Nov 28, 2026). Everything below this panel is a synthetic scenario. Units are labeled Dept A to Dept J, not real departments.</p>
+</section>
+
+<section class="panel" id="reports">
+<p class="eyebrow">Leadership reporting rhythm</p>
+<h2>What divisional leadership needs to see, and how often</h2>
+<p class="lede">Four sample reports, from the weekly escalation brief to the annual IT investment report the posting asks for. Each opens with the decision it supports.</p>
+<div class="tabs" id="rtabs" role="group" aria-label="Report cadence"></div>
+<article class="report" id="report" aria-live="polite"></article>
+</section>
+
+<section class="panel no-print" id="intake">
+<p class="eyebrow">Responsibilities 1, 2, 3 and 9</p>
+<h2>Intake and prioritization within the budget</h2>
+<p class="lede">Every request is documented once, scored the same way and funded in score order until the envelope is used. Large or cross-divisional items go to FAS IT governance instead of being decided locally. Change the weights or the envelope to see the trade-offs.</p>
+<span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span>
+<div class="controls" id="wctl"></div>
+<div class="split">
+<div class="scroll"><table><thead><tr><th>#</th><th>Request</th><th>Units</th><th>Score</th><th class="n">Cost $K</th><th>Decision</th></tr></thead><tbody id="itable"></tbody></table></div>
+<div>
+<figure class="fig" id="ifig"></figure>
+<div class="call"><p class="lab">Rule set · proposed, not approved</p><p>Funded in score order while the envelope allows. Over $100K, or shared across divisions, goes to FAS IT governance. A request from three or more units is flagged as a shared-solution candidate before anything is bought.</p></div>
+</div>
+</div>
+</section>
+
+<section class="panel no-print" id="roadmap">
+<p class="eyebrow">Responsibility 4</p>
+<h2>Demand planning and the divisional roadmap</h2>
+<p class="lede">One shared view of what is coming, what HUIT capacity it needs, and what has to wait. Edit capacity to test a quarter.</p>
+<span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span>
+<div class="controls" id="cctl"></div>
+<div class="split">
+<figure class="fig" id="cfig"></figure>
+<figure class="fig" id="gfig"></figure>
+</div>
+<p class="source">Hours are planning estimates from request owners and HUIT service teams, validated at intake. A quarter over 100% of capacity triggers a re-sequencing conversation with divisional leadership before work starts.</p>
+</section>
+
+<section class="panel no-print" id="investments">
+<p class="eyebrow">Responsibilities 3, 6 and 9</p>
+<h2>Investment guardrails and impact</h2>
+<p class="lede">The envelope, what is committed, and what is left, by category. The same table feeds the annual IT investment report.</p>
+<span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span>
+<div class="split">
+<figure class="fig" id="wfig"></figure>
+<div class="scroll"><table><thead><tr><th>Category</th><th class="n">Envelope</th><th class="n">Committed</th><th class="n">Left</th><th>Impact measure</th></tr></thead><tbody id="vtable"></tbody></table></div>
+</div>
+</section>
+
+<section class="panel no-print" id="escalations">
+<p class="eyebrow">Responsibilities 8, 10 and 11</p>
+<h2>First escalation point · technology, policy or process</h2>
+<p class="lede">Most stuck requests are not purely technical. The first question is which kind of problem it is, so it reaches the owner who can fix it.</p>
+<span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span>
+<div class="split">
+<figure class="fig" id="tfig"></figure>
+<div class="tile">
+<h3 style="font-size:17px">Service catalog exception check</h3>
+<p class="source" style="margin-top:2px">Limited exceptions only, within published catalog parameters.</p>
+<div class="controls" style="grid-template-columns:1fr 1fr;margin:8px 0">
+<label>Request<select id="xtype"><option value="storage">Extra storage quota</option><option value="sw">Non-standard software</option><option value="admin">Local admin rights</option><option value="access">Access to a restricted system</option></select></label>
+<label>Duration (months)<input id="xdur" type="number" min="1" max="36" value="6"></label>
+<label style="grid-column:1/-1"><input id="xjust" type="checkbox" style="width:auto"> Academic or research need documented</label>
+<label style="grid-column:1/-1"><input id="xsec" type="checkbox" style="width:auto"> Security and data-level review complete</label>
+</div>
+<p class="decide" id="xres" aria-live="polite"></p>
+</div>
+</div>
+<div class="scroll" style="margin-top:12px"><table><thead><tr><th>Sample escalation</th><th>Root cause</th><th>Routed to</th><th class="n">Days open</th><th>Next step</th></tr></thead><tbody id="qtable"></tbody></table></div>
+</section>
+
+<section class="panel no-print" id="lifecycle">
+<p class="eyebrow">Responsibilities 12, 13 and 14</p>
+<h2>Computer lifecycle and change communication</h2>
+<p class="lede">Refresh decisions follow the lifecycle policy, so the forecast is predictable and fair. Change is communicated early, in plain language, with training before go-live.</p>
+<span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span>
+<div class="controls" id="lctl"></div>
+<div class="split">
+<figure class="fig" id="lfig"></figure>
+<div class="tile">
+<h3 style="font-size:17px">Allocation order when funds are short</h3>
+<ol class="steps"><li>Failed or unsupported devices, any role.</li><li>Faculty devices used for teaching this term.</li><li>Shared research and graduate workstation pools.</li><li>Staff devices past the policy cycle.</li><li>Everything else, oldest first.</li></ol>
+<p class="source">Order is a proposal to agree with divisional leadership and HUIT, then publish.</p>
+</div>
+</div>
+<h3 style="font-size:17px;margin-top:14px">Change communication plan · sample OS upgrade</h3>
+<div class="scroll" style="margin-top:6px"><table><thead><tr><th>When</th><th>Who hears</th><th>Message and channel</th></tr></thead><tbody>
+<tr><td>30 days before</td><td>Department administrators, chairs</td><td>What changes, why, and the schedule, by email and the division newsletter</td></tr>
+<tr><td>14 days before</td><td>Faculty, staff, graduate students</td><td>Short how-to and two drop-in training sessions, one recorded</td></tr>
+<tr><td>7 days before</td><td>Everyone affected</td><td>Reminder with a support link and the escalation contact</td></tr>
+<tr><td>Go-live</td><td>Everyone affected</td><td>On-site help in the busiest building for the first two days</td></tr>
+<tr><td>14 days after</td><td>Department administrators</td><td>What worked, open issues, and a one-question feedback check</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="panel no-print" id="enterprise">
+<p class="eyebrow">Responsibilities 5 and 7</p>
+<h2>Representing the Division on enterprise platforms</h2>
+<p class="lede">The Division’s voice on FAS and University-wide systems, and shared solutions before new purchases.</p>
+<span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span>
+<div class="scroll"><table><thead><tr><th>Enterprise area</th><th>Divisional perspective to bring</th><th>How it is gathered</th></tr></thead><tbody>
+<tr><td>Learning management (Canvas)</td><td>Course site templates, large-enrollment section needs</td><td>Term-end check-in with course heads and administrators</td></tr>
+<tr><td>Student information (my.harvard)</td><td>Concentration and advising data that departments use</td><td>Quarterly intake summary</td></tr>
+<tr><td>Research administration (GMAS)</td><td>Proposal and award reporting needs of PIs</td><td>Requests tagged “research” at intake</td></tr>
+<tr><td>Identity and access (HarvardKey)</td><td>Visiting scholar and affiliate access delays</td><td>Escalation log, root cause “policy”</td></tr>
+<tr><td>Research data and computing</td><td>Restricted-data access, storage growth</td><td>Center and lab interviews, storage trends</td></tr>
+</tbody></table></div>
+<h3 style="font-size:17px;margin-top:14px">Shared-solution candidates</h3>
+<div class="grid g3" style="margin-top:6px" id="shared"></div>
+</section>
+
+<section class="panel no-print plan" id="plan">
+<p class="eyebrow">First 90 days</p>
+<h2>Listen, baseline, then a first roadmap</h2>
+<div class="grid g3" style="margin-top:10px">
+<div class="tile"><p class="eyebrow">Days 1 to 30</p><h3>Listen and map</h3><ul class="steps"><li>Meet the divisional dean’s office, each department administrator and center directors.</li><li>Document current needs and the top pain points per unit.</li><li>Learn HUIT governance, catalog and lifecycle policies.</li></ul></div>
+<div class="tile"><p class="eyebrow">Days 31 to 60</p><h3>Baseline and intake</h3><ul class="steps"><li>Open one intake form and one shared request log.</li><li>Score the existing backlog with leadership-agreed weights.</li><li>Start the weekly escalation brief.</li></ul></div>
+<div class="tile"><p class="eyebrow">Days 61 to 90</p><h3>First roadmap</h3><ul class="steps"><li>Agree the FY roadmap and envelope with leadership.</li><li>Publish the refresh plan for the year.</li><li>Name two shared-solution pilots with FAS counterparts.</li></ul></div>
+</div>
+</section>
+
+<section class="panel no-print" id="coverage">
+<p class="eyebrow">Posting 003807SR · responsibility map</p>
+<h2>Every part of the posting, and where to see it</h2>
+<div class="cov-grid" id="covgrid"></div>
+</section>
+
+<section class="panel no-print" id="sources">
+<p class="eyebrow">Evidence before claims</p>
+<h2>Sources and assumptions</h2>
+<ul class="steps">
+<li><a href="https://careers.harvard.edu/job/fas-divisional-technology-partner-social-science-division-in-cambridge-ma-united-states-jid-2144" target="_blank" rel="noopener">FAS Divisional Technology Partner, Social Science Division, 003807SR</a></li>
+<li><a href="https://www.fas.harvard.edu/navigating-fas-administrative-services" target="_blank" rel="noopener">Navigating FAS Administrative Services</a> · accessed Nov 28, 2026</li>
+<li><a href="https://socialscience.fas.harvard.edu/about-division-social-science" target="_blank" rel="noopener">About the Division of Social Science</a></li>
+<li><a href="https://socialscience.fas.harvard.edu/about-division-social-science/departments-centers" target="_blank" rel="noopener">Division departments and centers</a></li>
+</ul>
+<p class="source">All requests, costs, hours, escalations and devices are synthetic and illustrative. Thresholds and rules are proposals, not HUIT or FAS policy. No internal data or system access was used.</p>
+</section>
+</main>
+<footer class="wrap">Independent candidate work sample · FAS Divisional Technology Partner, Social Science Division · 003807SR · not an official Harvard system</footer>
+<dialog id="zd" aria-labelledby="zt"><div class="row" style="justify-content:space-between"><h2 id="zt" style="font-size:20px"></h2><button class="btn" onclick="document.getElementById('zd').close()">Close</button></div><span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span><div id="zb"></div></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const B='#416b7d',R='#a51c30',G='#9a7037',GR='#35644e',M='#55636e',L='#d9e0e3';
+const k$=n=>'$'+Math.round(n).toLocaleString()+'K';
+function go(id){const el=$(id);if(!el)return;let p=el.parentElement;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}el.scrollIntoView({block:'start'})}
+function fig(title,svg,cap,more){return `<div class="fig-h"><b>${title}</b><button type="button" class="zoom no-print" aria-haspopup="dialog">Enlarge</button></div>${svg}<figcaption>${cap}</figcaption><template>${more||''}</template>`}
+function figWrap(title,svg,cap,more){return `<figure class="fig">${fig(title,svg,cap,more)}</figure>`}
+/* ---------- chart helpers ---------- */
+function hbars(rows,{max,unit='',w=440,x0=150,color=B,ref}={}){const rh=26,H=rows.length*rh+(ref?26:12),mx=max||Math.max(...rows.map(r=>r[1]),ref?ref.v:0),ww=w-x0-78,x=v=>x0+v/mx*ww;
+ return `<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="${rows.map(r=>r[0]+' '+r[1]+unit).join(', ')}">`+rows.map((r,i)=>{const y=6+i*rh,c=r[2]||color;return `<text x="${x0-8}" y="${y+13}" text-anchor="end" class="l">${r[0]}</text><rect x="${x0}" y="${y}" width="${Math.max(2,x(r[1])-x0)}" height="17" rx="3" fill="${c}"><title>${r[0]}: ${r[1]}${unit}</title></rect><text x="${x(r[1])+5}" y="${y+13}" class="v">${r[3]||r[1]+unit}</text>`}).join('')+(ref?`<line x1="${x(ref.v)}" x2="${x(ref.v)}" y1="2" y2="${H-18}" stroke="${G}" stroke-width="2"/><text x="${x(ref.v)}" y="${H-4}" text-anchor="middle" class="a" fill="${G}">${ref.label}</text>`:'')+'</svg>';}
+function waterfall(steps,{w=440,unit='K'}={}){/* steps: [label,value,type] type: total|down|up */let run=0;const pts=steps.map(([l,v,t])=>{let lo,hi;if(t==='total'){lo=0;hi=v;run=v}else if(t==='down'){hi=run;run-=v;lo=run}else{lo=run;run+=v;hi=run}return {l,v,t,lo,hi}});const top=Math.max(...pts.map(p=>p.hi)),H=170,y=v=>18+(1-v/top)*112,bw=Math.min(70,(w-40)/steps.length-18),gap=(w-40-bw*steps.length)/(steps.length-1||1);
+ return `<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="${steps.map(s=>s[0]+' '+s[1]).join(', ')}"><line x1="20" x2="${w-10}" y1="${y(0)}" y2="${y(0)}" stroke="${L}"/>`+pts.map((p,i)=>{const x=20+i*(bw+gap),c=p.t==='total'?(i===0?'#8aa3af':'#2b4552'):p.t==='down'?R:B;const lab=(p.t==='down'?'−':p.t==='up'?'+':'')+'$'+p.v+unit;return `<rect x="${x}" y="${y(p.hi)}" width="${bw}" height="${Math.max(2,y(p.lo)-y(p.hi))}" rx="3" fill="${c}"><title>${p.l}: ${lab}</title></rect><text x="${x+bw/2}" y="${y(p.hi)-5}" text-anchor="middle" class="v">${lab}</text><text x="${x+bw/2}" y="${H-10}" text-anchor="middle" class="a">${p.l}</text>`}).join('')+'</svg>';}
+function slope(a,b,la,lb,fmt=v=>v,note=''){const w=440,H=140,x1=120,x2=320,mn=Math.min(a,b)*.85,mx=Math.max(a,b)*1.05,y=v=>110-(v-mn)/(mx-mn)*84;
+ return `<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="${la} ${fmt(a)}, ${lb} ${fmt(b)}"><line x1="${x1}" x2="${x2}" y1="${y(a)}" y2="${y(b)}" stroke="${B}" stroke-width="2.5"/><circle cx="${x1}" cy="${y(a)}" r="5" fill="#8aa3af"/><circle cx="${x2}" cy="${y(b)}" r="5" fill="${B}"/><text x="${x1-10}" y="${y(a)+4}" text-anchor="end" class="v">${fmt(a)}</text><text x="${x2+10}" y="${y(b)+4}" class="v">${fmt(b)}</text><text x="${x1}" y="${H-6}" text-anchor="middle" class="a">${la}</text><text x="${x2}" y="${H-6}" text-anchor="middle" class="a">${lb}</text><text x="${(x1+x2)/2}" y="16" text-anchor="middle" class="a">${note}</text></svg>`;}
+function demandCap(qs,cap){const w=440,H=170,x0=40,ww=w-x0-20,mx=Math.max(...qs.map(q=>q[1]),...cap)*1.12,y=v=>14+(1-v/mx)*118,bw=ww/qs.length*.5;
+ return `<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="Demand vs capacity hours by quarter">`+[0,.5,1].map(t=>`<line x1="${x0}" x2="${w-10}" y1="${y(mx*t/1.12)}" y2="${y(mx*t/1.12)}" stroke="${L}"/><text x="${x0-4}" y="${y(mx*t/1.12)+4}" text-anchor="end" class="a">${Math.round(mx*t/1.12)}</text>`).join('')+qs.map((q,i)=>{const cx=x0+ww/qs.length*(i+.5),over=q[1]>cap[i];return `<rect x="${cx-bw/2}" y="${y(q[1])}" width="${bw}" height="${y(0)-y(q[1])}" rx="3" fill="${over?R:B}"><title>${q[0]}: demand ${q[1]} h vs capacity ${cap[i]} h</title></rect><line x1="${cx-bw/2-8}" x2="${cx+bw/2+8}" y1="${y(cap[i])}" y2="${y(cap[i])}" stroke="${G}" stroke-width="2.5"/><text x="${cx}" y="${y(Math.max(q[1],cap[i]))-6}" text-anchor="middle" class="v">${Math.round(q[1]/cap[i]*100)}%</text><text x="${cx}" y="${H-6}" text-anchor="middle" class="a">${q[0]}</text>`}).join('')+'</svg>';}
+/* ---------- reports ---------- */
+const RPT=[
+{n:'Weekly',t:'Escalation and service brief',p:'16–20 November 2026',k:[['Escalations opened','14','10 resolved this week'],['Median first response','3.5 h','Proposed target 4 h'],['Open over 5 days','2','Both waiting on a policy owner']],
+ f:()=>figWrap('Escalations by root cause',hbars([['Technology',6,B],['Business process',5,G],['Policy',3,R]],{unit:''}),'Technology goes to HUIT service owners, process to the department, policy to the FAS owner.','<p>Root cause is set at triage and checked at closure. A rising share of policy or process causes means a training or policy fix will help more than another ticket.</p>')+figWrap('Days open · unresolved items',hbars([['Affiliate access',8,R],['Shared drive quota',6,R],['Lab printer driver',3,B],['Canvas roster sync',2,B]],{unit:' d',ref:{v:5,label:'5-day review'}}),'Two items passed the 5-day review line.','<p>Items over five days are reviewed with the owner and named in the weekly brief until closed.</p>'),
+ rows:[['What changed','Fourteen escalations, ten resolved. Response stayed inside the proposed 4-hour target.'],['Watch','Two policy items are waiting on an owner outside HUIT.'],['Pattern','Five process issues came from one onboarding step. A short job aid may remove them.']],
+ act:'Ask the policy owner for a decision date on affiliate access, and publish the onboarding job aid.'},
+{n:'Monthly',t:'Intake and portfolio report',p:'October 2026',k:[['New requests','23','From 8 of 10 units'],['Triaged within 5 days','87%','20 of 23'],['Approved within envelope','6','$84K committed']],
+ f:()=>figWrap('Intake funnel',hbars([['Submitted',23],['Triaged',20],['Scored',15],['Approved',6,GR],['Deferred',9,G]]),'Most deferrals are lower-scoring, not rejected.','<p>Deferred requests stay in the log and are re-scored next quarter. Requesters hear the reason and the next review date.</p>')+figWrap('FY envelope committed',hbars([['Committed',312,B,'$312K'],['Remaining',138,'#b9c9d0','$138K']],{max:450,unit:'K',ref:{v:150,label:'33% of year elapsed'}}),'$312K of $450K committed, mostly multi-year licenses.','<p>Commitments run ahead of the calendar because annual licenses are paid up front. The pace line is a reminder, not a limit.</p>'),
+ rows:[['Demand','Twenty-three requests, the highest month this year, driven by start-of-term needs.'],['Decisions','Six funded in score order. Two large items routed to FAS IT governance.'],['Shared','Three units asked for survey tools. Treated as one shared solution.']],
+ act:'Approve the shared survey-platform consolidation instead of three separate purchases.'},
+{n:'Quarterly',t:'Roadmap and capacity review',p:'Q1 FY27 · July–September 2026',k:[['Roadmap items on track','9 of 12','2 at risk, 1 late'],['Demand vs capacity','112%','1,180 h vs 1,050 h'],['Shared solutions adopted','2','With FAS counterparts']],
+ f:()=>figWrap('Demand vs capacity by quarter',demandCap([['Q1',1180],['Q2',980],['Q3',1120],['Q4',860]],[1050,1050,1050,1050]),'Q1 and Q3 run over capacity. Re-sequence before they start.','<p>Bars are requested hours. The gold line is HUIT capacity committed to the Division. Percentages above 100% need a sequencing decision.</p>')+figWrap('Roadmap status',hbars([['On track',9,GR],['At risk',2,G],['Late',1,R]]),'One late item is waiting on a vendor contract.','<p>At-risk items have a named owner and a recovery date in the quarterly review.</p>'),
+ rows:[['Capacity','Demand ran 12% over capacity. Two lower-scoring items moved to Q2.'],['Roadmap','Nine of twelve on track. The late item depends on a vendor contract.'],['Shared','Two shared solutions adopted with another division, avoiding duplicate spend.']],
+ act:'Agree Q3 sequencing now. Move one research-storage item to Q4 or add contractor hours.'},
+{n:'Annual',t:'Divisional IT investment and impact report',p:'FY2026 · illustrative',k:[['Invested','$1.12M','18 initiatives'],['Faster resolution','4.1 → 2.6 d','Median days to resolve'],['Refresh on policy','92%','230 of 250 devices']],
+ f:()=>figWrap('Investment by category',hbars([['Research data and computing',410,B,'$410K'],['Teaching and learning tech',260,B,'$260K'],['Administrative systems',220,B,'$220K'],['End-user devices',180,B,'$180K'],['Security and compliance',50,B,'$50K']],{x0:190}),'Research data and computing took the largest share.','<p>Totals $1,120K across 18 initiatives. Each initiative carries one impact measure, reported here.</p>')+figWrap('Median days to resolve escalations',slope(4.1,2.6,'FY2025','FY2026',v=>v.toFixed(1)+' d','−37%'),'Faster resolution, with triage by root cause.','<p>Improvement is shown, not attributed. Volume and mix also changed, so the report states both.</p>'),
+ rows:[['Where it went','Research data and computing, teaching technology and administrative systems took 80%.'],['What it changed','Faster resolution, fewer duplicate licenses, and refresh back on policy for 92% of devices.'],['Next year','Restricted-data access and course-site templates lead the draft roadmap.']],
+ act:'Approve the FY27 envelope and the two priority themes for the draft roadmap.'}];
+let ri=1;
+function renderTabs(){ $('rtabs').innerHTML=RPT.map((r,i)=>`<button type="button" aria-pressed="${i===ri}" data-r="${i}">${r.n}</button>`).join('')}
+function renderReport(){const r=RPT[ri];$('report').innerHTML=`<p class="eyebrow">Social Science · Prepared for divisional leadership</p><h3>${r.t}</h3><p class="source" style="margin-top:2px">${r.p} · fictional sample</p><span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span><div class="grid g3">${r.k.map(k=>`<div class="tile kpi"><span class="lab">${k[0]}</span><strong>${k[1]}</strong><small>${k[2]}</small></div>`).join('')}</div><div class="figs">${r.f()}</div><div class="scroll"><table><tbody>${r.rows.map(x=>`<tr><th style="width:24%">${x[0]}</th><td>${x[1]}</td></tr>`).join('')}</tbody></table></div><div class="call"><p class="lab">Decision requested · proposed, not approved</p><p><strong>${r.act}</strong></p></div><div class="row no-print" style="margin-top:10px"><button class="btn primary" onclick="window.print()">Print this report</button></div>`}
+/* ---------- intake ---------- */
+const CR=[['Academic impact',30],['Users served',20],['Risk reduction',20],['Fits FAS and HUIT standards',15],['Low effort',15]];
+const REQ=[['Survey platform consolidation','B, D, F',[4,4,3,5,4],18],['Research data storage expansion','Center 2',[5,3,4,4,2],95],['Behavioral lab computer refresh','E',[4,2,4,4,3],60],['Course sites to standard templates','A, C, G, H',[4,5,2,5,4],25],['Secure enclave for restricted data','B, Center 1',[5,2,5,4,1],120],['Department scheduling tool','C',[2,3,2,3,3],40],['Graduate workstation pool','D, J',[4,3,2,4,3],35],['Seminar room AV upgrade','F',[2,3,1,3,3],55],['Qualitative analysis licenses','A, E, I',[4,3,2,4,5],22],['Faculty web profile template','All',[3,4,1,5,5],15]];
+let W=CR.map(c=>c[1]),ENV=300;
+function scoreOf(r){const tw=W.reduce((a,b)=>a+b,0)||1;return Math.round(r[2].reduce((a,v,i)=>a+v*W[i],0)/tw*20)}
+function renderIntake(){const rows=REQ.map((r,i)=>({i,n:r[0],u:r[1],s:scoreOf(r),c:r[3],shared:r[1].split(',').length>=3||r[1]==='All'})).sort((a,b)=>b.s-a.s);let left=ENV,cum=0,path=[];rows.forEach(r=>{if(r.c>100){r.d=['Governance review','t-gov']}else if(r.c<=left){r.d=['Funded','t-ok'];left-=r.c;cum+=r.c}else r.d=['Deferred','t-def'];path.push([r.n,cum])});
+ $('itable').innerHTML=rows.map((r,k)=>`<tr><td>${k+1}</td><td>${r.n}${r.shared?' <span class="tag t-gov" title="Requested by three or more units">shared</span>':''}</td><td>${r.u}</td><td><span class="bar"><i style="width:${r.s}%"></i></span>${r.s}</td><td class="n">${r.c}</td><td><span class="tag ${r.d[1]}">${r.d[0]}</span></td></tr>`).join('');
+ const funded=rows.filter(r=>r.d[0]==='Funded'),fsum=funded.reduce((a,r)=>a+r.c,0);
+ const w=440,H=170,x0=36,ww=w-x0-16,mx=Math.max(ENV,fsum)*1.1,y=v=>14+(1-v/mx)*120,x=i=>x0+(i+.5)*ww/rows.length;let c=0;
+ const svg=`<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="Cumulative funded cost against the envelope"><line x1="${x0}" x2="${w-8}" y1="${y(0)}" y2="${y(0)}" stroke="${L}"/><line x1="${x0}" x2="${w-8}" y1="${y(ENV)}" y2="${y(ENV)}" stroke="${G}" stroke-width="2"/><text x="${x0+4}" y="${y(ENV)-5}" class="a" fill="${G}">Envelope ${k$(ENV)}</text>`+rows.map((r,i)=>{const prev=c;if(r.d[0]==='Funded')c+=r.c;const col=r.d[0]==='Funded'?B:r.d[0]==='Deferred'?'#d8c39b':'#b9c9d0';const h=r.d[0]==='Funded'?y(prev)-y(c):y(0)-y(r.c);const yy=r.d[0]==='Funded'?y(c):y(r.c);return `<rect x="${x(i)-9}" y="${yy}" width="18" height="${Math.max(2,h)}" rx="2" fill="${col}"><title>${r.n}: ${k$(r.c)} · ${r.d[0]}</title></rect><text x="${x(i)}" y="${H-6}" text-anchor="middle" class="a">${i+1}</text>`}).join('')+'</svg>';
+ $('ifig').innerHTML=fig('Funded cost against the envelope',svg,`${funded.length} funded · ${k$(fsum)} of ${k$(ENV)} · ${rows.filter(r=>r.d[0]==='Deferred').length} deferred · ${rows.filter(r=>r.d[0]==='Governance review').length} to governance`,'<p>Blue bars stack funded items in score order. Tan bars are deferred items at their own cost. Grey bars go to governance. Numbers match the rank in the table.</p>')}
+function intakeControls(){ $('wctl').innerHTML=CR.map((c,i)=>`<label>${c[0]} <output id="wo${i}">${W[i]}</output><input type="range" min="0" max="40" step="5" value="${W[i]}" data-w="${i}" aria-label="${c[0]} weight"></label>`).join('')+`<label>Envelope $K <output id="eo">${ENV}</output><input type="range" min="100" max="450" step="10" value="${ENV}" id="env" aria-label="Envelope in thousands"></label>`}
+/* ---------- roadmap ---------- */
+let CAP=[1050,1050,1050,1050];const DEM=[['Q1',1180],['Q2',980],['Q3',1120],['Q4',860]];
+const ROAD=[['Survey platform consolidation',0,1,'ok'],['Course site templates',0,2,'ok'],['Qualitative licenses',1,1,'ok'],['Graduate workstation pool',1,2,'risk'],['Research storage expansion',2,2,'risk'],['Secure enclave (governance)',2,2,'late'],['Lab computer refresh',3,1,'ok']];
+function renderRoadmap(){$('cctl').innerHTML=DEM.map((q,i)=>`<label>${q[0]} capacity h <output id="co${i}">${CAP[i]}</output><input type="range" min="600" max="1400" step="50" value="${CAP[i]}" data-c="${i}" aria-label="${q[0]} capacity hours"></label>`).join('');
+ drawRoad()}
+function drawRoad(){$('cfig').innerHTML=fig('Demand vs HUIT capacity',demandCap(DEM,CAP),DEM.map((q,i)=>`${q[0]} ${Math.round(q[1]/CAP[i]*100)}%`).join(' · '),'<p>Demand comes from scored and approved requests plus run work. Over 100% means something moves, or contractor hours are approved.</p>');
+ const w=440,rh=20,H=ROAD.length*rh+30,x0=170,ww=w-x0-10,qw=ww/4,col={ok:GR,risk:G,late:R};
+ const svg=`<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="Roadmap timeline by quarter">`+['Q1','Q2','Q3','Q4'].map((q,i)=>`<text x="${x0+qw*(i+.5)}" y="12" text-anchor="middle" class="a">${q}</text><line x1="${x0+qw*i}" x2="${x0+qw*i}" y1="16" y2="${H-4}" stroke="${L}"/>`).join('')+ROAD.map((r,i)=>`<text x="${x0-6}" y="${30+i*rh}" text-anchor="end" class="l">${r[0]}</text><rect x="${x0+qw*r[1]+3}" y="${19+i*rh}" width="${qw*r[2]-6}" height="13" rx="3" fill="${col[r[3]]}"><title>${r[0]}: ${r[3]==='ok'?'on track':r[3]==='risk'?'at risk':'late'}</title></rect>`).join('')+'</svg>';
+ $('gfig').innerHTML=fig('Roadmap · FY27',svg,'Green on track, gold at risk, red late.','<p>Each bar has an owner and a review date. The same view is shared with department administrators so everyone sees the same plan.</p>')}
+/* ---------- investments ---------- */
+const CAT=[['Research data and computing',150,118,'Restricted-data requests served within 10 days'],['Teaching and learning technology',90,64,'Course sites on standard templates'],['Administrative systems',80,61,'Hours returned to department staff'],['End-user devices',100,58,'Share of devices within lifecycle policy'],['Security and compliance',30,11,'Open findings closed']];
+function renderInvest(){const env=CAT.reduce((a,c)=>a+c[1],0),com=CAT.reduce((a,c)=>a+c[2],0);
+ $('wfig').innerHTML=fig('FY envelope · committed · left',waterfall([['Envelope',env,'total'],...CAT.map(c=>[c[0].split(' ')[0],c[2],'down']),['Left',env-com,'total']]),`$${com}K of $${env}K committed, $${env-com}K left for the rest of the year.`,'<p>Red steps are commitments by category. The last bar is what remains for new requests this fiscal year.</p>');
+ $('vtable').innerHTML=CAT.map(c=>`<tr><td>${c[0]}</td><td class="n">$${c[1]}K</td><td class="n">$${c[2]}K</td><td class="n">$${c[1]-c[2]}K</td><td>${c[3]}</td></tr>`).join('')+`<tr><th>Total</th><th class="n">$${env}K</th><th class="n">$${com}K</th><th class="n">$${env-com}K</th><th></th></tr>`}
+/* ---------- escalations ---------- */
+function renderTriage(){const w=440,H=176;const box=(x,y,t,s,c)=>`<rect x="${x}" y="${y}" width="128" height="46" rx="6" fill="#fff" stroke="${c}" stroke-width="2"/><text x="${x+64}" y="${y+19}" text-anchor="middle" class="v">${t}</text><text x="${x+64}" y="${y+35}" text-anchor="middle" class="a">${s}</text>`;
+ const svg=`<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="Triage: technology to HUIT service owner, policy to FAS policy owner, process to department owner"><rect x="150" y="6" width="140" height="40" rx="6" fill="#2b4552"/><text x="220" y="24" text-anchor="middle" class="v" fill="#fff" style="fill:#fff">Escalation in</text><text x="220" y="38" text-anchor="middle" class="a" style="fill:#e5edf0">What kind of problem?</text><path d="M220 46V64H78V82M220 64V82M220 64H362V82" fill="none" stroke="${M}" stroke-width="1.5"/>`+box(14,84,'Technology','HUIT service owner',B)+box(156,84,'Policy','FAS policy owner',R)+box(298,84,'Business process','Department owner',G)+`<text x="220" y="160" text-anchor="middle" class="a">First response within 4 hours · review at 5 days · close with root cause</text></svg>`;
+ $('tfig').innerHTML=fig('Triage route',svg,'Each escalation is tagged by root cause at triage.','<p>The partner stays the single contact for the requester until closure, even when the fix sits with another owner.</p>');
+ const Q=[['Affiliate cannot reach shared drive','Policy','FAS policy owner',8,'Decision date requested'],['Shared drive over quota','Technology','HUIT storage',6,'Exception check below'],['New staff missing course roles','Business process','Department administrator',4,'Add step to onboarding checklist'],['Lab printer driver failing','Technology','HUIT end-user services',3,'Patch scheduled'],['Canvas roster not syncing','Technology','HUIT academic technology',2,'Vendor ticket open']];
+ $('qtable').innerHTML=Q.map(q=>`<tr><td>${q[0]}</td><td>${q[1]}</td><td>${q[2]}</td><td class="n" style="${q[3]>5?'color:#a51c30;font-weight:700':''}">${q[3]}</td><td>${q[4]}</td></tr>`).join('')}
+function exceptionCheck(){const t=$('xtype').value,d=Math.max(1,Math.min(36,+$('xdur').value||1)),j=$('xjust').checked,s=$('xsec').checked;let r;
+ if(t==='access')r=['Restricted-system access goes to HUIT and the data owner. It is not a local exception.','t-gov'];
+ else if(!j)r=['Document the academic or research need first.','t-def'];
+ else if((t==='admin'||t==='sw')&&!s)r=['Security review is required for this request type.','t-def'];
+ else if(d>12)r=['Exceptions over 12 months need HUIT service-owner approval.','t-gov'];
+ else r=[`Limited exception for ${d} month${d>1?'s':''}, logged with a review date.`,'t-ok'];
+ $('xres').innerHTML=`<span class="tag ${r[1]}">${r[1]==='t-ok'?'Approve':r[1]==='t-gov'?'Route':'Hold'}</span> ${r[0]}`}
+/* ---------- lifecycle ---------- */
+const INV=[['FY22',18],['FY23',52],['FY24',44],['FY25',39],['FY26',47],['FY27',50]];let CYC=4,UNIT=1.6;
+function renderLifecycle(){$('lctl').innerHTML=`<label>Refresh cycle, years <output id="yo">${CYC}</output><input type="range" min="3" max="6" step="1" value="${CYC}" id="cyc" aria-label="Refresh cycle years"></label><label>Cost per device $K <output id="uo">${UNIT.toFixed(1)}</output><input type="range" min="1" max="3" step="0.1" value="${UNIT}" id="unit" aria-label="Cost per device"></label>`;drawLife()}
+function drawLife(){const due=[2027,2028,2029,2030].map(fy=>{const n=INV.filter(([y])=>+('20'+y.slice(2))+CYC===fy).reduce((a,b)=>a+b[1],0)+(fy===2027?INV.filter(([y])=>+('20'+y.slice(2))+CYC<2027).reduce((a,b)=>a+b[1],0):0);return ['FY'+String(fy).slice(2),n]});
+ $('lfig').innerHTML=fig('Devices due for refresh, by fiscal year',hbars(due.map(d=>[d[0],d[1],d[1]>60?R:B,`${d[1]} · $${Math.round(d[1]*UNIT)}K`]),{x0:60}),`${CYC}-year cycle · ${due.reduce((a,d)=>a+d[1],0)} devices · $${Math.round(due.reduce((a,d)=>a+d[1],0)*UNIT)}K over four years`,'<p>Purchase-year counts are synthetic, 250 devices in scope. FY27 also includes devices already past the cycle. Years over 60 devices are flagged for phased purchasing.</p>')}
+/* ---------- enterprise shared ---------- */
+function renderShared(){$('shared').innerHTML=[['Survey platforms','3 units ask','One FAS agreement instead of three licenses'],['Qualitative analysis software','3 units ask','Shared license pool, managed centrally'],['Restricted-data access','2 centers ask','Common enclave pattern with other divisions']].map(s=>`<div class="tile"><b>${s[0]}</b><p class="source" style="margin:2px 0 4px">${s[1]}</p><p style="font-size:14px">${s[2]}</p></div>`).join('')}
+/* ---------- coverage ---------- */
+const COV=[['Job-specific responsibilities',[['Document local technology needs and feedback','First 90 days','plan'],['Manage IT investment request intake','Intake','intake'],['Align investments with priorities, within guardrails and budget','Intake','intake'],['Demand planning, roadmap, capacity and trade-offs','Roadmap','roadmap'],['Shared solutions with FAS counterparts','Shared candidates','enterprise'],['Annual report of IT investments and impact','Annual report','reports:3'],['Represent the Division on enterprise platforms','Enterprise','enterprise']]],
+['Job-specific responsibilities, continued',[['First escalation point and triage','Escalations','escalations'],['Prioritize unit needs within the resource budget','Intake','intake'],['Technology, policy or process diagnosis and routing','Triage route','escalations'],['Limited service catalog exceptions','Exception check','escalations'],['Computer refresh and allocation within policy','Lifecycle','lifecycle'],['Communicate IT change initiatives','Change plan','lifecycle'],['Consensus, guidance and training','Change plan','lifecycle']]],
+['Qualifications',[['Stakeholders at all levels','Leadership reports','reports'],['Strategic initiative and portfolio management','Roadmap','roadmap'],['Executive communication','Report pack','reports'],['Negotiation and influence','Intake rule set','intake'],['FAS, Harvard or complex higher education','Career profile','cp:qualifications'],['Financial stewardship and resource allocation','Investments','investments'],['Organizational change leadership','Change plan','lifecycle']]]];
+function renderCoverage(){$('covgrid').innerHTML=COV.map(([h,items])=>`<div class="cov"><h3>${h}</h3><ul>${items.map(([a,b,t])=>`<li><span>${a}</span>${t.startsWith('cp:')?`<a href="career-profile.html#${t.slice(3)}">${b}</a>`:t.startsWith('reports:')?`<button type="button" onclick="go('reports');setReport(${t.split(':')[1]})">${b}</button>`:`<button type="button" onclick="go('${t}')">${b}</button>`}</li>`).join('')}</ul></div>`).join('')}
+function setReport(i){ri=i;renderTabs();renderReport()}
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.r!==undefined){setReport(+b.dataset.r);return}
+ if(b.classList.contains('zoom')){const f=b.closest('.fig');$('zt').textContent=f.querySelector('.fig-h b').textContent;const z=$('zb');z.innerHTML='';z.appendChild(f.querySelector('svg').cloneNode(true));const c=document.createElement('p');c.className='source';c.textContent=f.querySelector('figcaption').textContent;z.appendChild(c);const m=document.createElement('div');m.className='more';m.appendChild(f.querySelector('template').content.cloneNode(true));z.appendChild(m);$('zd').showModal()}});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.w!==undefined){W[+t.dataset.w]=+t.value;$('wo'+t.dataset.w).textContent=t.value;renderIntake()}
+ else if(t.id==='env'){ENV=+t.value;$('eo').textContent=t.value;renderIntake()}
+ else if(t.dataset.c!==undefined){CAP[+t.dataset.c]=+t.value;$('co'+t.dataset.c).textContent=t.value;drawRoad()}
+ else if(t.id==='cyc'){CYC=+t.value;$('yo').textContent=t.value;drawLife()}
+ else if(t.id==='unit'){UNIT=+t.value;$('uo').textContent=UNIT.toFixed(1);drawLife()}
+ else if(['xtype','xdur','xjust','xsec'].includes(t.id))exceptionCheck()});
+document.addEventListener('change',e=>{if(['xtype','xjust','xsec'].includes(e.target.id))exceptionCheck()});
+/* nav highlight */
+const secs=['reports','intake','roadmap','investments','escalations','lifecycle','enterprise','plan','coverage','sources'];
+function spy(){const y=64+innerHeight*.3;let cur=null;secs.forEach(id=>{const el=$(id);if(el&&el.getBoundingClientRect().top<=y)cur=id});document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(cur&&b.getAttribute('onclick')===`go('${cur}')`)))}
+addEventListener('scroll',spy,{passive:true});
+renderTabs();renderReport();intakeControls();renderIntake();renderRoadmap();renderInvest();renderTriage();exceptionCheck();renderLifecycle();renderShared();renderCoverage();spy();
+function goHash(){const id=decodeURIComponent(location.hash.slice(1));if(id&&$(id))go(id)}
+addEventListener('load',()=>setTimeout(goHash,60));addEventListener('hashchange',goHash);
+</script>
+</body>
+</html>
