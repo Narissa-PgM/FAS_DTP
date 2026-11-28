@@ -87,6 +87,24 @@ dialog{width:min(820px,calc(100% - 24px));max-height:88vh;border:1px solid var(-
 dialog::backdrop{background:#26333d88}
 dialog svg{display:block;width:100%;max-width:760px;height:auto;margin:auto;font-family:Cambria,Georgia,serif}
 dialog .more{font-size:14.5px}dialog .more p{margin:6px 0}
+
+nav .ni{position:relative;flex:none}
+nav .ni>button{border:0;background:none;padding:8px 12px;border-radius:5px;white-space:nowrap;font-size:14px;cursor:pointer}
+nav .ni>button:hover,nav .ni>button[aria-current=true],nav .ni:focus-within>button{background:#f8eeee;color:var(--dark)}
+nav .ni>button .car{font-size:10px;margin-left:4px;color:#8a97a0}
+nav .sub{display:none;position:absolute;left:0;top:100%;min-width:230px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:0 0 8px 8px;box-shadow:0 12px 28px #1c2b3a22;padding:6px;z-index:20}
+nav .sub button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:5px;font-size:13.5px;cursor:pointer;white-space:nowrap}
+nav .sub button:hover,nav .sub button:focus-visible{background:#f4f6f7;color:var(--dark)}
+nav .fi-btn{margin-left:auto;border:1px solid #bcc7cd!important;background:#fff!important;font-weight:700}
+@media(hover:hover) and (min-width:900px){nav .wrap{overflow:visible}nav .ni:hover .sub,nav .ni:focus-within .sub{display:block}nav .ni:nth-last-child(-n+3) .sub{left:auto;right:0}}
+[id]{scroll-margin-top:72px}
+.fidx{width:min(980px,calc(100% - 24px))}
+.fidx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fidx-grid section{border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:8px;padding:10px 12px;margin:0;scroll-margin:0}
+.fidx-grid section:nth-child(3n+2){border-top-color:var(--red)}.fidx-grid section:nth-child(3n){border-top-color:var(--gold)}
+.fidx-grid h3{font-size:16px;margin:0 0 4px}.fidx-grid h3 button{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-align:left}
+.fidx-grid ul{list-style:none;margin:0;padding:0}.fidx-grid li button{border:0;background:none;padding:4px 0;font-size:14px;color:#294f60;text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}
+@media(max-width:760px){.fidx-grid{grid-template-columns:1fr}}
 footer{padding:12px 0 28px;font-size:13px;color:var(--muted)}
 @media(max-width:980px){.controls{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.cov-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.wrap{padding:0 14px}.panel{padding:16px}.g3,.g2,.figs,.rbody,.split,.cov-grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.ctx .tile{display:block}.tabs button{padding:8px 4px;font-size:14px}}
@@ -142,9 +160,7 @@ window.addEventListener('click',function(e){
 </div>
 <div class="mast-links"><a class="primary" href="#reports" onclick="go('reports');return false">Leadership reports</a><a href="sample-leadership-reports.pdf">Report pack (PDF)</a><a href="career-profile.html">Career profile</a><a href="mailto:sawatdee@me.com">sawatdee@me.com</a></div>
 </div></header>
-<nav aria-label="Sections"><div class="wrap">
-<button onclick="go('reports')">Reports</button><button onclick="go('intake')">Intake and priorities</button><button onclick="go('roadmap')">Roadmap and capacity</button><button onclick="go('investments')">Investments</button><button onclick="go('escalations')">Escalations</button><button onclick="go('lifecycle')">Lifecycle and change</button><button onclick="go('enterprise')">Enterprise and shared</button><button onclick="go('plan')">First 90 days</button><button onclick="go('coverage')">Posting coverage</button><button onclick="go('sources')">Sources</button>
-</div></nav>
+<nav aria-label="Sections"><div class="wrap" id="navwrap"></div></nav>
 <main class="wrap">
 
 <section class="panel ctx no-print" id="context">
@@ -173,10 +189,10 @@ window.addEventListener('click',function(e){
 <span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span>
 <div class="controls" id="wctl"></div>
 <div class="split">
-<div class="scroll"><table><thead><tr><th>#</th><th>Request</th><th>Units</th><th>Score</th><th class="n">Cost $K</th><th>Decision</th></tr></thead><tbody id="itable"></tbody></table></div>
+<div class="scroll" id="sub-rank"><table><thead><tr><th>#</th><th>Request</th><th>Units</th><th>Score</th><th class="n">Cost $K</th><th>Decision</th></tr></thead><tbody id="itable"></tbody></table></div>
 <div>
 <figure class="fig" id="ifig"></figure>
-<div class="call"><p class="lab">Rule set · proposed, not approved</p><p>Funded in score order while the envelope allows. Over $100K, or shared across divisions, goes to FAS IT governance. A request from three or more units is flagged as a shared-solution candidate before anything is bought.</p></div>
+<div class="call" id="sub-rules"><p class="lab">Rule set · proposed, not approved</p><p>Funded in score order while the envelope allows. Over $100K, or shared across divisions, goes to FAS IT governance. A request from three or more units is flagged as a shared-solution candidate before anything is bought.</p></div>
 </div>
 </div>
 </section>
@@ -212,7 +228,7 @@ window.addEventListener('click',function(e){
 <span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span>
 <div class="split">
 <figure class="fig" id="tfig"></figure>
-<div class="tile">
+<div class="tile" id="sub-exc">
 <h3 style="font-size:17px">Service catalog exception check</h3>
 <p class="source" style="margin-top:2px">Limited exceptions only, within published catalog parameters.</p>
 <div class="controls" style="grid-template-columns:1fr 1fr;margin:8px 0">
@@ -224,7 +240,7 @@ window.addEventListener('click',function(e){
 <p class="decide" id="xres" aria-live="polite"></p>
 </div>
 </div>
-<div class="scroll" style="margin-top:12px"><table><thead><tr><th>Sample escalation</th><th>Root cause</th><th>Routed to</th><th class="n">Days open</th><th>Next step</th></tr></thead><tbody id="qtable"></tbody></table></div>
+<div class="scroll" id="sub-queue" style="margin-top:12px"><table><thead><tr><th>Sample escalation</th><th>Root cause</th><th>Routed to</th><th class="n">Days open</th><th>Next step</th></tr></thead><tbody id="qtable"></tbody></table></div>
 </section>
 
 <section class="panel no-print" id="lifecycle">
@@ -235,13 +251,13 @@ window.addEventListener('click',function(e){
 <div class="controls" id="lctl"></div>
 <div class="split">
 <figure class="fig" id="lfig"></figure>
-<div class="tile">
+<div class="tile" id="sub-alloc">
 <h3 style="font-size:17px">Allocation order when funds are short</h3>
 <ol class="steps"><li>Failed or unsupported devices, any role.</li><li>Faculty devices used for teaching this term.</li><li>Shared research and graduate workstation pools.</li><li>Staff devices past the policy cycle.</li><li>Everything else, oldest first.</li></ol>
 <p class="source">Order is a proposal to agree with divisional leadership and HUIT, then publish.</p>
 </div>
 </div>
-<h3 style="font-size:17px;margin-top:14px">Change communication plan · sample OS upgrade</h3>
+<h3 id="sub-change" style="font-size:17px;margin-top:14px">Change communication plan · sample OS upgrade</h3>
 <div class="scroll" style="margin-top:6px"><table><thead><tr><th>When</th><th>Who hears</th><th>Message and channel</th></tr></thead><tbody>
 <tr><td>30 days before</td><td>Department administrators, chairs</td><td>What changes, why, and the schedule, by email and the division newsletter</td></tr>
 <tr><td>14 days before</td><td>Faculty, staff, graduate students</td><td>Short how-to and two drop-in training sessions, one recorded</td></tr>
@@ -256,14 +272,14 @@ window.addEventListener('click',function(e){
 <h2>Representing the Division on enterprise platforms</h2>
 <p class="lede">The Division’s voice on FAS and University-wide systems, and shared solutions before new purchases.</p>
 <span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span>
-<div class="scroll"><table><thead><tr><th>Enterprise area</th><th>Divisional perspective to bring</th><th>How it is gathered</th></tr></thead><tbody>
+<div class="scroll" id="sub-platforms"><table><thead><tr><th>Enterprise area</th><th>Divisional perspective to bring</th><th>How it is gathered</th></tr></thead><tbody>
 <tr><td>Learning management (Canvas)</td><td>Course site templates, large-enrollment section needs</td><td>Term-end check-in with course heads and administrators</td></tr>
 <tr><td>Student information (my.harvard)</td><td>Concentration and advising data that departments use</td><td>Quarterly intake summary</td></tr>
 <tr><td>Research administration (GMAS)</td><td>Proposal and award reporting needs of PIs</td><td>Requests tagged “research” at intake</td></tr>
 <tr><td>Identity and access (HarvardKey)</td><td>Visiting scholar and affiliate access delays</td><td>Escalation log, root cause “policy”</td></tr>
 <tr><td>Research data and computing</td><td>Restricted-data access, storage growth</td><td>Center and lab interviews, storage trends</td></tr>
 </tbody></table></div>
-<h3 style="font-size:17px;margin-top:14px">Shared-solution candidates</h3>
+<h3 id="sub-shared" style="font-size:17px;margin-top:14px">Shared-solution candidates</h3>
 <div class="grid g3" style="margin-top:6px" id="shared"></div>
 </section>
 
@@ -271,9 +287,9 @@ window.addEventListener('click',function(e){
 <p class="eyebrow">First 90 days</p>
 <h2>Listen, baseline, then a first roadmap</h2>
 <div class="grid g3" style="margin-top:10px">
-<div class="tile"><p class="eyebrow">Days 1 to 30</p><h3>Listen and map</h3><ul class="steps"><li>Meet the divisional dean’s office, each department administrator and center directors.</li><li>Document current needs and the top pain points per unit.</li><li>Learn HUIT governance, catalog and lifecycle policies.</li></ul></div>
-<div class="tile"><p class="eyebrow">Days 31 to 60</p><h3>Baseline and intake</h3><ul class="steps"><li>Open one intake form and one shared request log.</li><li>Score the existing backlog with leadership-agreed weights.</li><li>Start the weekly escalation brief.</li></ul></div>
-<div class="tile"><p class="eyebrow">Days 61 to 90</p><h3>First roadmap</h3><ul class="steps"><li>Agree the FY roadmap and envelope with leadership.</li><li>Publish the refresh plan for the year.</li><li>Name two shared-solution pilots with FAS counterparts.</li></ul></div>
+<div class="tile" id="sub-d30"><p class="eyebrow">Days 1 to 30</p><h3>Listen and map</h3><ul class="steps"><li>Meet the divisional dean’s office, each department administrator and center directors.</li><li>Document current needs and the top pain points per unit.</li><li>Learn HUIT governance, catalog and lifecycle policies.</li></ul></div>
+<div class="tile" id="sub-d60"><p class="eyebrow">Days 31 to 60</p><h3>Baseline and intake</h3><ul class="steps"><li>Open one intake form and one shared request log.</li><li>Score the existing backlog with leadership-agreed weights.</li><li>Start the weekly escalation brief.</li></ul></div>
+<div class="tile" id="sub-d90"><p class="eyebrow">Days 61 to 90</p><h3>First roadmap</h3><ul class="steps"><li>Agree the FY roadmap and envelope with leadership.</li><li>Publish the refresh plan for the year.</li><li>Name two shared-solution pilots with FAS counterparts.</li></ul></div>
 </div>
 </section>
 
@@ -286,7 +302,7 @@ window.addEventListener('click',function(e){
 <section class="panel no-print" id="sources">
 <p class="eyebrow">Evidence before claims</p>
 <h2>Sources and assumptions</h2>
-<ul class="steps">
+<ul class="steps" id="sub-src">
 <li><a href="https://careers.harvard.edu/job/fas-divisional-technology-partner-social-science-division-in-cambridge-ma-united-states-jid-2144" target="_blank" rel="noopener">FAS Divisional Technology Partner, Social Science Division, 003807SR</a></li>
 <li><a href="https://www.fas.harvard.edu/navigating-fas-administrative-services" target="_blank" rel="noopener">Navigating FAS Administrative Services</a> · accessed Nov 28, 2026</li>
 <li><a href="https://socialscience.fas.harvard.edu/about-division-social-science" target="_blank" rel="noopener">About the Division of Social Science</a></li>
@@ -296,13 +312,14 @@ window.addEventListener('click',function(e){
 </section>
 </main>
 <footer class="wrap">Independent candidate work sample · FAS Divisional Technology Partner, Social Science Division · 003807SR · not an official Harvard system</footer>
+<dialog id="fidx" aria-labelledby="fidx-t" class="fidx"><div class="row" style="justify-content:space-between"><h2 id="fidx-t" style="font-size:22px">Full index</h2><button class="btn" onclick="document.getElementById('fidx').close()">Close</button></div><p class="source" style="margin:2px 0 10px">Every section and sub-section. Select one to go there.</p><div class="fidx-grid" id="fidx-grid"></div></dialog>
 <dialog id="zd" aria-labelledby="zt"><div class="row" style="justify-content:space-between"><h2 id="zt" style="font-size:20px"></h2><button class="btn" onclick="document.getElementById('zd').close()">Close</button></div><span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span><div id="zb"></div></dialog>
 
 <script>
 const $=id=>document.getElementById(id);
 const B='#416b7d',R='#a51c30',G='#9a7037',GR='#35644e',M='#55636e',L='#d9e0e3';
 const k$=n=>'$'+Math.round(n).toLocaleString()+'K';
-function go(id){const el=$(id);if(!el)return;let p=el.parentElement;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}el.scrollIntoView({block:'start'})}
+function go(id){const fd=$('fidx');if(fd&&fd.open)fd.close();const el=$(id);if(!el)return;let p=el.parentElement;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}el.scrollIntoView({block:'start'})}
 function fig(title,svg,cap,more){return `<div class="fig-h"><b>${title}</b><button type="button" class="zoom no-print" aria-haspopup="dialog">Enlarge</button></div>${svg}<figcaption>${cap}</figcaption><template>${more||''}</template>`}
 function figWrap(title,svg,cap,more){return `<figure class="fig">${fig(title,svg,cap,more)}</figure>`}
 /* ---------- chart helpers ---------- */
@@ -385,7 +402,7 @@ function renderShared(){$('shared').innerHTML=[['Survey platforms','3 units ask'
 const COV=[['Job-specific responsibilities',[['Document local technology needs and feedback','First 90 days','plan'],['Manage IT investment request intake','Intake','intake'],['Align investments with priorities, within guardrails and budget','Intake','intake'],['Demand planning, roadmap, capacity and trade-offs','Roadmap','roadmap'],['Shared solutions with FAS counterparts','Shared candidates','enterprise'],['Annual report of IT investments and impact','Annual report','reports:3'],['Represent the Division on enterprise platforms','Enterprise','enterprise']]],
 ['Job-specific responsibilities, continued',[['First escalation point and triage','Escalations','escalations'],['Prioritize unit needs within the resource budget','Intake','intake'],['Technology, policy or process diagnosis and routing','Triage route','escalations'],['Limited service catalog exceptions','Exception check','escalations'],['Computer refresh and allocation within policy','Lifecycle','lifecycle'],['Communicate IT change initiatives','Change plan','lifecycle'],['Consensus, guidance and training','Change plan','lifecycle']]],
 ['Qualifications',[['Stakeholders at all levels','Leadership reports','reports'],['Strategic initiative and portfolio management','Roadmap','roadmap'],['Executive communication','Report pack','reports'],['Negotiation and influence','Intake rule set','intake'],['FAS, Harvard or complex higher education','Career profile','cp:qualifications'],['Financial stewardship and resource allocation','Investments','investments'],['Organizational change leadership','Change plan','lifecycle']]]];
-function renderCoverage(){$('covgrid').innerHTML=COV.map(([h,items])=>`<div class="cov"><h3>${h}</h3><ul>${items.map(([a,b,t])=>`<li><span>${a}</span>${t.startsWith('cp:')?`<a href="career-profile.html#${t.slice(3)}">${b}</a>`:t.startsWith('reports:')?`<button type="button" onclick="go('reports');setReport(${t.split(':')[1]})">${b}</button>`:`<button type="button" onclick="go('${t}')">${b}</button>`}</li>`).join('')}</ul></div>`).join('')}
+function renderCoverage(){$('covgrid').innerHTML=COV.map(([h,items],gi)=>`<div class="cov" id="cov-g${gi}"><h3>${h}</h3><ul>${items.map(([a,b,t])=>`<li><span>${a}</span>${t.startsWith('cp:')?`<a href="career-profile.html#${t.slice(3)}">${b}</a>`:t.startsWith('reports:')?`<button type="button" onclick="go('reports');setReport(${t.split(':')[1]})">${b}</button>`:`<button type="button" onclick="go('${t}')">${b}</button>`}</li>`).join('')}</ul></div>`).join('')}
 function setReport(i){ri=i;renderTabs();renderReport()}
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -400,8 +417,27 @@ document.addEventListener('input',e=>{const t=e.target;
  else if(['xtype','xdur','xjust','xsec'].includes(t.id))exceptionCheck()});
 document.addEventListener('change',e=>{if(['xtype','xjust','xsec'].includes(e.target.id))exceptionCheck()});
 /* nav highlight */
+
+/* ---------- sub-index and full index ---------- */
+const IDX=[['reports','Reports',[['Weekly escalation brief',"go('reports');setReport(0)"],['Monthly intake report',"go('reports');setReport(1)"],['Quarterly roadmap review',"go('reports');setReport(2)"],['Annual IT investment report',"go('reports');setReport(3)"]]],
+['intake','Intake',[['Scoring weights and envelope','wctl'],['Ranked requests','sub-rank'],['Funded cost against the envelope','ifig'],['Rule set','sub-rules']]],
+['roadmap','Roadmap',[['Capacity by quarter','cctl'],['Demand vs HUIT capacity','cfig'],['FY27 roadmap','gfig']]],
+['investments','Investments',[['Envelope, committed and left','wfig'],['Categories and impact measures','vtable']]],
+['escalations','Escalations',[['Triage route','tfig'],['Catalog exception check','sub-exc'],['Sample escalation queue','sub-queue']]],
+['lifecycle','Lifecycle',[['Refresh forecast','lfig'],['Allocation order','sub-alloc'],['Change communication plan','sub-change']]],
+['enterprise','Enterprise',[['Enterprise platforms','sub-platforms'],['Shared-solution candidates','sub-shared']]],
+['plan','First 90 days',[['Days 1 to 30','sub-d30'],['Days 31 to 60','sub-d60'],['Days 61 to 90','sub-d90']]],
+['coverage','Coverage',[['Responsibilities 1 to 7','cov-g0'],['Responsibilities 8 to 14','cov-g1'],['Qualifications','cov-g2']]],
+['sources','Sources',[['Sources and assumptions','sub-src']]]];
+const LONG={intake:'Intake and priorities',roadmap:'Roadmap and capacity',lifecycle:'Lifecycle and change',enterprise:'Enterprise and shared solutions',coverage:'Posting coverage'};
+const act=t=>t.includes('(')?t:`go('${t}')`;
+function buildNav(){$('navwrap').innerHTML=IDX.map(([id,lab,subs])=>subs.length<2?`<div class="ni"><button type="button" onclick="go('${id}')">${lab}</button></div>`:`<div class="ni"><button type="button" onclick="go('${id}')" aria-haspopup="true">${lab}<span class="car" aria-hidden="true">▾</span></button><div class="sub" role="menu" aria-label="${lab} sections">${subs.map(([l,t])=>`<button type="button" role="menuitem" onclick="${act(t)}">${l}</button>`).join('')}</div></div>`).join('')+`<div class="ni" style="margin-left:auto"><button type="button" class="fi-btn" aria-haspopup="dialog" onclick="openIdx()">Full index</button></div>`;
+ $('fidx-grid').innerHTML=IDX.map(([id,lab,subs],i)=>`<section><h3><button type="button" onclick="go('${id}')">${i+1}. ${LONG[id]||lab}</button></h3>${subs.length<2?'':`<ul>${subs.map(([l,t])=>`<li><button type="button" onclick="${act(t)}">${l}</button></li>`).join('')}</ul>`}</section>`).join('')}
+function openIdx(){$('fidx').showModal()}
+buildNav();
+
 const secs=['reports','intake','roadmap','investments','escalations','lifecycle','enterprise','plan','coverage','sources'];
-function spy(){const y=64+innerHeight*.3;let cur=null;secs.forEach(id=>{const el=$(id);if(el&&el.getBoundingClientRect().top<=y)cur=id});document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(cur&&b.getAttribute('onclick')===`go('${cur}')`)))}
+function spy(){const y=64+innerHeight*.3;let cur=null;secs.forEach(id=>{const el=$(id);if(el&&el.getBoundingClientRect().top<=y)cur=id});document.querySelectorAll('nav .ni>button').forEach(b=>b.setAttribute('aria-current',String(cur&&b.getAttribute('onclick')===`go('${cur}')`)))}
 addEventListener('scroll',spy,{passive:true});
 renderTabs();renderReport();intakeControls();renderIntake();renderRoadmap();renderInvest();renderTriage();exceptionCheck();renderLifecycle();renderShared();renderCoverage();spy();
 function goHash(){const id=decodeURIComponent(location.hash.slice(1));if(id&&$(id))go(id)}
