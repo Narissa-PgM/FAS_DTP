@@ -173,7 +173,6 @@ window.addEventListener('click',function(e){
 <nav aria-label="Sections"><div class="wrap" id="navwrap"></div></nav>
 <main class="wrap">
 
-
 <section class="panel ctx no-print" id="context">
 <p class="eyebrow">Published context</p>
 <h2>A new partner role for the Division of Social Science</h2>
@@ -184,14 +183,6 @@ window.addEventListener('click',function(e){
 </div>
 <div class="boundary"><p class="lab">One Harvard boundary</p><p>One Harvard is federated, not centralized. FAS IT, HUIT, divisional leadership and local units hold different decision rights. The partner makes that federation work at the boundary through shared intake, clear escalation and enterprise representation.</p></div>
 <p class="source">Division counts from the Division of Social Science “About” page. Role context from the FAS administrative services directory. Everything below this panel is a synthetic scenario. Units are labeled Dept A to Dept J, not real departments.</p>
-</section>
-
-<section class="panel" id="reports">
-<p class="eyebrow">Leadership reporting rhythm</p>
-<h2>What divisional leadership needs to see, and how often</h2>
-<p class="lede">Four sample reports, from the weekly escalation brief to the annual IT investment report the posting asks for. Each opens with the decision it supports.</p>
-<div class="tabs" id="rtabs" role="group" aria-label="Report cadence"></div>
-<article class="report" id="report" aria-live="polite"></article>
 </section>
 
 <section class="panel no-print" id="intake">
@@ -209,6 +200,14 @@ window.addEventListener('click',function(e){
 </div>
 </section>
 
+<section class="panel" id="reports">
+<p class="eyebrow">Leadership reporting rhythm</p>
+<h2>What divisional leadership needs to see, and how often</h2>
+<p class="lede">These reports are what the intake and prioritization process above produces for leadership, from the weekly escalation brief to the annual IT investment report the posting asks for. Each opens with the decision it supports.</p>
+<div class="tabs" id="rtabs" role="group" aria-label="Report cadence"></div>
+<article class="report" id="report" aria-live="polite"></article>
+</section>
+
 <section class="panel no-print" id="roadmap">
 <p class="eyebrow">Responsibility 4</p>
 <h2>Demand planning and the divisional roadmap</h2>
@@ -219,7 +218,24 @@ window.addEventListener('click',function(e){
 <figure class="fig" id="cfig"></figure>
 <figure class="fig" id="gfig"></figure>
 </div>
+<div class="call" id="road-take" aria-live="polite"></div>
 <p class="source">Hours are planning estimates from request owners and HUIT service teams, validated at intake. A quarter over 100% of capacity triggers a re-sequencing conversation with divisional leadership before work starts.</p>
+</section>
+
+<section class="panel no-print" id="whatif">
+<p class="eyebrow">Responsibilities 3, 4, 9 and 12</p>
+<h2>What if the budget, the demand or the capacity changes?</h2>
+<p class="lede">Change one thing and see what moves, against the baseline in this sample. The model is a planning tool for the conversation with leadership, not a forecast. It scales the sample’s synthetic requests, hours and devices.</p>
+<span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span>
+<div class="tabs" id="wi-pre" role="group" aria-label="Scenarios"></div>
+<div class="controls" id="wi-ctl"></div>
+<div class="grid g4" id="wi-kpi" style="margin:10px 0"></div>
+<div class="split">
+<div class="scroll" id="wi-tab"></div>
+<div><figure class="fig" id="wi-f1"></figure><figure class="fig" id="wi-f2" style="margin-top:10px"></figure></div>
+</div>
+<div class="call" id="wi-dec"></div>
+<p class="source">Model: requests are re-scored with the chosen priority emphasis and funded in score order within the envelope. Items over the governance threshold go to FAS IT governance. Volume scales request costs and requested hours together. Capacity is the same in every quarter. Refresh counts follow the lifecycle cycle used in the Lifecycle section. Baseline is a $300K envelope, a $100K governance threshold, 1,050 hours a quarter, a 4-year cycle and $1.6K a device.</p>
 </section>
 
 <section class="panel no-print" id="investments">
@@ -255,6 +271,22 @@ window.addEventListener('click',function(e){
 <div class="scroll" id="sub-queue" style="margin-top:12px"><table><thead><tr><th>Sample escalation</th><th>Root cause</th><th>Routed to</th><th class="n">Days open</th><th>Next step</th></tr></thead><tbody id="qtable"></tbody></table></div>
 </section>
 
+<section class="panel no-print" id="enterprise">
+<p class="eyebrow">Responsibilities 5 and 7</p>
+<h2>Representing the Division on enterprise platforms</h2>
+<p class="lede">The Division’s voice on FAS and University-wide systems, and shared solutions before new purchases.</p>
+<span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span>
+<div class="scroll" id="sub-platforms"><table><thead><tr><th>Enterprise area</th><th>Divisional perspective to bring</th><th>How it is gathered</th></tr></thead><tbody>
+<tr><td>Learning management (Canvas)</td><td>Course site templates, large-enrollment section needs</td><td>Term-end check-in with course heads and administrators</td></tr>
+<tr><td>Student information (my.harvard)</td><td>Concentration and advising data that departments use</td><td>Quarterly intake summary</td></tr>
+<tr><td>Research administration (GMAS)</td><td>Proposal and award reporting needs of PIs</td><td>Requests tagged “research” at intake</td></tr>
+<tr><td>Identity and access (HarvardKey)</td><td>Visiting scholar and affiliate access delays</td><td>Escalation log, root cause “policy”</td></tr>
+<tr><td>Research data and computing</td><td>Restricted-data access, storage growth</td><td>Center and lab interviews, storage trends</td></tr>
+</tbody></table></div>
+<h3 id="sub-shared" style="font-size:17px;margin-top:14px">Shared-solution candidates</h3>
+<div class="grid g3" style="margin-top:6px" id="shared"></div>
+</section>
+
 <section class="panel no-print" id="lifecycle">
 <p class="eyebrow">Responsibilities 12, 13 and 14</p>
 <h2>Computer lifecycle and change communication</h2>
@@ -277,38 +309,6 @@ window.addEventListener('click',function(e){
 <tr><td>Go-live</td><td>Everyone affected</td><td>On-site help in the busiest building for the first two days</td></tr>
 <tr><td>14 days after</td><td>Department administrators</td><td>What worked, open issues, and a one-question feedback check</td></tr>
 </tbody></table></div>
-</section>
-
-<section class="panel no-print" id="enterprise">
-<p class="eyebrow">Responsibilities 5 and 7</p>
-<h2>Representing the Division on enterprise platforms</h2>
-<p class="lede">The Division’s voice on FAS and University-wide systems, and shared solutions before new purchases.</p>
-<span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span>
-<div class="scroll" id="sub-platforms"><table><thead><tr><th>Enterprise area</th><th>Divisional perspective to bring</th><th>How it is gathered</th></tr></thead><tbody>
-<tr><td>Learning management (Canvas)</td><td>Course site templates, large-enrollment section needs</td><td>Term-end check-in with course heads and administrators</td></tr>
-<tr><td>Student information (my.harvard)</td><td>Concentration and advising data that departments use</td><td>Quarterly intake summary</td></tr>
-<tr><td>Research administration (GMAS)</td><td>Proposal and award reporting needs of PIs</td><td>Requests tagged “research” at intake</td></tr>
-<tr><td>Identity and access (HarvardKey)</td><td>Visiting scholar and affiliate access delays</td><td>Escalation log, root cause “policy”</td></tr>
-<tr><td>Research data and computing</td><td>Restricted-data access, storage growth</td><td>Center and lab interviews, storage trends</td></tr>
-</tbody></table></div>
-<h3 id="sub-shared" style="font-size:17px;margin-top:14px">Shared-solution candidates</h3>
-<div class="grid g3" style="margin-top:6px" id="shared"></div>
-</section>
-
-<section class="panel no-print" id="whatif">
-<p class="eyebrow">Responsibilities 3, 4, 9 and 12</p>
-<h2>What if the budget, the demand or the capacity changes?</h2>
-<p class="lede">Change one thing and see what moves, against the baseline in this sample. The model is a planning tool for the conversation with leadership, not a forecast. It scales the sample’s synthetic requests, hours and devices.</p>
-<span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span>
-<div class="tabs" id="wi-pre" role="group" aria-label="Scenarios"></div>
-<div class="controls" id="wi-ctl"></div>
-<div class="grid g4" id="wi-kpi" style="margin:10px 0"></div>
-<div class="split">
-<div class="scroll" id="wi-tab"></div>
-<div><figure class="fig" id="wi-f1"></figure><figure class="fig" id="wi-f2" style="margin-top:10px"></figure></div>
-</div>
-<div class="call" id="wi-dec"></div>
-<p class="source">Model: requests are re-scored with the chosen priority emphasis and funded in score order within the envelope. Items over the governance threshold go to FAS IT governance. Volume scales request costs and requested hours together. Capacity is the same in every quarter. Refresh counts follow the lifecycle cycle used in the Lifecycle section. Baseline is a $300K envelope, a $100K governance threshold, 1,050 hours a quarter, a 4-year cycle and $1.6K a device.</p>
 </section>
 
 <section class="panel no-print plan" id="plan">
@@ -340,6 +340,7 @@ window.addEventListener('click',function(e){
 </ul>
 <p class="source">All requests, costs, hours, escalations and devices are synthetic and illustrative. Thresholds and rules are proposals, not HUIT or FAS policy. No internal data or system access was used.</p>
 </section>
+
 </main>
 <footer class="wrap">Work sample by Narissara Khomkhai · FAS Divisional Technology Partner, Social Science Division · 003807SR · not an official Harvard system</footer>
 <dialog id="covDlg" aria-labelledby="cv-t" class="covdlg"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><p class="eyebrow" id="cv-k"></p><h2 id="cv-t" style="font-size:22px;margin-top:2px"></h2></div><button type="button" class="btn" id="cv-close">Close</button></div><div id="cv-b" class="cv-body"></div><p class="source">Figures in this sample are synthetic and illustrative. Rules are proposals, not HUIT or FAS policy.</p><div class="row" style="justify-content:space-between;margin-top:12px"><div class="row" id="cv-act"></div><div class="row"><button type="button" class="btn" id="cv-prev">Previous</button><button type="button" class="btn" id="cv-next">Next</button></div></div></dialog>
@@ -401,7 +402,8 @@ let CAP=[1050,1050,1050,1050];const DEM=[['Q1',1180],['Q2',980],['Q3',1120],['Q4
 const ROAD=[['Survey platform consolidation',0,1,'ok'],['Course site templates',0,2,'ok'],['Qualitative licenses',1,1,'ok'],['Graduate workstation pool',1,2,'risk'],['Research storage expansion',2,2,'risk'],['Secure enclave (governance)',2,2,'late'],['Lab computer refresh',3,1,'ok']];
 function renderRoadmap(){$('cctl').innerHTML=DEM.map((q,i)=>`<label>${q[0]} capacity h <output id="co${i}">${CAP[i]}</output><input type="range" min="600" max="1400" step="50" value="${CAP[i]}" data-c="${i}" aria-label="${q[0]} capacity hours"></label>`).join('');
  drawRoad()}
-function drawRoad(){$('cfig').innerHTML=fig('Demand vs HUIT capacity',demandCap(DEM,CAP),DEM.map((q,i)=>`${q[0]} ${Math.round(q[1]/CAP[i]*100)}%`).join(' · '),'<p>Demand comes from scored and approved requests plus run work. Over 100% means something moves, or contractor hours are approved.</p>');
+function roadTake(){const L=DEM.map((q,i)=>({q:q[0],p:Math.round(q[1]/CAP[i]*100),s:Math.max(0,q[1]-CAP[i])})),ov=L.filter(x=>x.p>100),tot=ov.reduce((a,x)=>a+x.s,0);$('road-take').innerHTML='<p class="lab">Takeaway · proposed, not approved</p>'+(ov.length?`<p><strong>${ov.map(x=>x.q+' ('+x.p+'%)').join(' and ')} ${ov.length>1?'run':'runs'} over HUIT capacity, about ${tot} hours in total.</strong> Re-sequence one lower-scoring item or approve contractor hours before ${ov.length>1?'those quarters start':'the quarter starts'}. ${(m=>m.length>2?m.slice(0,-1).join(', ')+' and '+m.slice(-1):m.join(' and '))(L.filter(x=>x.p<=100).map(x=>x.q+' at '+x.p+'%'))} ${L.filter(x=>x.p<=100).length>1?'have':'has'} room to absorb work.</p>`:'<p><strong>Every quarter fits within HUIT capacity.</strong> No re-sequencing is needed at these hours.</p>')}
+function drawRoad(){roadTake();$('cfig').innerHTML=fig('Demand vs HUIT capacity',demandCap(DEM,CAP),DEM.map((q,i)=>`${q[0]} ${Math.round(q[1]/CAP[i]*100)}%`).join(' · '),'<p>Demand comes from scored and approved requests plus run work. Over 100% means something moves, or contractor hours are approved.</p>');
  const w=440,rh=20,H=ROAD.length*rh+30,x0=170,ww=w-x0-10,qw=ww/4,col={ok:GR,risk:G,late:R};
  const svg=`<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="Roadmap timeline by quarter">`+['Q1','Q2','Q3','Q4'].map((q,i)=>`<text x="${x0+qw*(i+.5)}" y="12" text-anchor="middle" class="a">${q}</text><line x1="${x0+qw*i}" x2="${x0+qw*i}" y1="16" y2="${H-4}" stroke="${L}"/>`).join('')+ROAD.map((r,i)=>`<text x="${x0-6}" y="${30+i*rh}" text-anchor="end" class="l">${r[0]}</text><rect x="${x0+qw*r[1]+3}" y="${19+i*rh}" width="${qw*r[2]-6}" height="13" rx="3" fill="${col[r[3]]}"><title>${r[0]}: ${r[3]==='ok'?'on track':r[3]==='risk'?'at risk':'late'}</title></rect>`).join('')+'</svg>';
  $('gfig').innerHTML=fig('Roadmap · FY27',svg,'Green on track, gold at risk, red late.','<p>Each bar has an owner and a review date. The same view is shared with department administrators so everyone sees the same plan.</p>')}
@@ -515,14 +517,14 @@ document.addEventListener('change',e=>{if(['xtype','xjust','xsec'].includes(e.ta
 /* nav highlight */
 
 /* ---------- sub-index and full index ---------- */
-const IDX=[['reports','Reports',[['Weekly escalation brief',"go('reports');setReport(0)"],['Monthly intake report',"go('reports');setReport(1)"],['Quarterly roadmap review',"go('reports');setReport(2)"],['Annual IT investment report',"go('reports');setReport(3)"]]],
-['intake','Intake',[['Scoring weights and envelope','wctl'],['Ranked requests','sub-rank'],['Funded cost against the envelope','ifig'],['Rule set','sub-rules']]],
+const IDX=[['intake','Intake',[['Scoring weights and envelope','wctl'],['Ranked requests','sub-rank'],['Funded cost against the envelope','ifig'],['Rule set','sub-rules']]],
+['reports','Reports',[['Weekly escalation brief',"go('reports');setReport(0)"],['Monthly intake report',"go('reports');setReport(1)"],['Quarterly roadmap review',"go('reports');setReport(2)"],['Annual IT investment report',"go('reports');setReport(3)"]]],
 ['roadmap','Roadmap',[['Capacity by quarter','cctl'],['Demand vs HUIT capacity','cfig'],['FY27 roadmap','gfig']]],
+['whatif','What if',[['Scenario controls','wi-ctl'],['Results against baseline','wi-kpi'],['Request decisions','wi-tab'],['Decision to take','wi-dec']]],
 ['investments','Investments',[['Envelope, committed and left','wfig'],['Categories and impact measures','vtable']]],
 ['escalations','Escalations',[['Triage route','tfig'],['Catalog exception check','sub-exc'],['Sample escalation queue','sub-queue']]],
-['lifecycle','Lifecycle',[['Refresh forecast','lfig'],['Allocation order','sub-alloc'],['Change communication plan','sub-change']]],
 ['enterprise','Enterprise',[['Enterprise platforms','sub-platforms'],['Shared-solution candidates','sub-shared']]],
-['whatif','What if',[['Scenario controls','wi-ctl'],['Results against baseline','wi-kpi'],['Request decisions','wi-tab'],['Decision to take','wi-dec']]],
+['lifecycle','Lifecycle',[['Refresh forecast','lfig'],['Allocation order','sub-alloc'],['Change communication plan','sub-change']]],
 ['plan','First 90 days',[['Days 1 to 30','sub-d30'],['Days 31 to 60','sub-d60'],['Days 61 to 90','sub-d90']]],
 ['coverage','Coverage',[['Responsibilities 1 to 7','cov-g0'],['Responsibilities 8 to 14','cov-g1']]],
 ['sources','Sources',[['Sources and assumptions','sub-src']]]];
@@ -533,7 +535,7 @@ function buildNav(){$('navwrap').innerHTML=IDX.map(([id,lab,subs])=>subs.length<
 function openIdx(){$('fidx').showModal()}
 buildNav();
 
-const secs=['reports','intake','roadmap','investments','escalations','lifecycle','enterprise','whatif','plan','coverage','sources'];
+const secs=['intake','reports','roadmap','whatif','investments','escalations','enterprise','lifecycle','plan','coverage','sources'];
 function spy(){const y=64+innerHeight*.3;let cur=null;secs.forEach(id=>{const el=$(id);if(el&&el.getBoundingClientRect().top<=y)cur=id});document.querySelectorAll('nav .ni>button').forEach(b=>b.setAttribute('aria-current',String(cur&&b.getAttribute('onclick')===`go('${cur}')`)))}
 addEventListener('scroll',spy,{passive:true});
 renderTabs();renderReport();intakeControls();renderIntake();renderRoadmap();renderInvest();renderTriage();exceptionCheck();renderLifecycle();renderShared();renderCoverage();wiRender();spy();
