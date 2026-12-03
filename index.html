@@ -70,7 +70,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .controls input{width:100%;margin-top:4px}
 .controls output{float:right;font-weight:400}
 .bar{display:inline-block;width:70px;height:8px;background:#e6ebee;border-radius:4px;vertical-align:middle;margin-right:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
-#wi-tab .tag{white-space:nowrap}
+#wi-tab .tag,#in-table .tag,#in-prog .tag,#in-res .tag{white-space:nowrap}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px;border:1px solid}
 .t-ok{color:#35644e;background:#e5efe9;border-color:#b9d3c4}.t-def{color:#7a5a20;background:#faf1e2;border-color:#e2cfa6}.t-gov{color:#416b7d;background:#eaf0f3;border-color:#c3d2da}.t-no{color:#a51c30;background:#faecee;border-color:#e3b7bf}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
@@ -90,14 +90,14 @@ dialog svg{display:block;width:100%;max-width:760px;height:auto;margin:auto;font
 dialog .more{font-size:14.5px}dialog .more p{margin:6px 0}
 
 nav .ni{position:relative;flex:none}
-nav .ni>button{border:0;background:none;padding:8px 12px;border-radius:5px;white-space:nowrap;font-size:14px;cursor:pointer}
+nav .ni>button{border:0;background:none;padding:8px 6px;border-radius:5px;white-space:nowrap;font-size:13.5px;cursor:pointer}nav .wrap{padding-left:8px;padding-right:8px}
 nav .ni>button:hover,nav .ni>button[aria-current=true],nav .ni:focus-within>button{background:#f8eeee;color:var(--dark)}
 nav .ni>button .car{font-size:10px;margin-left:4px;color:#8a97a0}
 nav .sub{display:none;position:absolute;left:0;top:100%;min-width:230px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:0 0 8px 8px;box-shadow:0 12px 28px #1c2b3a22;padding:6px;z-index:20}
 nav .sub button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:5px;font-size:13.5px;cursor:pointer;white-space:nowrap}
 nav .sub button:hover,nav .sub button:focus-visible{background:#f4f6f7;color:var(--dark)}
 nav .fi-btn{margin-left:auto;border:1px solid #bcc7cd!important;background:#fff!important;font-weight:700}
-@media(hover:hover) and (min-width:900px){nav .wrap{overflow:visible}nav .ni:hover .sub,nav .ni:focus-within .sub{display:block}nav .ni:nth-last-child(-n+3) .sub{left:auto;right:0}}
+@media(hover:hover) and (min-width:900px){nav .wrap{overflow:visible;flex-wrap:wrap}nav .ni:hover .sub,nav .ni:focus-within .sub{display:block}nav .ni:nth-last-child(-n+3) .sub{left:auto;right:0}}
 [id]{scroll-margin-top:72px}
 .fidx{width:min(980px,calc(100% - 24px))}
 .fidx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -115,9 +115,21 @@ nav .fi-btn{margin-left:auto;border:1px solid #bcc7cd!important;background:#fff!
 @media(max-width:760px){.ctx strong{display:block}.bring{grid-template-columns:1fr;gap:8px}.bring-g{grid-template-columns:1fr;gap:6px}.bring-g strong{display:inline;font-size:17px;margin-right:6px}}
 .covdlg{width:min(720px,calc(100% - 24px))}.cv-body{margin-top:8px}.cv-sec{margin:10px 0}.cv-sec h4{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dark);margin-bottom:3px}.cv-sec p{font-size:15px;line-height:1.5}.covdlg .btn[disabled]{opacity:.45;cursor:default}.covdlg a.btn{text-decoration:none;display:inline-block}
 .pldlg{width:min(940px,calc(100% - 24px))}.pl-tabs{flex-wrap:wrap}.pl-tabs button{flex:0 1 auto;padding:8px 12px;font-size:14px}.pl-body h4{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dark);margin:12px 0 4px}.pl-body ul,.pl-body ol{margin:4px 0;padding-left:20px;font-size:14.5px}.pl-body li{margin:5px 0}.pl-body li span{color:var(--muted);font-size:13.5px}.pl-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px}.pl-chk{list-style:none;padding-left:0!important}.pl-chk input{margin-right:6px}.pldlg .btn[disabled]{opacity:.45;cursor:default}@media(max-width:760px){.pl-cols{grid-template-columns:1fr}}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+label.ev{display:flex;gap:7px;align-items:flex-start;font-size:13.5px;margin:5px 0;font-weight:400;background:none;border:0;padding:0}label.ev input{width:auto;margin-top:3px}
+.studio{border:1px solid var(--line);border-radius:10px;margin:14px 0;background:#fbfcfc}.studio>summary{cursor:pointer;padding:12px 14px;font-weight:700;font-size:16px}.studio-in{padding:0 14px 14px}
+.sd-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:8px}.sd-mapw{overflow-x:auto}
+.sd-map{display:grid;gap:3px;min-width:480px}.sd-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(6,46px);gap:4px;align-items:center}
+.sd-h span{font-size:10px;color:var(--muted);text-align:center}.sd-hd::before{content:attr(data-f)}
+.sd-m{font-size:13px;display:flex;gap:6px;align-items:center}.sd-m i,.sd-leg i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.sd-c{height:26px;border:1px solid #cfd8dc;border-radius:6px;background:#fff;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}.sd-c::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--fc)}.sd-c:hover{background:#f4eeee}.sd-c[aria-pressed=true]{background:var(--dark);border-color:var(--dark)}.sd-c[aria-pressed=true]::after{background:#fff}
+.sd-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);margin-top:8px}.sd-leg span{display:inline-flex;gap:5px;align-items:center}
+@media(max-width:900px){.sd-wrap{grid-template-columns:minmax(0,1fr)}.g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.sd-map{min-width:0}.sd-row{grid-template-columns:minmax(0,1fr) repeat(6,34px);gap:3px}.sd-m{font-size:12px;line-height:1.2}.sd-hd::before{content:attr(data-s)}.sd-h span{font-size:9px}.sd-c{height:30px}}
+@media(max-width:760px){.g5{grid-template-columns:minmax(0,1fr)}}
 footer{padding:12px 0 28px;font-size:13px;color:var(--muted)}
 @media(max-width:980px){.controls{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.cov-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.wrap{padding:0 14px}.panel{padding:16px}.g3,.g2,.figs,.rbody,.split,.cov-grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.ctx .tile{display:block}.tabs button{padding:8px 4px;font-size:14px}}
+@media(max-width:760px){.wrap{padding:0 14px}.panel{padding:16px}.g3,.g2,.figs,.rbody,.split,.cov-grid{grid-template-columns:minmax(0,1fr)}.controls{grid-template-columns:1fr 1fr}.ctx .tile{display:block}.tabs{flex-wrap:wrap}.tabs button{padding:8px 6px;font-size:14px}}
 @media print{@page{size:letter;margin:.5in}body{background:#fff;font-size:11pt}.mast,nav,footer,.no-print,main>section:not(#reports),#reports>.tabs,#reports>.lede,#reports>h2,#reports>.eyebrow,dialog{display:none!important}.panel{border:0;padding:0;margin:0}.zoom{display:none}.fig{break-inside:avoid}.fig svg{max-height:125pt}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 <style id="nf-css">html,body{scroll-behavior:auto!important}
@@ -219,7 +231,29 @@ window.addEventListener('click',function(e){
 <figure class="fig" id="gfig"></figure>
 </div>
 <div class="call" id="road-take" aria-live="polite"></div>
+<div class="split" style="margin-top:12px"><div><p class="lab" style="margin:0 0 4px;font-weight:700">Critical path · slip one task and see term start</p><div class="controls" id="cp-ctl"></div><div class="call" id="cp-take" aria-live="polite" style="margin-top:8px"></div></div><figure class="fig" id="cp-fig"></figure></div>
 <p class="source">Hours are planning estimates from request owners and HUIT service teams, validated at intake. A quarter over 100% of capacity triggers a re-sequencing conversation with divisional leadership before work starts.</p>
+</section>
+
+<section class="panel no-print" id="initiatives">
+<p class="eyebrow">Responsibilities 3, 4 and 6</p>
+<h2>From approved request to delivered initiative</h2>
+<p class="lede">Funding a request is where the work starts. Each funded request becomes an initiative that passes four gates, belongs to a program with one outcome measure, and reports the benefit it promised in the annual report.</p>
+<span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span>
+<div class="grid g4" id="in-gates" style="margin:10px 0"></div>
+<div class="scroll" id="in-prog" style="margin:10px 0"></div>
+<div class="tabs" id="in-tabs" role="group" aria-label="Filter by program"></div>
+<div class="scroll" id="in-table"></div>
+<div id="in-evid" style="margin-top:12px"><p class="lab" style="margin:0 0 4px;font-weight:700">Evidence gates · tick the evidence for one initiative</p><div class="controls" id="ev-ctl" style="grid-template-columns:2fr 1fr"></div><div class="grid g4" id="ev-grid"></div><p class="decide" id="ev-res" aria-live="polite"></p></div>
+<div class="split" style="margin-top:12px">
+<div id="in-chg">
+<p class="lab" style="margin:0 0 4px;font-weight:700">Change-control check · proposed rules</p>
+<div class="controls" id="in-ctl" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+<p class="decide" id="in-res" aria-live="polite"></p>
+</div>
+<div class="call" style="margin-top:0"><p class="lab">Rule set · proposed, not approved</p><p>A cost change over 10% or $10K goes back to the sponsor and must fit the envelope. A total over $100K goes to FAS IT governance. A slip of one quarter updates the roadmap. A slip of two or more quarters is re-sequenced with leadership. Changing the benefit measure returns the initiative to Gate 1.</p></div>
+</div>
+<p class="source">Initiatives are the funded requests from the intake sample plus the one item in governance review. Programs follow the investment categories, and envelopes come from the Investments table. Sponsors and dates are illustrative.</p>
 </section>
 
 <section class="panel no-print" id="whatif">
@@ -235,6 +269,18 @@ window.addEventListener('click',function(e){
 <div><figure class="fig" id="wi-f1"></figure><figure class="fig" id="wi-f2" style="margin-top:10px"></figure></div>
 </div>
 <div class="call" id="wi-dec"></div>
+<div class="split" style="margin-top:12px"><figure class="fig" id="wi-tor"></figure><div class="call" id="wi-torN" style="margin-top:0" aria-live="polite"></div></div>
+<details id="studio" class="studio"><summary>Scenario studio · 16 methods × 6 areas · 96 cases</summary><div class="studio-in"><span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span><p class="lede">Each cell applies one standard method to one area of the role, on synthetic data with a fixed seed. Pick a cell for the question, the result and how to read it. Stress raises demand and variation. The studio shows what the partner could do as real data builds up. It is not a forecast of Harvard activity.</p>
+<div class="sd-wrap"><div><div class="sd-mapw"><div id="sd-map" class="sd-map" role="group" aria-label="Method by area map, 96 cases"></div></div><p class="sd-leg" id="sd-leg"></p></div><div><div class="controls" id="sd-ctl" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div><div id="sd-det" aria-live="polite"></div></div></div>
+<p style="margin-top:10px"><button type="button" class="btn" id="sd-tog" aria-expanded="false">Show all 96 questions as a table</button></p><div class="scroll" id="sd-tab" hidden style="margin-top:8px"></div></div></details>
+<div id="wi-guard" style="margin-top:14px"><p class="lab" style="margin:0 0 4px;font-weight:700">Model guardrails · every method in this sample, how it is checked and who decides</p><span class="flag">PROPOSED, NOT APPROVED</span><div class="scroll"><table><thead><tr><th>Method</th><th>Purpose</th><th>How it is checked</th><th>Who decides</th></tr></thead><tbody>
+<tr><td>Request scoring, five weighted criteria</td><td>Order requests for leadership review</td><td>Weights agreed with leadership. Ranking compared with leadership’s own order on the first ten requests</td><td>Divisional leadership</td></tr>
+<tr><td>What-if scenarios</td><td>Test a budget, demand or capacity change</td><td>Baseline reproduces the intake and roadmap figures. Every change is shown against it</td><td>Divisional leadership with HUIT service owners</td></tr>
+<tr><td>Year-end forecast, monthly run rate with a 75% to 125% range</td><td>Show when the envelope would run out</td><td>Compared with actual monthly commitments. Error reported at the quarterly review</td><td>Partner and divisional leadership</td></tr>
+<tr><td>Critical path</td><td>Show which dates move when a task slips</td><td>Dates recalculated from durations and predecessors. Owners confirm the durations</td><td>Sponsors and HUIT service owners</td></tr>
+<tr><td>Sensitivity ranking</td><td>Show which assumption moves the result most</td><td>One change at a time from the current settings</td><td>Partner reports it, leadership decides</td></tr>
+<tr><td>Scenario studio, 16 methods</td><td>Examples of methods to use as real data builds up</td><td>Synthetic data, fixed seed and a stated limit in every case</td><td>Not used for decisions until validated on real data and reviewed by FAS IT governance</td></tr>
+</tbody></table></div><div class="grid g2" style="margin-top:10px"><div class="boundary"><p class="lab">What the models never use</p><p>Records of individual faculty, staff or students, or the performance of any person. Age, gender, race, ethnicity and religion are left out.</p></div><div class="boundary"><p class="lab">What a model never does</p><p>Approve a request, change a record, set a priority on its own or contact a person. Each one ranks or flags work for a person to decide.</p></div></div></div>
 <p class="source">Model: requests are re-scored with the chosen priority emphasis and funded in score order within the envelope. Items over the governance threshold go to FAS IT governance. Volume scales request costs and requested hours together. Capacity is the same in every quarter. Refresh counts follow the lifecycle cycle used in the Lifecycle section. Baseline is a $300K envelope, a $100K governance threshold, 1,050 hours a quarter, a 4-year cycle and $1.6K a device.</p>
 </section>
 
@@ -247,6 +293,21 @@ window.addEventListener('click',function(e){
 <figure class="fig" id="wfig"></figure>
 <div class="scroll"><table><thead><tr><th>Category</th><th class="n">Envelope</th><th class="n">Committed</th><th class="n">Left</th><th>Impact measure</th></tr></thead><tbody id="vtable"></tbody></table></div>
 </div>
+</section>
+
+<section class="panel no-print" id="forecast">
+<p class="eyebrow">Responsibilities 3, 4 and 6</p>
+<h2>Where will the fiscal year end?</h2>
+<p class="lede">A forecast of requests and commitments from July to June, built from the first five months of this sample. It shows when the $450K envelope would run out at the current pace, with a range. Change the demand pattern or the average commitment to test it.</p>
+<span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span>
+<div class="controls" id="fc-ctl" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+<div class="grid g4" id="fc-kpi" style="margin:10px 0"></div>
+<div class="split">
+<figure class="fig" id="fc-fig"></figure>
+<div class="scroll" id="fc-tab"></div>
+</div>
+<div class="call" id="fc-dec"></div>
+<p class="source">Method: a planning projection, not a prediction of Harvard’s requests or budget. Forecast requests are the average of the five actual months, shifted by a seasonal index that peaks at the start of each term, then scaled by the volume control. Commitments are requests times the average commitment per request. The range uses 75% and 125% of that average. Replace the sample history with real intake data and the same method applies.</p>
 </section>
 
 <section class="panel no-print" id="escalations">
@@ -323,6 +384,23 @@ window.addEventListener('click',function(e){
 </div>
 </section>
 
+<section class="panel no-print" id="raci">
+<p class="eyebrow">Working agreements</p>
+<h2>Who does what, and the rhythm of the year</h2>
+<p class="lede">The posting’s duties on the left, the partners across the top. Each duty has one accountable role, so a request never waits on someone who thinks it belongs to someone else.</p>
+<span class="flag">PROPOSED, TO AGREE WITH EACH PARTNER</span>
+<div class="scroll" id="raci-tab" style="margin-top:6px"></div>
+<p class="source">R does the work, A is accountable, C is consulted and I is informed. <span id="raci-chk"></span> A proposal to agree with each partner, not a decision made alone.</p>
+<h3 id="cadence" style="font-size:18px;margin:16px 0 6px">Steady rhythm after the first 90 days</h3>
+<div class="grid g5">
+<div class="tile"><p class="eyebrow">Daily</p><p style="font-size:14px;margin-top:4px">Check the escalation queue. Give every new request a first response within the promise.</p></div>
+<div class="tile"><p class="eyebrow">Weekly</p><p style="font-size:14px;margin-top:4px">Send the escalation brief. Triage new requests against the scoring rules.</p></div>
+<div class="tile"><p class="eyebrow">Monthly</p><p style="font-size:14px;margin-top:4px">Publish the intake report with commitments against the envelope. Log catalog exceptions.</p></div>
+<div class="tile"><p class="eyebrow">Quarterly</p><p style="font-size:14px;margin-top:4px">Review the roadmap with leadership. Refresh the forecast and the capacity check.</p></div>
+<div class="tile"><p class="eyebrow">Each year</p><p style="font-size:14px;margin-top:4px">Join the university multi-year technology planning cycle. Publish the investment report and refresh plan. Review the scoring weights.</p></div>
+</div>
+</section>
+
 <section class="panel no-print" id="coverage">
 <p class="eyebrow">Posting 003807SR · responsibility map</p>
 <h2>Every responsibility in the posting, in its own order</h2>
@@ -337,8 +415,9 @@ window.addEventListener('click',function(e){
 <li><a href="https://www.fas.harvard.edu/navigating-fas-administrative-services" target="_blank" rel="noopener">Navigating FAS Administrative Services</a></li>
 <li><a href="https://socialscience.fas.harvard.edu/about-division-social-science" target="_blank" rel="noopener">About the Division of Social Science</a></li>
 <li><a href="https://socialscience.fas.harvard.edu/about-division-social-science/departments-centers" target="_blank" rel="noopener">Division departments and centers</a></li>
+<li><a href="https://www.huit.harvard.edu/mytp" target="_blank" rel="noopener">Multi-Year Technology Planning, HUIT</a> (the yearly planning cycle named above)</li>
 </ul>
-<p class="source">All requests, costs, hours, escalations and devices are synthetic and illustrative. Thresholds and rules are proposals, not HUIT or FAS policy. No internal data or system access was used.</p>
+<p class="source">All requests, costs, hours, escalations and devices are synthetic and illustrative. Thresholds and rules are proposals, not HUIT or FAS policy. No internal data or system access was used. The scenario studio applies standard statistical methods to synthetic data with a fixed seed.</p>
 </section>
 
 </main>
@@ -352,7 +431,7 @@ window.addEventListener('click',function(e){
 const $=id=>document.getElementById(id);
 const B='#416b7d',R='#a51c30',G='#9a7037',GR='#35644e',M='#55636e',L='#d9e0e3';
 const k$=n=>'$'+Math.round(n).toLocaleString()+'K';
-function go(id){const fd=$('fidx');if(fd&&fd.open)fd.close();const el=$(id);if(!el)return;let p=el.parentElement;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}el.scrollIntoView({block:'start'})}
+function go(id){const fd=$('fidx');if(fd&&fd.open)fd.close();const el=$(id);if(!el)return;if(el.tagName==='DETAILS')el.open=true;let p=el.parentElement;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}el.scrollIntoView({block:'start'})}
 function fig(title,svg,cap,more){return `<div class="fig-h"><b>${title}</b><button type="button" class="zoom no-print" aria-haspopup="dialog">Enlarge</button></div>${svg}<figcaption>${cap}</figcaption><template>${more||''}</template>`}
 function figWrap(title,svg,cap,more){return `<figure class="fig">${fig(title,svg,cap,more)}</figure>`}
 /* ---------- chart helpers ---------- */
@@ -501,6 +580,250 @@ function wiRender(){const B0=wiRun(WI0),S=wiRun(WI);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wip]');if(!b)return;WIK=+b.dataset.wip;WI={...WI0,...WIPRE[WIK][1]};wiRender()});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.wi){WI[t.dataset.wi]=+t.value;WIK=-1;wiRender();$('wi-pre').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'))}});
 document.addEventListener('change',e=>{if(e.target.id==='wipri'){WI.pri=e.target.value;WIK=-1;wiRender()}});
+
+/* ---------- initiatives ---------- */
+const GATES=[['Gate 1 · Approve','Scored, funded within the envelope or routed to governance. One owner and one benefit measure named.','Decided by: partner and divisional leadership'],['Gate 2 · Plan ready','Scope, HUIT hours by quarter, dependencies and top risks written down. Hours fit the capacity chart.','Decided by: sponsor and HUIT service owner'],['Gate 3 · Go-live ready','Unit has accepted the result. Change message and training are done. Support is handed to the HUIT service owner.','Decided by: sponsor and unit lead'],['Gate 4 · Benefit review','About 90 days after go-live, the measure is compared with its baseline and the result goes in the annual report.','Decided by: partner, then divisional leadership']];
+const PRG=['Research data and computing','Teaching and learning technology','Administrative systems','End-user devices','Security and compliance'];
+const PRGS=['Research','Teaching','Administrative','Devices','Security'];
+const SPON={'Research data and computing':'Research center director','Teaching and learning technology':'Director of teaching technology','Administrative systems':'Division administrator','End-user devices':'HUIT desktop service owner','Security and compliance':'HUIT security liaison'};
+const INIT=[['Survey platform consolidation',0,'Deliver','ok','Q1','Single agreement signed and three units moved','Unit licenses expire on different dates','Licenses reduced from three to one'],
+['Course sites to standard templates',1,'Deliver','ok','Q1','Templates live in four departments','Canvas roster sync fix','Course sites on standard templates'],
+['Qualitative analysis licenses',0,'Gate 1','ok','Q2','Shared pool agreement drafted','License counts from three units','One license pool, cost per user'],
+['Graduate workstation pool',3,'Plan','risk','Q2','Vendor quote confirmed','Equipment lead time','Share of devices within lifecycle policy'],
+['Research data storage expansion',0,'Plan','risk','Q3','HUIT hours confirmed for Q3','Q3 is over capacity','Restricted-data requests served within 10 days'],
+['Secure enclave for restricted data',4,'Governance review','late','Q3','FAS IT governance decision','Vendor contract','Open findings closed'],
+['Behavioral lab computer refresh',3,'Plan','ok','Q4','Allocation order agreed','Above the 60-device phasing line','Share of devices within lifecycle policy'],
+['Faculty web profile template',2,'Gate 1','ok','Q2','Template scope agreed with departments','Content from all ten units','Hours returned to department staff']];
+let INF=-1;
+const HL={ok:['On track','t-ok'],risk:['At risk','t-def'],late:['Late','t-no']};
+function renderInit(){
+ $('in-gates').innerHTML=GATES.map(g=>`<div class="tile"><b>${g[0]}</b><p style="font-size:14px;margin:4px 0">${g[1]}</p><p class="source" style="margin:0">${g[2]}</p></div>`).join('');
+ const cost=n=>REQ.find(r=>r[0]===n)[3];
+ $('in-prog').innerHTML=`<table><thead><tr><th>Program</th><th>Sponsor</th><th class="n">Initiatives</th><th class="n">In this sample</th><th class="n">Envelope</th><th>Outcome measure</th></tr></thead><tbody>${PRG.map((n,i)=>{const c=CAT.find(x=>x[0]===n),L=INIT.filter(x=>x[1]===i),sum=L.reduce((t,x)=>t+cost(x[0]),0);return `<tr><td>${n}</td><td>${SPON[n]}</td><td class="n">${L.length}</td><td class="n">$${sum}K${sum>c[1]?' <span class="tag t-gov">over, to governance</span>':''}</td><td class="n">$${c[1]}K</td><td>${c[3]}</td></tr>`}).join('')}</tbody></table>`;
+ $('in-tabs').innerHTML=['All'].concat(PRGS).map((n,i)=>`<button type="button" data-inf="${i-1}" aria-pressed="${i-1===INF}">${n}</button>`).join('');
+ const rows=INIT.filter(x=>INF<0||x[1]===INF);
+ $('in-table').innerHTML=`<table><thead><tr><th>Initiative</th><th>Program</th><th class="n">Cost $K</th><th>Stage</th><th>Health</th><th>Roadmap</th><th>Next milestone</th><th>Top risk or dependency</th><th>Benefit measure</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x[0]}</td><td>${PRGS[x[1]]}</td><td class="n">${cost(x[0])}</td><td>${x[2]}</td><td><span class="tag ${HL[x[3]][1]}">${HL[x[3]][0]}</span></td><td>${x[4]}</td><td>${x[5]}</td><td>${x[6]}</td><td>${x[7]}</td></tr>`).join('')}</tbody></table>`;
+ if(!$('in-ctl').dataset.built){$('in-ctl').dataset.built=1;$('in-ctl').innerHTML=`<label style="grid-column:1/-1">Initiative<select id="in-sel" style="width:100%;margin-top:4px">${INIT.filter(x=>x[2]!=='Governance review').map(x=>`<option>${x[0]}</option>`).join('')}</select></label><label>Cost change <output id="in-co">0%</output><input type="range" min="-20" max="60" step="5" value="0" id="in-cost" aria-label="Cost change percent"></label><label>Schedule slip <output id="in-so">0 quarters</output><input type="range" min="0" max="3" step="1" value="0" id="in-slip" aria-label="Schedule slip in quarters"></label><label style="grid-column:1/-1;font-weight:400"><input type="checkbox" id="in-ben" style="width:auto;margin:0 6px 0 0">The benefit measure changes</label>`}
+ initCheck()}
+function initCheck(){const n=$('in-sel').value,base=cost0(n),pc=+$('in-cost').value,sl=+$('in-slip').value,ben=$('in-ben').checked,nc=Math.round(base*(1+pc/100)),dc=nc-base,head=WI0.env-wiRun(WI0).used;
+ $('in-co').textContent=(pc>0?'+':'')+pc+'%';$('in-so').textContent=sl+(sl===1?' quarter':' quarters');
+ const t=[];let tag=['t-ok','Owner decides'];
+ if(nc>WI0.gov){t.push(`New cost $${nc}K is over the $${WI0.gov}K threshold. Route to FAS IT governance.`);tag=['t-gov','Route']}
+ if(dc>0&&(pc>10||dc>10)){t.push(`Cost rises $${dc}K. Sponsor re-confirms, and the envelope has $${head}K of room ${dc>head?'so something else is deferred or the envelope is raised':'so it fits'}.`);if(tag[0]==='t-ok')tag=['t-def','Re-confirm']}
+ else if(dc<0&&pc<-10)t.push(`Cost falls $${-dc}K. The released amount returns to the envelope for the next request.`);
+ if(sl>=2){t.push('Slip of two or more quarters. Re-sequence at the roadmap review with leadership.');if(tag[0]==='t-ok')tag=['t-def','Re-sequence']}
+ else if(sl===1)t.push('Slip of one quarter. Owner updates the roadmap and the partner notes it at the next review.');
+ if(ben){t.push('Benefit measure changed. Return to Gate 1 so leadership agrees the new measure.');tag=['t-gov','Route']}
+ if(!t.length)t.push('Within tolerance. The owner records the change in the log. No further approval.');
+ $('in-res').innerHTML=`<span class="tag ${tag[0]}">${tag[1]}</span> ${t.join(' ')}`}
+const cost0=n=>REQ.find(r=>r[0]===n)[3];
+document.addEventListener('click',e=>{const b=e.target.closest('[data-inf]');if(!b)return;INF=+b.dataset.inf;renderInit()});
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#in-ctl'))initCheck()});
+document.addEventListener('change',e=>{if(e.target.id==='in-sel')initCheck()});
+
+/* ---------- critical path (from the Registrar sample's method) ---------- */
+const CPT=[['T1','Gate 1 funding',2,[]],['T2','Survey agreement signed',4,['T1']],['T3','Three units moved',5,['T2']],['T4','Workstation quote',2,['T1']],['T5','Equipment delivered',6,['T4']],['T6','Imaging and allocation',2,['T4']],['T7','Pool installed in labs',3,['T5','T6']],['T8','Change message, training',2,['T3','T7']],['T9','Unit acceptance, Gate 3',1,['T8']],['T10','Term-start support ready',1,['T9']]];
+const CPD=19;let CPS={id:'T5',n:0};
+function cpm(id,n){const T=CPT.map(([i,nm,d,p])=>({i,nm,d:d+(i===id?n:0),d0:d,p})),by={};T.forEach(t=>by[t.i]=t);
+ T.forEach(t=>{t.es=t.p.length?Math.max(...t.p.map(x=>by[x].ef)):0;t.ef=t.es+t.d});
+ const end=Math.max(...T.map(t=>t.ef));
+ T.slice().reverse().forEach(t=>{const s=T.filter(x=>x.p.includes(t.i));t.lf=s.length?Math.min(...s.map(x=>x.ls)):CPD;t.ls=t.lf-t.d;t.fl=t.ls-t.es});
+ const mf=Math.min(...T.map(t=>t.fl));T.forEach(t=>t.cr=t.fl===mf);return{T,end,mf,late:Math.max(0,end-CPD)}}
+function cpChart(R){const W=440,rh=14,y0=6,H=y0+R.T.length*rh+24,x0=130,w=W-x0-12,span=Math.max(R.end,CPD)+1,X=v=>x0+v/span*w;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Critical path for ten tasks. Term-start support is ready in week ${R.end} against a term start in week ${CPD}.">`;
+ for(let k=0;k<=span;k+=5)s+=`<line x1="${X(k)}" x2="${X(k)}" y1="${y0}" y2="${H-18}" stroke="${L}"/><text x="${X(k)}" y="${H-6}" text-anchor="middle" class="a">${k}</text>`;
+ R.T.forEach((t,i)=>{const y=y0+i*rh,slip=t.d-t.d0;s+=`<text x="${x0-5}" y="${y+10}" text-anchor="end" class="a" style="fill:${t.cr?R_:'#22303a'}">${t.nm}</text><rect x="${X(t.es)}" y="${y+2}" width="${Math.max(2,X(t.ef)-X(t.es)-slip*w/span)}" height="9" rx="2" fill="${t.cr?R_:B}"><title>${t.nm}: weeks ${t.es} to ${t.ef}, float ${t.fl}</title></rect>${slip?`<rect x="${X(t.ef)-slip*w/span}" y="${y+2}" width="${slip*w/span}" height="9" rx="2" fill="${G}"><title>Slip of ${slip} weeks</title></rect>`:''}`});
+ return s+`<line x1="${X(CPD)}" x2="${X(CPD)}" y1="${y0}" y2="${H-18}" stroke="${GR}" stroke-width="1.8" stroke-dasharray="4 3"/><text x="${X(CPD)+3}" y="${H-20}" class="a" style="fill:${GR}">Term start</text></svg>`}
+const R_=R;
+function cpRender(){if(!$('cp-ctl').dataset.built){$('cp-ctl').dataset.built=1;$('cp-ctl').innerHTML=`<label style="grid-column:span 3">Task that slips<select id="cp-task" style="width:100%;margin-top:4px" aria-label="Task that slips">${CPT.map(t=>`<option value="${t[0]}">${t[0]} ${t[1]}</option>`).join('')}</select></label><label style="grid-column:span 3">Slip in weeks <output id="cp-no">0</output><input type="range" min="0" max="8" step="1" value="0" id="cp-slip" aria-label="Slip in weeks"></label>`;$('cp-task').value=CPS.id}
+ const R0=cpm(CPS.id,0),R1=cpm(CPS.id,CPS.n),t=R1.T.find(x=>x.i===CPS.id);$('cp-no').textContent=CPS.n;
+ const tbl=`<table><thead><tr><th>Task</th><th class="n">Weeks</th><th class="n">Start</th><th class="n">Finish</th><th class="n">Float</th></tr></thead><tbody>${R1.T.map(x=>`<tr><td>${x.i} ${x.nm}</td><td class="n">${x.d}</td><td class="n">${x.es}</td><td class="n">${x.ef}</td><td class="n">${x.fl}</td></tr>`).join('')}</tbody></table>`;
+ $('cp-fig').innerHTML=fig('Critical path to term start',cpChart(R1),`Red tasks have the least float. Gold shows the slip. Term-start support ready in week ${R1.end} of ${CPD}.`,`<p>Dates are calculated from durations and predecessors, not drawn. Float is the weeks a task can slip before the term-start date is missed. Durations are synthetic planning estimates to be confirmed by sponsors and HUIT service owners.</p>${tbl}`);
+ const path=R1.T.filter(x=>x.cr).map(x=>x.i).join(' → ');
+ let msg,tag;if(R1.late>0){tag=['t-no','Misses term start'];msg=`Support is ready in week ${R1.end}, ${R1.late} ${R1.late===1?'week':'weeks'} after term start. Re-sequence with leadership before work starts: add capacity to ${t.i}, split it, or move a dependent task.`}else if(R1.mf<=1){tag=['t-def','No margin left'];msg=`Ready in week ${R1.end}, with ${CPD-R1.end} ${CPD-R1.end===1?'week':'weeks'} of margin. Any further slip on the red path misses term start.`}else{tag=['t-ok','On track'];msg=`Ready in week ${R1.end}, ${CPD-R1.end} weeks before term start. ${CPS.n?`The slip uses ${CPS.n} of the ${R0.mf} weeks of float on this path.`:'The red path has the least float.'}`}
+ $('cp-take').innerHTML=`<span class="tag ${tag[0]}">${tag[1]}</span> ${msg} <span class="source" style="display:block;margin-top:4px">Red path: ${path}</span>`}
+document.addEventListener('input',e=>{if(e.target.id==='cp-slip'){CPS.n=+e.target.value;cpRender()}});document.addEventListener('change',e=>{if(e.target.id==='cp-task'){CPS.id=e.target.value;cpRender()}});
+
+/* ---------- what moves the result (one-at-a-time sensitivity) ---------- */
+function wiTor(){const P=x=>{const r=wiRun({...WI,...x});return r.deferred+r.over.length},base=P({});
+ const D=[['Envelope',[{env:200},{env:400}],'$200K','$400K'],['Request volume',[{vol:-20},{vol:30}],'−20%','+30%'],['HUIT capacity',[{cap:850},{cap:1250}],'850 h','1,250 h'],['Governance threshold',[{gov:60},{gov:150}],'$60K','$150K']].map(([n,[a,b],la,lb])=>({n,la,lb,a:P(a)-base,b:P(b)-base})).sort((p,q)=>Math.max(Math.abs(q.a),Math.abs(q.b))-Math.max(Math.abs(p.a),Math.abs(p.b)));
+ const W=440,rh=34,H=D.length*rh+34,x0=150,mid=x0+(W-x0-20)/2,mx=Math.max(1,...D.map(d=>Math.max(Math.abs(d.a),Math.abs(d.b)))),sc=(W-x0-20)/2/mx*.8;
+ const bar=(v,y,c,lab)=>{const x=v>=0?mid:mid+v*sc,w=Math.max(Math.abs(v)*sc,v?2:0);return `${v?`<rect x="${x}" y="${y}" width="${w}" height="12" rx="2" fill="${c}"><title>${lab}: ${v>0?'+':''}${v}</title></rect>`:`<line x1="${mid}" x2="${mid}" y1="${y}" y2="${y+12}" stroke="${c}" stroke-width="2"/>`}<text x="${v>=0?mid+w+4:mid+v*sc-4}" y="${y+10}" text-anchor="${v>=0?'start':'end'}" class="v">${v>0?'+':''}${v}</text>`};
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Change in pressure points when each setting moves, one at a time">`;
+ D.forEach((d,i)=>{const y=6+i*rh;s+=`<text x="${x0-8}" y="${y+10}" text-anchor="end" class="l">${d.n}</text><text x="${x0-8}" y="${y+24}" text-anchor="end" class="a">${d.la} · ${d.lb}</text>${bar(d.a,y,B,d.la)}${bar(d.b,y+14,G,d.lb)}`});
+ s+=`<line x1="${mid}" x2="${mid}" y1="2" y2="${H-26}" stroke="#55636e"/><text x="${mid}" y="${H-12}" text-anchor="middle" class="a">Now: ${base} pressure ${base===1?'point':'points'}</text><rect x="${x0}" y="${H-8}" width="9" height="6" fill="${B}"/><text x="${x0+12}" y="${H-2}" class="a">first value</text><rect x="${x0+80}" y="${H-8}" width="9" height="6" fill="${G}"/><text x="${x0+92}" y="${H-2}" class="a">second value</text></svg>`;
+ const top=D[0];$('wi-tor').innerHTML=fig('What moves the result',s,`Pressure points are deferred requests plus quarters over capacity. Each setting moves alone from the current settings.`,`<p>Pressure points = requests deferred for lack of envelope + quarters whose demand is over HUIT capacity. Governance items are not counted because they are routed, not deferred. Settings not shown (priority emphasis, cycle, device cost) do not change this measure.</p>`);
+ const lead=Math.max(Math.abs(top.a),Math.abs(top.b));$('wi-torN').innerHTML=lead?`<p class="lab">Reading</p><p><b>${top.n}</b> moves the result most, between ${top.la} and ${top.lb}. Settle that assumption with leadership first. This is a one-at-a-time test, so combined changes can differ.</p>`:`<p class="lab">Reading</p><p>No single change in this range moves the result. Combined changes can still matter, so try the presets above.</p>`}
+(function(){const f=wiRender;wiRender=function(){f();wiTor()}})();
+
+/* ---------- evidence gates (from the Sloan sample's stage-gate method) ---------- */
+const EVI=[['Gate 1 · Approve',['Scored with leadership-agreed weights','Funded within the envelope or routed to governance','One owner and one benefit measure named']],['Gate 2 · Plan ready',['Scope and HUIT hours by quarter written down','Dependencies and top risks written down','Hours fit the capacity chart']],['Gate 3 · Go-live ready',['Unit has accepted the result','Change message and training done','Support handed to the HUIT service owner']],['Gate 4 · Benefit review',['Measure compared with baseline, about 90 days after go-live','Result recorded in the annual report','Lessons logged for the next request']]];
+const EVS={};let EVN='';
+function evStart(n){const st=INIT.find(x=>x[0]===n)[2],k=st==='Deliver'?2:st==='Plan'?1:0;return Array.from({length:12},(_,i)=>Math.floor(i/3)<k)}
+function evRender(){const sel=INIT.filter(x=>x[2]!=='Governance review');if(!$('ev-ctl').dataset.built){$('ev-ctl').dataset.built=1;$('ev-ctl').innerHTML=`<label>Initiative<select id="ev-sel" style="width:100%;margin-top:4px" aria-label="Initiative for evidence gates">${sel.map(x=>`<option>${x[0]}</option>`).join('')}</select></label><div style="align-self:end"><button type="button" class="btn" id="ev-reset">Reset to sample state</button></div>`;EVN=sel[0][0]}
+ EVN=$('ev-sel').value;if(!EVS[EVN])EVS[EVN]=evStart(EVN);const T=EVS[EVN];let hold=-1;
+ const gs=EVI.map((g,i)=>{const n=T.slice(i*3,i*3+3).filter(Boolean).length;return{n,pass:n===3}});
+ for(let i=0;i<4;i++){if(!gs[i].pass){hold=i;break}}
+ $('ev-grid').innerHTML=EVI.map((g,i)=>{const s=gs[i],wait=hold>=0&&i>hold,tg=wait?['t-gov','Waits on Gate '+(hold+1)]:s.pass?['t-ok','Passed']:s.n?['t-def',s.n+' of 3']:['t-def','Open'];
+  return `<div class="tile"><b>${g[0]}</b> <span class="tag ${tg[0]}">${tg[1]}</span><div style="margin-top:6px">${g[1].map((x,j)=>`<label class="ev"><input type="checkbox" data-ev="${i*3+j}" ${T[i*3+j]?'checked':''}> <span>${x}</span></label>`).join('')}</div></div>`}).join('');
+ const done=T.filter(Boolean).length;
+ let msg;if(hold<0)msg=`<span class="tag t-ok">Complete</span> All four gates have evidence. The benefit result goes in the annual report.`;else{const nx=EVI[hold][1][T.slice(hold*3,hold*3+3).findIndex(v=>!v)];msg=`<span class="tag t-def">HOLD at ${EVI[hold][0].split(' · ')[0]}</span> ${gs[hold].n} of 3 items. Next evidence: ${nx.charAt(0).toLowerCase()+nx.slice(1)}.`}
+ $('ev-res').innerHTML=`${msg} <span class="source" style="display:block;margin-top:4px">${done} of 12 evidence items ticked. Ticks are a user-entered scenario, not proof of approval. Gate decisions stay with the people named above.</span>`}
+document.addEventListener('change',e=>{if(e.target.id==='ev-sel')evRender();if(e.target.dataset&&e.target.dataset.ev!==undefined){const k=e.target.dataset.ev;EVS[EVN][+k]=e.target.checked;evRender();const nb=document.querySelector('[data-ev="'+k+'"]');if(nb)nb.focus()}});
+document.addEventListener('click',e=>{if(e.target.id==='ev-reset'){delete EVS[EVN];evRender()}});
+
+/* ---------- partners, roles and rhythm (from the Sloan sample's responsibility table) ---------- */
+const RP=['Divisional leadership','Department administrators','HUIT service owners','FAS IT governance','FAS counterparts','Technology Partner'];
+const RACI=[['Intake of IT investment requests','I','C','C','I','I','A/R'],['Scoring and prioritizing within the resource budget','A','C','C','I','I','R'],['Divisional demand plan and roadmap','A','C','R','I','I','R'],['Shared solutions with FAS counterparts','I','C','C','C','R','A/R'],['Annual report of IT investments and impact','A','C','C','I','I','R'],['First point of escalation','I','C','R','I','I','A/R'],['Limited service catalog exceptions','I','C','C','A','I','R'],['Computer refresh and allocation','I','C','R','I','I','A/R'],['Communicating IT change initiatives','C','I','C','I','I','A/R']];
+const RCL={A:'t-gov','A/R':'t-gov',R:'t-ok',C:'t-def',I:''};
+function raciRender(){const one=RACI.every(r=>r.slice(1).filter(x=>x.startsWith('A')).length===1);
+ $('raci-tab').innerHTML=`<table><thead><tr><th>Activity from the posting</th>${RP.map(p=>`<th>${p}</th>`).join('')}</tr></thead><tbody>${RACI.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(x=>`<td style="text-align:center">${RCL[x]?`<span class="tag ${RCL[x]}">${x}</span>`:`<span class="source">${x}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ $('raci-chk').textContent=one?'Check passed: every row has exactly one accountable role.':'Check failed: a row has no accountable role or more than one.'}
+
+/* ---------- scenario studio (from the HBS sample: 16 methods x 6 areas = 96) ---------- */
+const STUDIO=(function(){/* Scenario studio core: 16 methods x 6 areas = 96 synthetic cases. No DOM here. */
+const SA=[
+ {n:'Intake and demand',s:'Intake',h:'Intake',u:'requests',item:'requests',b:19,lim:240,limWhy:'the number the triage process can handle',ct:4,pr:5,ctWhat:'days to first response',p0:.62,p0Txt:'of requests answered within 5 days',pilot:'a standard intake form',k:'Requests'},
+ {n:'Portfolio and investment',s:'Portfolio',h:'Invest',u:'$K',item:'funded requests',b:35,lim:450,limWhy:'the $450K envelope',ct:21,pr:30,ctWhat:'days from request to decision',p0:.70,p0Txt:'of decisions made within 30 days',pilot:'a one-page scoring brief',k:'Dollars'},
+ {n:'Delivery and schedule',s:'Delivery',h:'Deliver',u:'HUIT hours',item:'initiatives',b:335,lim:4200,limWhy:'four quarters of HUIT capacity at 1,050 hours each',ct:35,pr:45,ctWhat:'days from plan ready to go-live',p0:.58,p0Txt:'of go-lives in the planned quarter',pilot:'a plan-ready checklist',k:'Hours'},
+ {n:'Research data and computing',s:'Research data',h:'Data',u:'TB',item:'restricted-data requests',b:7,lim:88,limWhy:'the storage the current allocation holds',ct:10,pr:10,ctWhat:'days to provide restricted-data access',p0:.66,p0Txt:'of access requests met within 10 days',pilot:'a pre-approved access package',k:'Storage'},
+ {n:'Security and regulated data',s:'Security',h:'Secure',u:'findings',item:'findings',b:3,lim:38,limWhy:'the findings the security liaison can close in a year',ct:14,pr:14,ctWhat:'days to close a finding',p0:.55,p0Txt:'of findings closed on time',pilot:'a monthly findings review',k:'Findings'},
+ {n:'Service and support',s:'Service',h:'Help',u:'tickets',item:'tickets',b:140,lim:1750,limWhy:'the tickets the support team can answer within its promise',ct:2,pr:3,ctWhat:'days to answer a ticket',p0:.72,p0Txt:'of tickets answered within 3 days',pilot:'a self-service guide',k:'Tickets'}
+];
+const SF=[['Forecast','F','#476575','A range for the number and the chance of crossing a limit.'],['Predict and rank','P','#a51c30','A score that tells a person where to look first.'],['Time to event','T','#9a7037','How long until something happens, counting cases still open.'],['Segment and describe','S','#35644e','Groups or concentration that show where to focus.'],['Test and compare','E','#6a4c93','Whether a change made a difference, and how large a test must be.'],['Monitor and assure','M','#6f7f89','An early flag when data or amounts drift from normal.']];
+const SM=[
+ ['Monte Carlo annual total',0,A=>`Will the year's ${A.u} stay within ${A.limWhy}?`],
+ ['Gamma-Poisson arrivals',0,A=>`How many ${A.u} should we expect over the rest of the year?`],
+ ['Forecast method backtest',0,A=>`Which forecast method should predict next month's ${A.u}?`],
+ ['Rate comparison between groups',0,A=>`Do units on the new process generate a different rate of ${A.item} than units without it?`],
+ ['Ridge logistic risk score',1,A=>`Which ${A.item} are most likely to slip, so a person can look at them first?`],
+ ['Boosted challenger vs simple score',1,A=>`Does a boosted-tree challenger beat the simple score for ${A.item}?`],
+ ['Kaplan-Meier time to close',2,A=>`How long until ${A.item} are closed, counting the ones still open?`],
+ ['Cycle-time percentiles',2,A=>`What share of ${A.item} meet the promise of ${A.pr} days?`],
+ ['Rule-based requester segments',3,A=>`Which requesters need a check-in: frequent, recent or dormant?`],
+ ['Concentration and Gini',3,A=>`Do a few requesters generate most of the ${A.u}?`],
+ ['k-means grouping',3,A=>`Do ${A.item} fall into natural groups that need different handling?`],
+ ['Pilot size and power',4,A=>`How large must a pilot of ${A.pilot} be to show a real change?`],
+ ['Bayesian pilot comparison',4,A=>`What is the chance ${A.pilot} beats the current process?`],
+ ['Holdout lift with interval',4,A=>`Did ${A.pilot} change the share ${A.p0Txt}, or could it be noise?`],
+ ['Drift check (PSI)',5,A=>`Has the mix of ${A.item} drifted from last year?`],
+ ['Robust outlier flags',5,A=>`Which ${A.u} entries look like keying or coding errors?`]
+];
+function mkrng(seed){let s=(seed|0)>>>0;return()=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return(s+.5)/4294967296}}
+const sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>a.length?sum(a)/a.length:0,sdv=a=>{const m=avg(a);return Math.sqrt(avg(a.map(v=>(v-m)**2)))};
+const qnt=(a,p)=>{const s=a.slice().sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.max(0,Math.floor(p*(s.length-1)+.5)))]};
+const norm=r=>Math.sqrt(-2*Math.log(r()))*Math.cos(2*Math.PI*r());
+const poisson=(r,l)=>{if(l>30)return Math.max(0,Math.round(l+Math.sqrt(l)*norm(r)));let n=0,p=1,z=Math.exp(-l);do{n++;p*=r()}while(p>z);return n-1};
+function gamma(r,k){if(k<1)return gamma(r,k+1)*Math.pow(r(),1/k);const d=k-1/3,c=1/Math.sqrt(9*d);for(;;){const x=norm(r),v=(1+c*x)**3;if(v<=0)continue;const u=r();if(u<1-.0331*x**4||Math.log(u)<.5*x*x+d*(1-v+Math.log(v)))return d*v}}
+const sig=x=>1/(1+Math.exp(-x));
+function lin(x,y){const mx=avg(x),my=avg(y),b=sum(x.map((v,i)=>(v-mx)*(y[i]-my)))/Math.max(1e-12,sum(x.map(v=>(v-mx)**2)));return[my-b*mx,b]}
+function classify(r,n,shift=0){return Array.from({length:n},()=>{const x=norm(r)+shift,z=norm(r),p=sig(-.6+1.05*x+.55*z+.55*(x>0&&z>0));return{x,z,y:r()<p?1:0}})}
+function logit(rows,pen=.03){let b=[0,0,0];for(let k=0;k<300;k++){const g=[0,0,0];rows.forEach(o=>{const x=[1,o.x,o.z],e=sig(sum(x.map((v,i)=>v*b[i])))-o.y;x.forEach((v,i)=>g[i]+=e*v)});b=b.map((v,i)=>v-.6*(g[i]/rows.length+(i?pen*v:0)))}return o=>sig(b[0]+b[1]*o.x+b[2]*o.z)}
+function score(rows,p){const s=rows.map(o=>({y:o.y,p:p(o)})).sort((a,b)=>b.p-a.p),pos=sum(s.map(o=>o.y)),neg=s.length-pos;let auc=0,seen=0;for(let i=0;i<s.length;){let j=i;while(j<s.length&&s[j].p===s[i].p)j++;const a=sum(s.slice(i,j).map(o=>o.y)),b=j-i-a;auc+=a*(neg-seen-b/2);seen+=b;i=j}return{auc:pos&&neg?auc/(pos*neg):.5,brier:avg(s.map(o=>(o.p-o.y)**2)),lift:pos?avg(s.slice(0,Math.ceil(s.length*.2)).map(o=>o.y))/(pos/s.length):1}}
+function stumps(train){let pred=train.map(()=>0);const models=[];for(let k=0;k<14;k++){let best=null;for(const key of['x','z'])for(const cut of[-1,-.5,0,.5,1]){const L=[],Rr=[];train.forEach((o,i)=>(o[key]<cut?L:Rr).push(o.y-sig(pred[i])));const l=avg(L),rr=avg(Rr),err=sum(train.map((o,i)=>(o.y-sig(pred[i])-(o[key]<cut?l:rr))**2));if(!best||err<best.err)best={key,cut,l,rr,err}}models.push(best);pred=pred.map((v,i)=>v+1.1*(train[i][best.key]<best.cut?best.l:best.rr))}return o=>sig(sum(models.map(m=>1.1*(o[m.key]<m.cut?m.l:m.rr))))}
+const fx=(v,d=0)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'n/a';
+const pc=(v,d=0)=>Number.isFinite(v)?(v*100).toFixed(d)+'%':'n/a';
+const hist=(arr,n)=>{const lo=Math.min(...arr),hi=Math.max(...arr),w=(hi-lo)/n||1;return Array.from({length:n},(_,j)=>{const a=lo+w*j,b=a+w;return[fx(a,a<10?1:0),arr.filter(x=>x>=a&&(j===n-1?x<=b:x<b)).length]})};
+
+/* run(i,a,stress,seed) -> {m:[[title,value]],c:[[label,value]],cl:chartLabel,note,read} */
+function runCase(i,a,stress,seed){
+ const A=SA[a],v=stress/100,r=mkrng(seed+1009*a+97*i),b=A.b,u=A.u;let m=[],c=[],cl='',note='',read='';
+ if(i===0){const paths=Array.from({length:1500},()=>sum(Array.from({length:12},(_,j)=>Math.max(0,b*(1+v/2)*(1+.18*Math.sin(j*Math.PI/6))*(1+(.12+v/3)*norm(r))))));const over=avg(paths.map(x=>+(x>A.lim)));
+  m=[['P10',fx(qnt(paths,.1))+' '+u],['P50',fx(qnt(paths,.5))+' '+u],['P90',fx(qnt(paths,.9))+' '+u],['Chance above limit',pc(over)]];c=hist(paths,9);cl='Simulated annual total, count of 1,500 paths';
+  note='Twelve months with an academic-calendar swing and random variation. Stress raises demand and widens the variation.';read=`Limit is ${fx(A.lim)} ${u}, ${A.limWhy}. The middle case is ${fx(qnt(paths,.5))}, and ${pc(over)} of paths cross the limit.`}
+ else if(i===1){const paths=Array.from({length:1200},()=>{const lam=gamma(r,20)/20*b*(1+v);return sum(Array.from({length:7},()=>poisson(r,lam)))});const lim7=A.lim*7/12,over=avg(paths.map(x=>+(x>lim7)));
+  m=[['Expected',fx(avg(paths))+' '+u],['P90',fx(qnt(paths,.9))+' '+u],['Limit, 7 months',fx(lim7)],['Chance above limit',pc(over)]];c=hist(paths,9);cl='Simulated arrivals, December to June';
+  note='A shared rate that itself varies (gamma), then random arrivals month by month (Poisson). It shows how a busy stretch can happen without any change in the average.';read=`Expect about ${fx(avg(paths))} ${u} for the rest of the year, and up to ${fx(qnt(paths,.9))} in one case in ten.`}
+ else if(i===2){const x=Array.from({length:60},(_,j)=>Math.max(1,b*(.9+.004*j)*(1+.2*Math.sin(j*Math.PI/6))+norm(r)*b*.05+(j>=48?b*v*.4:0)));
+  const SN=tr=>tr.slice(-12),NG=tr=>{const g=sum(tr.slice(-12))/sum(tr.slice(-24,-12));return tr.slice(-12).map(z=>z*g)},
+  LT=tr=>{const yrs=tr.length/12,logs=tr.map(Math.log),sl=[];for(let j=0;j<12;j++){const t=Array.from({length:yrs},(_,k)=>k*12+j);sl.push(lin(t,t.map(k=>logs[k]))[1])}const bb=avg(sl),ic=Array.from({length:12},(_,j)=>avg(Array.from({length:yrs},(_,k)=>logs[k*12+j]-bb*(k*12+j)))),res=logs.map((z,k)=>z-ic[k%12]-bb*k),sm=avg(res.map(Math.exp));return Array.from({length:12},(_,j)=>Math.exp(ic[j]+bb*(tr.length+j))*sm)},
+  LM=tr=>{const lv=avg(tr.slice(-12)),idx=Array.from({length:12},(_,j)=>avg(Array.from({length:tr.length/12},(_,k)=>tr[k*12+j]))/avg(tr));return idx.map(z=>lv*z)};
+  const MS=[['Seasonal naive',SN],['Naive + growth',NG],['Log trend + month',LT],['Level x month index',LM]];
+  const res=MS.map(([n,f])=>{const dev=avg([24,36].map(k=>{const y=x.slice(k,k+12),p=f(x.slice(0,k));return sum(y.map((z,j)=>Math.abs(z-p[j])))/sum(y)})),p=f(x.slice(0,48)),y=x.slice(48);return{n,dev,test:sum(y.map((z,j)=>Math.abs(z-p[j])))/sum(y),next:f(x)[0]}});
+  const w=res.slice().sort((p,q)=>p.dev-q.dev)[0],base=res[0];
+  m=[['Chosen on past years',w.n],['Held-out error, chosen',pc(w.test,1)],['Held-out error, seasonal naive',pc(base.test,1)],['Next month',fx(w.next)+' '+u]];c=res.map(q=>[q.n,+(q.dev*100).toFixed(1)]);cl='Error on earlier years, percent (lower is better)';
+  note='Sixty synthetic months. Each method forecasts a year it has not seen, twice. The method is chosen on those years and then checked on the last year.';read=`${w.n} won on earlier years. On the last year its error was ${pc(w.test,1)} against ${pc(base.test,1)} for the simple seasonal baseline.`}
+ else if(i===3){const E=[120,120],ra=b/10*.6,rb=ra*(1.22+v*1.2),ya=poisson(r,ra*E[0]),yb=poisson(r,rb*E[1]),RA=Math.max(.5,ya)/E[0],RB=Math.max(.5,yb)/E[1],rr=RB/RA,se=Math.sqrt(1/Math.max(1,ya)+1/Math.max(1,yb)),lo=Math.exp(Math.log(rr)-1.96*se),hi=Math.exp(Math.log(rr)+1.96*se);
+  m=[['Rate, current process',fx(RA,2)+' per unit-month'],['Rate, new process',fx(RB,2)+' per unit-month'],['Rate ratio',fx(rr,2)+'x'],['95% interval',fx(lo,2)+' to '+fx(hi,2)]];c=[['Current',+RA.toFixed(3)],['New',+RB.toFixed(3)]];cl='Events per unit-month';
+  note='Counts divided by exposure (units times months) so a larger group is not mistaken for a higher rate. An interval that includes 1.0 means the difference may be noise.';read=lo>1||hi<1?`The interval excludes 1.0, so the two groups differ beyond normal variation. That is a difference in rates, not proof of cause.`:`The interval includes 1.0, so the difference could be noise. Collect more months before acting.`}
+ else if(i===4||i===5){const tr=classify(r,400),te=classify(r,240,v*1.5),pm=logit(tr,.04),s=score(te,pm),ch=i===5?score(te,stumps(tr)):score(te,logit(tr,0));
+  if(i===4){m=[['AUC (0.5 is chance)',fx(s.auc,3)],['Top-fifth lift',fx(s.lift,2)+'x'],['Brier score',fx(s.brier,3)],['Unpenalized AUC',fx(ch.auc,3)]];c=[['Ridge AUC',+s.auc.toFixed(3)],['Unpenalized AUC',+ch.auc.toFixed(3)]];cl='Area under the curve on a later period';read=`The top fifth of scored ${A.item} slips ${fx(s.lift,2)} times as often as average, so a person can look there first. The score ranks work. It never decides.`}
+  else{const gain=ch.auc-s.auc;m=[['Simple score AUC',fx(s.auc,3)],['Boosted AUC',fx(ch.auc,3)],['Difference',(gain>=0?'+':'')+fx(gain,3)],['Choose',gain>.03?'Boosted, with review':'Simple score']];c=[['Simple score',+s.auc.toFixed(3)],['Boosted',+ch.auc.toFixed(3)]];cl='Area under the curve on a later period';read=gain>.03?`The challenger gains ${fx(gain,3)} AUC. That is enough to justify the harder explanation, if a person reviews its output.`:`The gain is ${fx(gain,3)}. It does not justify a model that is harder to explain.`}
+  note='Synthetic records with two features. Trained on one period and scored on a later one. Age, gender, race and similar attributes are never used.'}
+ else if(i===6){const h=.12/(1+v),co=Array.from({length:140},()=>{const t=Math.ceil(-Math.log(r())/h),cn=5+Math.floor(r()*19);return{t:Math.min(t,cn),e:t<=cn}});let S=1;const cur=[];for(let t=1;t<=24;t++){const risk=co.filter(o=>o.t>=t).length,d=co.filter(o=>o.t===t&&o.e).length;if(risk)S*=1-d/risk;cur.push(S)}
+  const med=cur.findIndex(z=>z<=.5);m=[['Closed within 6 weeks',pc(1-cur[5])],['Closed within 12 weeks',pc(1-cur[11])],['Median',med>=0?(med+1)+' weeks':'Not reached'],['Still open at cutoff',String(co.filter(o=>!o.e).length)]];c=[3,6,9,12,18,24].map(t=>['Week '+t,+(100*(1-cur[t-1])).toFixed(0)]);cl='Percent closed by week';
+  note='Cases still open are counted up to their last day instead of being dropped. Dropping them would make closing look faster than it is.';read=`${pc(1-cur[11])} are closed within 12 weeks. ${med>=0?`Half are closed by week ${med+1}.`:'Fewer than half are closed within 24 weeks.'}`}
+ else if(i===7){const mu=Math.log(A.ct),sg=.55+v*.8,t=Array.from({length:300},()=>Math.exp(mu+sg*norm(r))),ok=avg(t.map(x=>+(x<=A.pr)));
+  m=[['Median',fx(qnt(t,.5),1)+' days'],['85th percentile',fx(qnt(t,.85),1)+' days'],['95th percentile',fx(qnt(t,.95),1)+' days'],['Inside '+A.pr+' days',pc(ok)]];c=hist(t,9);cl='Days, count of 300 cases';
+  note='Cycle times are skewed, so the median hides the long tail. A promise should be set on a high percentile, not on the average.';read=`The median is ${fx(qnt(t,.5),1)} ${'days'} but the 85th percentile is ${fx(qnt(t,.85),1)}. ${pc(ok)} meet the ${A.pr}-day promise (${A.ctWhat}).`}
+ else if(i===8){const rq=Array.from({length:120},()=>({n:Math.max(0,Math.round(gamma(r,1.6)*2.2*(1+v))),mo:Math.min(18,Math.floor(-Math.log(r())*5))}));const seg={'Frequent':rq.filter(o=>o.n>=5),'Recent, light':rq.filter(o=>o.n<5&&o.mo<=3),'Quiet':rq.filter(o=>o.n<5&&o.mo>3&&o.mo<=6),'Dormant':rq.filter(o=>o.n<5&&o.mo>6)};
+  m=Object.entries(seg).map(([k,x])=>[k,String(x.length)]);c=Object.entries(seg).map(([k,x])=>[k,x.length]);cl='Requesters in each segment (of 120)';note='Simple rules on how often and how recently someone asked. The rules are written down so a person can explain them, then checked against what happens after each check-in.';read=`${seg['Frequent'].length} frequent requesters may be ready for a shared solution. ${seg['Dormant'].length} have not asked in over six months and may be struggling with the process, not free of needs.`}
+ else if(i===9){const x=Array.from({length:40},()=>Math.exp((.9+v)*norm(r))).sort((p,q)=>p-q),T=sum(x);let cum=0;const lz=x.map(z=>(cum+=z)/T),g=1-2*avg(lz)+1/x.length;const top=sum(x.slice(-8))/T;
+  m=[['Top 20% share',pc(top)],['Gini',fx(g,2)],['Top requester share',pc(x[x.length-1]/T)]];c=[0,1,2,3,4,5,6,7,8,9].map(k=>[(k+1)*10+'%',+(100*lz[Math.min(39,(k+1)*4-1)]).toFixed(0)]);cl='Cumulative share of '+u+' from the smallest requesters';note='A Lorenz curve shows concentration. A high Gini means a few requesters drive most of the volume.';read=`The top fifth of 40 requesters account for ${pc(top)} of ${u}. ${top>.5?'A shared solution for them would move the total most.':'The load is spread out, so a single shared fix would help only a little.'}`}
+ else if(i===10){let x=Array.from({length:150},(_,j)=>[j%3*2+norm(r)*(.5+v),((j%3)-1)*1.3+norm(r)*.6,j%3+norm(r)*.7]);const mu=[0,1,2].map(k=>avg(x.map(z=>z[k]))),sd=[0,1,2].map(k=>sdv(x.map(z=>z[k]))||1);x=x.map(z=>z.map((q,k)=>(q-mu[k])/sd[k]));let cc=[x[0],x[1],x[2]],as=[];const d2=(p,q)=>sum(p.map((z,j)=>(z-q[j])**2));for(let n=0;n<25;n++){as=x.map(z=>cc.map(y=>d2(z,y)).reduce((bst,q,j,arr)=>q<arr[bst]?j:bst,0));cc=cc.map((z,k)=>{const g=x.filter((_,j)=>as[j]===k);return g.length?[0,1,2].map(d=>avg(g.map(y=>y[d]))):z})}
+  const sil=avg(x.map((z,j)=>{const own=x.filter((_,k)=>as[k]===as[j]&&k!==j),a1=own.length?avg(own.map(y=>Math.sqrt(d2(z,y)))):0,bb=Math.min(...[0,1,2].filter(k=>k!==as[j]).map(k=>{const o=x.filter((_,q)=>as[q]===k);return o.length?avg(o.map(y=>Math.sqrt(d2(z,y)))):9}));return Math.max(a1,bb)?(bb-a1)/Math.max(a1,bb):0}));const sz=[0,1,2].map(k=>as.filter(q=>q===k).length).sort((p,q)=>q-p);
+  m=[['Group sizes',sz.join(' / ')],['Silhouette',fx(sil,2)],['Reading',sil>.5?'Clear groups':sil>.25?'Loose groups':'No real groups']];c=sz.map((n,k)=>['Group '+(k+1),n]);cl='Records per group (of 150)';note='Three groups from three standardized features. The silhouette says whether the groups are real. Weak groups are not worth separate handling.';read=sil>.25?`The groups are ${sil>.5?'clear':'loose'} (silhouette ${fx(sil,2)}). Different handling could be tested for each.`:`The silhouette of ${fx(sil,2)} says the groups are weak, so one process for all is the safer choice.`}
+ else if(i===11){const p0=A.p0,dl=.04+v*.12,p1=Math.min(.97,p0+dl),pb=(p0+p1)/2,n=Math.ceil((1.96*Math.sqrt(2*pb*(1-pb))+.841621*Math.sqrt(p0*(1-p0)+p1*(1-p1)))**2/dl**2),wk=Math.ceil(2*n/Math.max(1,b)*4.3);
+  m=[['Baseline',pc(p0)],['Meaningful change',fx(dl*100,1)+' points'],['Needed per group',fx(n)],['Weeks to run',wk>52?'over a year':String(wk)]];c=[.03,.05,.08,.12,.2].map(d=>{const p1b=Math.min(.97,p0+d),pm=(p0+p1b)/2;return['+'+fx(d*100,0)+' pts',Math.ceil((1.96*Math.sqrt(2*pm*(1-pm))+.841621*Math.sqrt(p0*(1-p0)+p1b*(1-p1b)))**2/d**2)]});cl='Needed per group for a smaller or larger change';note='80% power and 5% error. Smaller changes need far more cases. If the weeks to run are too long, the pilot cannot answer the question this year.';read=`To see a ${fx(dl*100,1)}-point change in the share ${A.p0Txt}, each group needs about ${fx(n)} cases. At current volume that is ${wk>52?'more than a year':wk+' weeks'}.`}
+ else if(i===12){const n=400,p0=A.p0,p1=Math.min(.97,p0+.02+v*.08),a1=sum(Array.from({length:n},()=>+(r()<p0))),b1=sum(Array.from({length:n},()=>+(r()<p1))),post=Array.from({length:2000},()=>{const x=gamma(r,a1+1),y=gamma(r,n-a1+1),z=gamma(r,b1+1),w=gamma(r,n-b1+1);return z/(z+w)-x/(x+y)}),pb=avg(post.map(d=>+(d>0)));
+  m=[['Current process',pc(a1/n,1)],['Pilot',pc(b1/n,1)],['Chance pilot is better',pc(pb)],['Typical gain',fx(qnt(post,.5)*100,1)+' points']];c=hist(post.map(d=>d*100),9);cl='Possible difference in points, 2,000 draws';note='Each rate is a distribution, not a single number. The chance the pilot is better is the share of draws where it is ahead. It is not the same as a significance test.';read=`The chance the pilot beats the current process is ${pc(pb)}. ${pb>.9?'Strong enough to scale with review.':pb>.7?'Promising, but keep the holdout running.':'Not enough to change the process.'}`}
+ else if(i===13){const n=500,p0=A.p0,p1=Math.min(.97,p0+.02+v*.08),a1=sum(Array.from({length:n},()=>+(r()<p0))),b1=sum(Array.from({length:n},()=>+(r()<p1))),pa=a1/n,pb=b1/n,se=Math.sqrt(pa*(1-pa)/n+pb*(1-pb)/n),d=pb-pa,lo=d-1.96*se,hi=d+1.96*se;
+  m=[['Holdout',pc(pa,1)],['Pilot',pc(pb,1)],['Difference',(d>=0?'+':'')+fx(d*100,1)+' points'],['95% interval',fx(lo*100,1)+' to '+fx(hi*100,1)]];c=[['Lower',+(lo*100).toFixed(1)],['Estimate',+(d*100).toFixed(1)],['Upper',+(hi*100).toFixed(1)]];cl='Difference in percentage points';note='The pilot group is compared with a holdout that kept the current process. An interval that crosses zero cannot be told apart from noise.';read=lo>0?`The interval stays above zero, so the pilot is ahead beyond normal variation. Check subgroups before expanding.`:`The interval crosses zero. Keep the holdout and do not claim a gain yet.`}
+ else if(i===14){const tr=classify(r,400),pm=logit(tr),ref=classify(r,300),now=classify(r,300,v*2.2),bin=o=>Math.min(4,Math.floor(pm(o)*5)),sh=(rows)=>Array.from({length:5},(_,j)=>(rows.filter(o=>bin(o)===j).length+.5)/(rows.length+2.5)),pr=sh(ref),pn=sh(now),psi=sum(pr.map((z,j)=>(pn[j]-z)*Math.log(pn[j]/z)));
+  m=[['PSI',fx(psi,3)],['Status',psi<.1?'Stable':psi<.25?'Watch':'Investigate'],['Top bin, last year',pc(pr[4],1)],['Top bin, now',pc(pn[4],1)]];c=pr.flatMap((z,j)=>[[(j+1)+' ref',+(z*100).toFixed(1)],[(j+1)+' now',+(pn[j]*100).toFixed(1)]]);cl='Share of records in each score bin, percent';note='The population stability index compares today with the reference year. Under 0.10 is stable, 0.10 to 0.25 is a watch, over 0.25 means investigate before trusting the score.';read=psi<.1?`The mix of ${A.item} looks like last year, so the score can stay in use.`:`The mix has moved (PSI ${fx(psi,2)}). ${psi<.25?'Watch it next month.':'Review the score with its owner before using it.'}`}
+ else{const n=200,x=Array.from({length:n},()=>Math.exp(Math.log(b)+.35*norm(r))),errs=[];const k=5+Math.round(v*20);for(let j=0;j<k;j++){const ix=Math.floor(r()*n);x[ix]*=r()<.5?10:.1;errs.push(ix)}const med=qnt(x,.5),mad=qnt(x.map(z=>Math.abs(z-med)),.5)||1,fl=x.map((z,j)=>Math.abs(.6745*(z-med)/mad)>3.5?j:-1).filter(j=>j>=0),uniq=[...new Set(errs)],hit=fl.filter(j=>uniq.includes(j)).length;
+  m=[['Entries checked',String(n)],['Flagged',String(fl.length)],['Real errors caught',hit+' of '+uniq.length],['False flags',String(fl.length-hit)]];c=[['Flagged',fl.length],['Real errors',uniq.length],['Caught',hit],['False flags',fl.length-hit]];cl='Entries';note='A robust z-score uses the median and the median absolute deviation, so a few bad entries do not hide themselves. A person checks every flag. Nothing is changed automatically.';read=`${fl.length} entries are flagged. ${hit} of ${uniq.length} planted errors were caught and ${fl.length-hit} flags were false alarms, so each flag needs a person's check.`}
+ return{m,c,cl,note,read,q:SM[i][2](A)}
+}
+return{SA,SM,SF,runCase}})();
+let SD={m:2,a:2,stress:0,seed:27};
+function sdChart(rows,label){const n=rows.length,W=440;let s;
+ if(n>6){const H=150,x0=30,ww=W-x0-10,bw=ww/n,mx=Math.max(1,...rows.map(r=>r[1]));s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">`+[0,.5,1].map(f=>`<line x1="${x0}" x2="${W-6}" y1="${112-f*92}" y2="${112-f*92}" stroke="${L}"/><text x="${x0-4}" y="${116-f*92}" text-anchor="end" class="a">${(mx*f).toFixed(mx<10?1:0)}</text>`).join('')+rows.map((r,i)=>{const h=r[1]/mx*92,x=x0+i*bw+bw*.15;return `<rect x="${x}" y="${112-h}" width="${bw*.7}" height="${Math.max(1,h)}" rx="2" fill="${/now/.test(r[0])?G:B}"><title>${r[0]}: ${r[1]}</title></rect><text x="${x+bw*.35}" y="${128}" text-anchor="middle" class="a">${String(r[0])}</text>`}).join('')+`</svg>`}
+ else{const rh=22,H=n*rh+10,x0=140,vals=rows.map(r=>r[1]),lo=Math.min(0,...vals),hi=Math.max(0,...vals)||1,ww=W-x0-60,X=v=>x0+(v-lo)/(hi-lo)*ww;s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}"><line x1="${X(0)}" x2="${X(0)}" y1="2" y2="${H-4}" stroke="#55636e"/>`+rows.map((r,i)=>{const y=4+i*rh,a=X(Math.min(0,r[1])),b=X(Math.max(0,r[1]));return `<text x="${x0-6}" y="${y+12}" text-anchor="end" class="l">${r[0]}</text><rect x="${a}" y="${y}" width="${Math.max(2,b-a)}" height="15" rx="3" fill="${B}"><title>${r[0]}: ${r[1]}</title></rect><text x="${b+5}" y="${y+12}" class="v">${r[1]}</text>`}).join('')+`</svg>`}
+ return s}
+function sdRender(){const{SA,SM,SF}=STUDIO,A=SA[SD.a],r=STUDIO.runCase(SD.m,SD.a,SD.stress,SD.seed),f=SF[SM[SD.m][1]];
+ if(!$('sd-map').dataset.built){$('sd-map').dataset.built=1;
+  $('sd-map').innerHTML=`<div class="sd-row sd-h"><span></span>${SA.map(a=>`<span class="sd-hd" title="${a.n}" data-f="${a.s}" data-s="${a.h}"></span>`).join('')}</div>`+SM.map((m,i)=>`<div class="sd-row"><span class="sd-m"><i style="background:${SF[m[1]][2]}"></i>${m[0]}</span>${SA.map((a,j)=>`<button type="button" class="sd-c" style="--fc:${SF[m[1]][2]}" data-sdm="${i}" data-sda="${j}" aria-label="${m[0]}, ${a.s}" title="${m[2](a).replace(/"/g,'&quot;')}"></button>`).join('')}</div>`).join('');
+  $('sd-leg').innerHTML=SF.map(x=>`<span><i style="background:${x[2]}"></i>${x[0]}</span>`).join('');
+  $('sd-ctl').innerHTML=`<label>Stress <output id="sd-so">0%</output><input type="range" min="0" max="30" step="5" value="${SD.stress}" data-sds="stress" aria-label="Stress, percent"></label><label>Seed <output id="sd-ro">${SD.seed}</output><input type="range" min="1" max="99" step="1" value="${SD.seed}" data-sds="seed" aria-label="Random seed"></label>`}
+ document.querySelectorAll('.sd-c').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.sdm===SD.m&&+b.dataset.sda===SD.a)));
+ $('sd-so').textContent=SD.stress+'%';$('sd-ro').textContent=SD.seed;
+ $('sd-det').innerHTML=`<p class="eyebrow">${f[0]} · ${SM[SD.m][0]} · ${A.n}</p><h3 style="font-size:18px;margin:3px 0 6px">${r.q}</h3><div class="grid g2" style="margin:6px 0">${r.m.map(k=>`<div class="tile kpi" style="padding:8px 10px"><span class="lab">${k[0]}</span><strong style="font-size:20px">${k[1]}</strong></div>`).join('')}</div><figure class="fig" style="margin:6px 0">${fig(SM[SD.m][0],sdChart(r.c,r.cl),r.cl,`<p>${r.note}</p>`)}</figure><div class="call" style="margin-top:6px"><p class="lab">Reading</p><p>${r.read}</p></div><p class="source">${r.note} Synthetic data with a fixed seed. A planning example, not a Harvard actual.</p>`;
+ const tb=$('sd-tab');if(!tb.hidden)sdTable()}
+function sdTable(){const{SA,SM}=STUDIO;$('sd-tab').innerHTML=`<table><thead><tr><th>Method</th>${SA.map(a=>`<th>${a.s}</th>`).join('')}</tr></thead><tbody>${SM.map((m,i)=>`<tr><td>${m[0]}</td>${SA.map((a,j)=>`<td style="font-size:12.5px">${m[2](a)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sdm]');if(b){SD.m=+b.dataset.sdm;SD.a=+b.dataset.sda;sdRender();return}
+ if(e.target.id==='sd-tog'){const t=$('sd-tab');t.hidden=!t.hidden;e.target.setAttribute('aria-expanded',String(!t.hidden));e.target.textContent=t.hidden?'Show all 96 questions as a table':'Hide the table';if(!t.hidden)sdTable()}});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.sds;if(k){SD[k]=+e.target.value;sdRender()}});
+
+/* ---------- forecast ---------- */
+const FM=['Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun'];
+const FREQ=[14,19,21,23,17],FCOM=[62,71,95,84,22];
+const FSEAS={acad:[.7,1.15,1,.9,.9,.8,.6],flat:[1,1,1,1,1,1,1]};
+const FENV=450;let FC={vol:0,rate:1.2,pat:'acad'};
+function fcRun(rate){const base=FREQ.reduce((a,b)=>a+b,0)/FREQ.length,sx=FSEAS[FC.pat],req=sx.map(x=>base*x*(1+FC.vol/100)),com=req.map(r=>r*rate);let cum=FCOM.reduce((a,b)=>a+b,0);const path=[cum];com.forEach(c=>{cum+=c;path.push(cum)});const out=path.findIndex((v,i)=>i>0&&v>FENV);return {req,com,path,end:Math.round(path[path.length-1]),out:out<0?null:FM[4+out]}}
+function renderForecast(){
+ if(!$('fc-ctl').dataset.built){$('fc-ctl').dataset.built=1;$('fc-ctl').innerHTML=`<label>Request volume vs recent average <output id="fc-vo">0%</output><input type="range" min="-30" max="40" step="5" value="0" data-fc="vol" aria-label="Request volume"></label><label>Average commitment per request $K <output id="fc-ro">1.2</output><input type="range" min="0.6" max="2.4" step="0.1" value="1.2" data-fc="rate" aria-label="Average commitment per request"></label><label>Demand pattern<select id="fc-pat" aria-label="Demand pattern" style="width:100%;margin-top:4px"><option value="acad">Academic calendar</option><option value="flat">Flat</option></select></label>`}
+ $('fc-vo').textContent=(FC.vol>0?'+':'')+FC.vol+'%';$('fc-ro').textContent=(+FC.rate).toFixed(1);$('fc-pat').value=FC.pat;
+ const B0=fcRun(FC.rate),LO=fcRun(FC.rate*.75),HI=fcRun(FC.rate*1.25),room=FENV-B0.end,reqTot=Math.round(B0.req.reduce((a,b)=>a+b,0));
+ $('fc-kpi').innerHTML=[['Committed to date','$334K','5 of 12 months',`${Math.round(334/FENV*100)}% of the $450K envelope`],['Year-end forecast',k$(B0.end),`Range ${k$(LO.end)} to ${k$(HI.end)}`,room>=0?`${k$(room)} left`:`${k$(-room)} over the envelope`],['Envelope runs out',B0.out||'Not this year',`Early case ${HI.out||'not this year'} · late case ${LO.out||'not this year'}`,B0.out?'At the current pace':'Within the envelope'],['Requests, Dec to Jun',`${reqTot}`,'Forecast','Against 94 received July to November']].map(k=>`<div class="tile kpi"><span class="lab">${k[0]}</span><strong>${k[1]}</strong><small style="display:block">${k[2]}</small><small style="display:block">${k[3]}</small></div>`).join('');
+ const w=440,H=190,x0=40,x1=w-24,y0=16,y1=150,mx=Math.max(FENV,HI.end,B0.end)*1.08,X=i=>x0+(x1-x0)*i/11,Y=v=>y1-(y1-y0)*v/mx,pt=(a,i0)=>a.map((v,i)=>`${X(i0+i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+ const act=pt(B0.path.slice(0,1).length?[62,133,228,312,334]:[],0),fo=pt(B0.path,4),hi=HI.path.map((v,i)=>[X(4+i),Y(v)]),lo=LO.path.map((v,i)=>[X(4+i),Y(v)]);
+ const band=hi.concat(lo.slice().reverse()).map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+ const oi=B0.out?FM.indexOf(B0.out):-1;
+ const svg=`<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="Cumulative commitments July to June with forecast range and the $450K envelope">`+[0,150,300,600].filter(v=>v<=mx/1.08).map(v=>`<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="${L}"/><text x="${x0-4}" y="${Y(v)+4}" text-anchor="end" class="a">${v}</text>`).join('')
+  +`<line x1="${x0}" x2="${x1}" y1="${Y(FENV)}" y2="${Y(FENV)}" stroke="${R}" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${x0+4}" y="${Y(FENV)-5}" class="a" style="fill:${R}">Envelope $450K</text>`
+  +`<polygon points="${band}" fill="${B}" opacity=".14"><title>Range at 75% to 125% of the average commitment</title></polygon>`
+  +`<polyline points="${act}" fill="none" stroke="${B}" stroke-width="2.5"/><polyline points="${fo}" fill="none" stroke="${B}" stroke-width="2.5" stroke-dasharray="6 4"/>`
+  +FM.map((m,i)=>`<text x="${X(i)}" y="${H-24}" text-anchor="middle" class="a">${m}</text>`).join('')
+  +[0,1,2,3,4].map(i=>`<circle cx="${X(i)}" cy="${Y([62,133,228,312,334][i])}" r="3.5" fill="${B}"><title>${FM[i]} actual cumulative $${[62,133,228,312,334][i]}K</title></circle>`).join('')
+  +(oi>0?`<circle cx="${X(oi)}" cy="${Y(B0.path[oi-4])}" r="5" fill="${R}" stroke="#fff" stroke-width="2"><title>Envelope runs out in ${B0.out}</title></circle>`:'')
+  +`<text x="${x0}" y="${H-6}" class="a">Solid is actual, dashed is forecast, shaded is the range</text></svg>`;
+ $('fc-fig').innerHTML=fig('Cumulative commitments against the envelope',svg,`Year-end ${k$(B0.end)} · range ${k$(LO.end)} to ${k$(HI.end)}`,'<p>Actual months are July to November. The forecast starts in December. The shaded band uses 75% and 125% of the average commitment per request. The red dot marks the month the forecast crosses the envelope.</p>');
+ $('fc-tab').innerHTML=`<table><thead><tr><th>Month</th><th class="n">Requests</th><th class="n">Commitments $K</th><th class="n">Cumulative $K</th><th class="n">Envelope</th></tr></thead><tbody>${FM.map((m,i)=>{const a=i<5,r=a?FREQ[i]:B0.req[i-5],c=a?FCOM[i]:B0.com[i-5],cu=a?[62,133,228,312,334][i]:B0.path[i-4];return `<tr${a?'':' style="background:#f7f9fa"'}><td>${m}${a?'':' <small>forecast</small>'}</td><td class="n">${a?r:r.toFixed(0)}</td><td class="n">${Math.round(c)}</td><td class="n">${Math.round(cu)}</td><td class="n">${Math.round(cu/FENV*100)}%</td></tr>`}).join('')}</tbody></table>`;
+ const peak=B0.req.indexOf(Math.max(...B0.req));
+ $('fc-dec').innerHTML='<p class="lab">Decision to take · proposed, not approved</p>'+(room<0?`<p style="margin-top:6px"><b>The envelope runs out in ${B0.out}, about ${k$(-room)} short at year end.</b> Agree now which lower-scoring requests wait until next fiscal year, or take the shortfall to divisional leadership with the multi-year plan. The early case runs out in ${HI.out||'no month'}, so decide before ${FC.pat==='acad'?'the '+FM[5+peak]+' peak in requests':'December'}.</p>`:`<p style="margin-top:6px"><b>The forecast ends the year inside the envelope with ${k$(room)} to spare.</b> ${HI.out?`The early case still runs out in ${HI.out}, so keep the ${k$(Math.max(0,FENV-LO.end))} range in view and review monthly.`:'Even the early case fits. Review monthly and release unused funds in the spring.'}</p>`)+'<p class="source" style="margin-top:8px">Projection from synthetic history. Refresh with real intake data each month.</p>'}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.fc){FC[t.dataset.fc]=+t.value;renderForecast()}});
+document.addEventListener('change',e=>{if(e.target.id==='fc-pat'){FC.pat=e.target.value;renderForecast()}});
 function setReport(i){ri=i;renderTabs();renderReport()}
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -519,26 +842,29 @@ document.addEventListener('change',e=>{if(['xtype','xjust','xsec'].includes(e.ta
 /* ---------- sub-index and full index ---------- */
 const IDX=[['intake','Intake',[['Scoring weights and envelope','wctl'],['Ranked requests','sub-rank'],['Funded cost against the envelope','ifig'],['Rule set','sub-rules']]],
 ['reports','Reports',[['Weekly escalation brief',"go('reports');setReport(0)"],['Monthly intake report',"go('reports');setReport(1)"],['Quarterly roadmap review',"go('reports');setReport(2)"],['Annual IT investment report',"go('reports');setReport(3)"]]],
-['roadmap','Roadmap',[['Capacity by quarter','cctl'],['Demand vs HUIT capacity','cfig'],['FY27 roadmap','gfig']]],
-['whatif','What if',[['Scenario controls','wi-ctl'],['Results against baseline','wi-kpi'],['Request decisions','wi-tab'],['Decision to take','wi-dec']]],
+['roadmap','Roadmap',[['Capacity by quarter','cctl'],['Demand vs HUIT capacity','cfig'],['FY27 roadmap','gfig'],['Critical path','cp-fig']]],
+['initiatives','Initiatives',[['Four gates','in-gates'],['Programs and outcomes','in-prog'],['Health by initiative','in-table'],['Evidence gates','in-evid'],['Change-control check','in-chg']]],
+['whatif','What if',[['Scenario controls','wi-ctl'],['Results against baseline','wi-kpi'],['Request decisions','wi-tab'],['Decision to take','wi-dec'],['What moves the result','wi-tor'],['Scenario studio','studio'],['Model guardrails','wi-guard']]],
 ['investments','Investments',[['Envelope, committed and left','wfig'],['Categories and impact measures','vtable']]],
+['forecast','Forecast',[['Controls','fc-ctl'],['Year-end outlook','fc-kpi'],['Month by month','fc-tab'],['Decision to take','fc-dec']]],
 ['escalations','Escalations',[['Triage route','tfig'],['Catalog exception check','sub-exc'],['Sample escalation queue','sub-queue']]],
 ['enterprise','Enterprise',[['Enterprise platforms','sub-platforms'],['Shared-solution candidates','sub-shared']]],
 ['lifecycle','Lifecycle',[['Refresh forecast','lfig'],['Allocation order','sub-alloc'],['Change communication plan','sub-change']]],
 ['plan','First 90 days',[['Days 1 to 30','sub-d30'],['Days 31 to 60','sub-d60'],['Days 61 to 90','sub-d90']]],
+['raci','Partners',[['Who does what','raci-tab'],['Rhythm of the year','cadence']]],
 ['coverage','Coverage',[['Responsibilities 1 to 7','cov-g0'],['Responsibilities 8 to 14','cov-g1']]],
 ['sources','Sources',[['Sources and assumptions','sub-src']]]];
-const LONG={whatif:'What-if analysis',intake:'Intake and priorities',roadmap:'Roadmap and capacity',lifecycle:'Lifecycle and change',enterprise:'Enterprise and shared solutions',coverage:'Posting coverage'};
+const LONG={forecast:'Year-end forecast',initiatives:'Initiatives and programs',whatif:'What-if analysis',intake:'Intake and priorities',roadmap:'Roadmap and capacity',lifecycle:'Lifecycle and change',enterprise:'Enterprise and shared solutions',coverage:'Posting coverage',raci:'Partners, roles and rhythm'};
 const act=t=>t.includes('(')?t:`go('${t}')`;
 function buildNav(){$('navwrap').innerHTML=IDX.map(([id,lab,subs])=>subs.length<2?`<div class="ni"><button type="button" onclick="go('${id}')">${lab}</button></div>`:`<div class="ni"><button type="button" onclick="go('${id}')" aria-haspopup="true">${lab}<span class="car" aria-hidden="true">▾</span></button><div class="sub" role="menu" aria-label="${lab} sections">${subs.map(([l,t])=>`<button type="button" role="menuitem" onclick="${act(t)}">${l}</button>`).join('')}</div></div>`).join('')+`<div class="ni" style="margin-left:auto"><button type="button" class="fi-btn" aria-haspopup="dialog" onclick="openIdx()">Full index</button></div>`;
  $('fidx-grid').innerHTML=IDX.map(([id,lab,subs],i)=>`<section><h3><button type="button" onclick="go('${id}')">${i+1}. ${LONG[id]||lab}</button></h3>${subs.length<2?'':`<ul>${subs.map(([l,t])=>`<li><button type="button" onclick="${act(t)}">${l}</button></li>`).join('')}</ul>`}</section>`).join('')}
 function openIdx(){$('fidx').showModal()}
 buildNav();
 
-const secs=['intake','reports','roadmap','whatif','investments','escalations','enterprise','lifecycle','plan','coverage','sources'];
+const secs=['intake','reports','roadmap','initiatives','whatif','investments','forecast','escalations','enterprise','lifecycle','plan','raci','coverage','sources'];
 function spy(){const y=64+innerHeight*.3;let cur=null;secs.forEach(id=>{const el=$(id);if(el&&el.getBoundingClientRect().top<=y)cur=id});document.querySelectorAll('nav .ni>button').forEach(b=>b.setAttribute('aria-current',String(cur&&b.getAttribute('onclick')===`go('${cur}')`)))}
 addEventListener('scroll',spy,{passive:true});
-renderTabs();renderReport();intakeControls();renderIntake();renderRoadmap();renderInvest();renderTriage();exceptionCheck();renderLifecycle();renderShared();renderCoverage();wiRender();spy();
+renderTabs();renderReport();intakeControls();renderIntake();renderRoadmap();renderInvest();renderTriage();exceptionCheck();renderLifecycle();renderShared();renderCoverage();wiRender();renderInit();renderForecast();cpRender();evRender();raciRender();sdRender();spy();
 function goHash(){const id=decodeURIComponent(location.hash.slice(1));if(id&&$(id))go(id)}
 addEventListener('load',()=>setTimeout(goHash,60));addEventListener('hashchange',goHash);
 </script>
