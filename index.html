@@ -88,6 +88,14 @@ dialog{width:min(820px,calc(100% - 24px));max-height:88vh;border:1px solid var(-
 dialog::backdrop{background:#26333d88}
 dialog svg{display:block;width:100%;max-width:760px;height:auto;margin:auto;font-family:Cambria,Georgia,serif}
 dialog .more{font-size:14.5px}dialog .more p{margin:6px 0}
+.rqb{background:none;border:0;padding:0;color:var(--dark);font:inherit;font-weight:700;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:#c9a0a8;text-underline-offset:3px}.rqb:hover,.rqb:focus-visible{text-decoration-color:var(--dark)}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}.dots i{width:9px;height:9px;border-radius:50%;border:1px solid #9fb1ba;background:#fff}.dots i.on{background:var(--blue);border-color:var(--blue)}
+.rq-dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:7px 14px;margin:8px 0}.rq-dl dt{font-weight:700;color:var(--muted);font-size:13.5px}.rq-dl dd{margin:0}
+table.sc td,table.sc th{vertical-align:top}table.sc td:nth-child(4){white-space:nowrap}table.sc tr.chg td{background:#faf1e2}
+details.rub{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fbfcfc}details.rub summary{cursor:pointer;font-weight:700}
+#rqDlg .tabs{margin:10px 0}
+.ai-h{margin:26px 0 4px;font-size:clamp(19px,2.1vw,24px);line-height:1.2}
+@media(max-width:760px){.rq-dl{grid-template-columns:minmax(0,1fr);gap:2px}.rq-dl dd{margin-bottom:8px}}
 
 nav .ni{position:relative;flex:none}
 nav .ni>button{border:0;background:none;padding:8px 6px;border-radius:5px;white-space:nowrap;font-size:13.5px;cursor:pointer}nav .wrap{padding-left:8px;padding-right:8px}
@@ -200,7 +208,7 @@ window.addEventListener('click',function(e){
 <section class="panel no-print" id="intake">
 <p class="eyebrow">Responsibilities 1, 2, 3 and 9</p>
 <h2>Intake and prioritization within the budget</h2>
-<p class="lede">Every request is documented once, scored the same way and funded in score order until the envelope is used. Large or cross-divisional items go to FAS IT governance instead of being decided locally. Change the weights or the envelope to see the trade-offs.</p>
+<p class="lede">Every request is documented once, scored the same way and funded in score order until the envelope is used. Large or cross-divisional items go to FAS IT governance instead of being decided locally. Change the weights or the envelope to see the trade-offs. Select a request name in the table for its details, scoring and AI review.</p>
 <span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span>
 <div class="controls" id="wctl"></div>
 <div class="split">
@@ -210,6 +218,50 @@ window.addEventListener('click',function(e){
 <div class="call" id="sub-rules"><p class="lab">Rule set · proposed, not approved</p><p>Funded in score order while the envelope allows. Over $100K, or shared across divisions, goes to FAS IT governance. A request from three or more units is flagged as a shared-solution candidate before anything is bought.</p></div>
 </div>
 </div>
+
+<h3 class="ai-h" id="intake-ai">AI automation, with a person deciding</h3>
+<p class="lede">AI does the reading and the paperwork. A person confirms every rating, every funding decision and every message sent. The ranking stays plain arithmetic that anyone can check, so the Division can explain every result to the requester.</p>
+<span class="flag">PROPOSED, NOT APPROVED · SYNTHETIC SAMPLE</span>
+<div class="split">
+<figure class="fig" id="ai-flow"></figure>
+<div class="grid" style="gap:10px">
+<div class="tile"><b>AI drafts, a person decides.</b><p style="margin:4px 0 0;font-size:14.5px">Every rating, funding decision and message has a named person behind it.</p></div>
+<div class="tile"><b>Rules do the ranking.</b><p style="margin:4px 0 0;font-size:14.5px">Score order, the envelope and the $100K threshold are arithmetic on confirmed ratings. Leadership sets the weights.</p></div>
+<div class="tile"><b>Everything leaves a trail.</b><p style="margin:4px 0 0;font-size:14.5px">Each suggestion, change and reason is kept in the request log and reported monthly.</p></div>
+</div>
+</div>
+<div class="scroll" id="ai-modes" style="margin-top:12px"></div>
+
+<h3 class="ai-h" id="intake-fed">One Harvard, federated and not centralized</h3>
+<p class="lede">There is no single approval queue and no one-size tool. Standards and shared services are written once. Each division and unit keeps its own priorities, data and choices inside them, and a request travels up only when it has to.</p>
+<div class="split">
+<figure class="fig" id="ai-fed"></figure>
+<div class="grid" style="gap:10px">
+<div class="tile"><b>Stays with the unit</b><p style="margin:4px 0 0;font-size:14.5px">What it asks for, how it ranks its own needs, who owns its data, and how it configures what it receives.</p></div>
+<div class="tile"><b>Written once and shared</b><p style="margin:4px 0 0;font-size:14.5px">The intake form, scoring criteria, service catalog, security baseline and AI use rules. Every division uses the same ones.</p></div>
+<div class="tile"><b>Goes to the wider table when</b><p style="margin:4px 0 0;font-size:14.5px">Three or more units ask for the same thing, shared data or a security risk is involved, or the cost is over $100K.</p></div>
+</div>
+</div>
+
+<h3 class="ai-h" id="ai-roll">Rollout in three steps, with guardrails</h3>
+<span class="flag">PROPOSED, NOT APPROVED</span>
+<div class="grid g3" style="margin:8px 0">
+<div class="tile"><span class="lab">1 · First quarter</span><b style="display:block">Shadow</b><p style="margin:4px 0;font-size:14.5px">The AI rates each request in the background and nobody acts on it. The partner compares it with the confirmed ratings.</p><p class="source" style="margin:0">Move on when agreement holds at 85% or more and no restricted data reached a tool.</p></div>
+<div class="tile"><span class="lab">2 · Second and third quarters</span><b style="display:block">Assist</b><p style="margin:4px 0;font-size:14.5px">The partner sees the draft summary, shared-need flags and suggested ratings with evidence. Every change is logged with a reason.</p><p class="source" style="margin:0">Move on when change reasons are reviewed monthly and requesters find decisions clearer.</p></div>
+<div class="tile"><span class="lab">3 · From the fourth quarter</span><b style="display:block">Routine help</b><p style="margin:4px 0;font-size:14.5px">Completeness checks, duplicate flags and status messages run on their own. Ratings, funding and decisions stay with a person.</p><p class="source" style="margin:0">Review each quarter with FAS IT governance. Stop any step that drifts.</p></div>
+</div>
+<div class="call"><p class="lab">Guardrails</p><ul style="margin:6px 0 0;padding-left:20px"><li>Use only Harvard-approved tools signed in with a Harvard Key, such as the HUIT AI Sandbox or ChatGPT Edu. No public AI tools.</li><li>Keep intake text at Level 3 data or below. A request that involves restricted or regulated data is described by a person and not pasted into a tool.</li><li>Treat AI output as a draft. A person reviews it before anything is scored, published or sent.</li><li>Log every suggestion, change and reason in the request record.</li><li>Have Harvard’s Information Security and Data Privacy office assess any vendor AI tool, and consult HUIT before buying one.</li></ul></div>
+
+<h3 class="ai-h" id="ai-shadow">Check the AI against the person</h3>
+<p class="lede">The 10 sample requests were rated twice, once by the AI from the form and once by the partner after reading the requester’s note. This is the shadow-mode check the first quarter would produce. It uses the weights and envelope set above.</p>
+<span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span>
+<div class="grid g4" id="ai-kpi" style="margin:10px 0"></div>
+<div class="split">
+<figure class="fig" id="ai-agree"></figure>
+<figure class="fig" id="ai-rank"></figure>
+</div>
+<div class="call" id="ai-note" aria-live="polite"></div>
+<p class="source">Ratings, confidence levels and notes are invented for the sample. The proposed 85% level and the three rollout steps are for leadership to set. They are not HUIT or FAS policy.</p>
 </section>
 
 <section class="panel" id="reports">
@@ -415,6 +467,8 @@ window.addEventListener('click',function(e){
 <li><a href="https://www.fas.harvard.edu/navigating-fas-administrative-services" target="_blank" rel="noopener">Navigating FAS Administrative Services</a></li>
 <li><a href="https://socialscience.fas.harvard.edu/about-division-social-science" target="_blank" rel="noopener">About the Division of Social Science</a></li>
 <li><a href="https://socialscience.fas.harvard.edu/about-division-social-science/departments-centers" target="_blank" rel="noopener">Division departments and centers</a></li>
+<li><a href="https://www.fas.harvard.edu/administrative-staff-policy-gai-use" target="_blank" rel="noopener">FAS Administrative Staff Policy on Generative AI Use</a></li>
+<li><a href="https://huit.harvard.edu/ai/guidelines" target="_blank" rel="noopener">HUIT Generative AI Guidelines</a> and <a href="https://www.huit.harvard.edu/ai/tools" target="_blank" rel="noopener">AI tool comparison</a></li>
 <li><a href="https://www.huit.harvard.edu/mytp" target="_blank" rel="noopener">Multi-Year Technology Planning, HUIT</a> (the yearly planning cycle named above)</li>
 </ul>
 <p class="source">All requests, costs, hours, escalations and devices are synthetic and illustrative. Thresholds and rules are proposals, not HUIT or FAS policy. No internal data or system access was used. The scenario studio applies standard statistical methods to synthetic data with a fixed seed.</p>
@@ -425,6 +479,7 @@ window.addEventListener('click',function(e){
 <dialog id="covDlg" aria-labelledby="cv-t" class="covdlg"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><p class="eyebrow" id="cv-k"></p><h2 id="cv-t" style="font-size:22px;margin-top:2px"></h2></div><button type="button" class="btn" id="cv-close">Close</button></div><div id="cv-b" class="cv-body"></div><p class="source">Figures in this sample are synthetic and illustrative. Rules are proposals, not HUIT or FAS policy.</p><div class="row" style="justify-content:space-between;margin-top:12px"><div class="row" id="cv-act"></div><div class="row"><button type="button" class="btn" id="cv-prev">Previous</button><button type="button" class="btn" id="cv-next">Next</button></div></div></dialog>
 <dialog id="planDlg" aria-labelledby="pl-t" class="pldlg"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><p class="eyebrow" id="pl-k"></p><h2 id="pl-t" style="font-size:22px;margin-top:2px"></h2><p class="source" id="pl-i" style="margin-top:4px"></p></div><button type="button" class="btn" id="pl-close">Close</button></div><div class="tabs pl-tabs" id="pl-tabs"></div><div id="pl-b" class="pl-body"></div><div class="row" style="justify-content:space-between;margin-top:12px"><a class="btn" href="FAS_DTP_First_90_Days_Checklist.pdf" target="_blank" rel="noopener" style="text-decoration:none">Complete checklist (PDF)</a><div class="row"><button type="button" class="btn" id="pl-prev">Previous stage</button><button type="button" class="btn" id="pl-next">Next stage</button></div></div></dialog>
 <dialog id="fidx" aria-labelledby="fidx-t" class="fidx"><div class="row" style="justify-content:space-between"><h2 id="fidx-t" style="font-size:22px">Full index</h2><button class="btn" onclick="document.getElementById('fidx').close()">Close</button></div><p class="source" style="margin:2px 0 10px">Every section and sub-section. Select one to go there.</p><div class="fidx-grid" id="fidx-grid"></div></dialog>
+<dialog id="rqDlg" aria-labelledby="rq-t" class="rqdlg"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><p class="eyebrow" id="rq-k"></p><h2 id="rq-t" style="font-size:22px;margin-top:2px"></h2><div class="row" id="rq-tags" style="margin-top:4px"></div></div><button type="button" class="btn" id="rq-close">Close</button></div><div class="tabs" id="rq-tabs" role="group" aria-label="Request detail"></div><div id="rq-b"></div><span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span><div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn" id="rq-prev">Previous request</button><button type="button" class="btn" id="rq-next">Next request</button></div></dialog>
 <dialog id="zd" aria-labelledby="zt"><div class="row" style="justify-content:space-between"><h2 id="zt" style="font-size:20px"></h2><button class="btn" onclick="document.getElementById('zd').close()">Close</button></div><span class="flag">SYNTHETIC SCENARIO · NOT HARVARD ACTUALS</span><div id="zb"></div></dialog>
 
 <script>
@@ -469,13 +524,134 @@ const CR=[['Academic impact',30],['Users served',20],['Risk reduction',20],['Fit
 const REQ=[['Survey platform consolidation','B, D, F',[4,4,3,5,4],18],['Research data storage expansion','Center 2',[5,3,4,4,2],95],['Behavioral lab computer refresh','E',[4,2,4,4,3],60],['Course sites to standard templates','A, C, G, H',[4,5,2,5,4],25],['Secure enclave for restricted data','B, Center 1',[5,2,5,4,1],120],['Department scheduling tool','C',[2,3,2,3,3],40],['Graduate workstation pool','D, J',[4,3,2,4,3],35],['Seminar room AV upgrade','F',[2,3,1,3,3],55],['Qualitative analysis licenses','A, E, I',[4,3,2,4,5],22],['Faculty web profile template','All',[3,4,1,5,5],15]];
 let W=CR.map(c=>c[1]),ENV=300;
 function scoreOf(r){const tw=W.reduce((a,b)=>a+b,0)||1;return Math.round(r[2].reduce((a,v,i)=>a+v*W[i],0)/tw*20)}
-function renderIntake(){const rows=REQ.map((r,i)=>({i,n:r[0],u:r[1],s:scoreOf(r),c:r[3],shared:r[1].split(',').length>=3||r[1]==='All'})).sort((a,b)=>b.s-a.s);let left=ENV,cum=0,path=[];rows.forEach(r=>{if(r.c>100){r.d=['Governance review','t-gov']}else if(r.c<=left){r.d=['Funded','t-ok'];left-=r.c;cum+=r.c}else r.d=['Deferred','t-def'];path.push([r.n,cum])});
- $('itable').innerHTML=rows.map((r,k)=>`<tr><td>${k+1}</td><td>${r.n}${r.shared?' <span class="tag t-gov" title="Requested by three or more units">shared</span>':''}</td><td>${r.u}</td><td><span class="bar"><i style="width:${r.s}%"></i></span>${r.s}</td><td class="n">${r.c}</td><td><span class="tag ${r.d[1]}">${r.d[0]}</span></td></tr>`).join('');
+function renderIntake(){const rows=REQ.map((r,i)=>({i,n:r[0],u:r[1],s:scoreOf(r),c:r[3],shared:r[1].split(',').length>=3||r[1]==='All'})).sort((a,b)=>b.s-a.s);let left=ENV,cum=0,path=[];rows.forEach(r=>{r.l0=left;if(r.c>100){r.d=['Governance review','t-gov']}else if(r.c<=left){r.d=['Funded','t-ok'];left-=r.c;cum+=r.c}else r.d=['Deferred','t-def'];r.l1=left;path.push([r.n,cum])});RQROWS=rows;
+ $('itable').innerHTML=rows.map((r,k)=>`<tr><td>${k+1}</td><td><button type="button" class="rqb" data-rq="${r.i}" aria-haspopup="dialog">${r.n}</button>${r.shared?' <span class="tag t-gov" title="Requested by three or more units">shared</span>':''}</td><td>${r.u}</td><td><span class="bar"><i style="width:${r.s}%"></i></span>${r.s}</td><td class="n">${r.c}</td><td><span class="tag ${r.d[1]}">${r.d[0]}</span></td></tr>`).join('');
  const funded=rows.filter(r=>r.d[0]==='Funded'),fsum=funded.reduce((a,r)=>a+r.c,0);
  const w=440,H=170,x0=36,ww=w-x0-16,mx=Math.max(ENV,fsum)*1.1,y=v=>14+(1-v/mx)*120,x=i=>x0+(i+.5)*ww/rows.length;let c=0;
  const svg=`<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="Cumulative funded cost against the envelope"><line x1="${x0}" x2="${w-8}" y1="${y(0)}" y2="${y(0)}" stroke="${L}"/><line x1="${x0}" x2="${w-8}" y1="${y(ENV)}" y2="${y(ENV)}" stroke="${G}" stroke-width="2"/><text x="${x0+4}" y="${y(ENV)-5}" class="a" fill="${G}">Envelope ${k$(ENV)}</text>`+rows.map((r,i)=>{const prev=c;if(r.d[0]==='Funded')c+=r.c;const col=r.d[0]==='Funded'?B:r.d[0]==='Deferred'?'#d8c39b':'#b9c9d0';const h=r.d[0]==='Funded'?y(prev)-y(c):y(0)-y(r.c);const yy=r.d[0]==='Funded'?y(c):y(r.c);return `<rect x="${x(i)-9}" y="${yy}" width="18" height="${Math.max(2,h)}" rx="2" fill="${col}"><title>${r.n}: ${k$(r.c)} · ${r.d[0]}</title></rect><text x="${x(i)}" y="${H-6}" text-anchor="middle" class="a">${i+1}</text>`}).join('')+'</svg>';
- $('ifig').innerHTML=fig('Funded cost against the envelope',svg,`${funded.length} funded · ${k$(fsum)} of ${k$(ENV)} · ${rows.filter(r=>r.d[0]==='Deferred').length} deferred · ${rows.filter(r=>r.d[0]==='Governance review').length} to governance`,'<p>Blue bars stack funded items in score order. Tan bars are deferred items at their own cost. Grey bars go to governance. Numbers match the rank in the table.</p>')}
+ $('ifig').innerHTML=fig('Funded cost against the envelope',svg,`${funded.length} funded · ${k$(fsum)} of ${k$(ENV)} · ${rows.filter(r=>r.d[0]==='Deferred').length} deferred · ${rows.filter(r=>r.d[0]==='Governance review').length} to governance`,'<p>Blue bars stack funded items in score order. Tan bars are deferred items at their own cost. Grey bars go to governance. Numbers match the rank in the table.</p>');aiDyn()}
 function intakeControls(){ $('wctl').innerHTML=CR.map((c,i)=>`<label>${c[0]} <output id="wo${i}">${W[i]}</output><input type="range" min="0" max="40" step="5" value="${W[i]}" data-w="${i}" aria-label="${c[0]} weight"></label>`).join('')+`<label>Envelope $K <output id="eo">${ENV}</output><input type="range" min="100" max="450" step="10" value="${ENV}" id="env" aria-label="Envelope in thousands"></label>`}
+/* ---------- intake: request details, AI plan with a person deciding, One Harvard ---------- */
+const RQD=[
+{ab:'Survey platform',n:'Three units pay for three different survey tools with different renewal dates.',b:'One agreement, one support path and a shared question bank.',sp:'Administrator, Dept B, with Depts D and F',cat:'Research data and computing',
+ why:['Supports survey research in three units.','Three units, about 140 users.','Moves unit-managed tools under one reviewed agreement.','Uses a supported enterprise survey tool.','Contract change and data move, no hardware.'],
+ dup:'Found two overlapping licenses in Depts B and D. Suggests one shared agreement.',miss:'Renewal date for Dept F.',kp:'Survey content and timing.',sh:'One agreement and one support path.',
+ s:[4,3,3,5,4],c:'HMHHH',nt:{1:'The form named one unit. The partner added the two units named in the attached note.'}},
+{ab:'Research storage',n:'A research center is running out of storage for active datasets.',b:'Restricted-data requests served within 10 days, with managed backups.',sp:'Director, Center 2',cat:'Research data and computing',
+ why:['Holds the Center’s active research datasets.','One center, about 60 researchers.','Ends reliance on unmanaged drives.','Uses the HUIT research storage service.','Large dataset migration over several months.'],
+ dup:'No similar request. The form names an existing HUIT storage service.',miss:'Dataset sizes by project.',kp:'Data ownership and access decisions.',sh:'The HUIT storage service and the security baseline.',
+ s:[5,3,3,4,3],c:'HHLHM',nt:{2:'The center confirmed that unmanaged drives hold unpublished datasets, so the partner raised the rating.',4:'The AI assumed a standard migration. The partner lowered it for the size of the datasets.'}},
+{ab:'Lab computer refresh',n:'Behavioral lab computers are past support and cannot be patched.',b:'Lab experiments run on devices inside the lifecycle policy.',sp:'Administrator, Dept E',cat:'End-user devices',
+ why:['Lab experiments run on aging machines.','One department lab, about 25 users.','Several devices are past support and cannot be patched.','Standard lab image and lifecycle policy.','Purchase and imaging, scheduled around terms.'],
+ dup:'No overlap with other requests.',miss:'Device age list.',kp:'Lab configuration and scheduling.',sh:'The lifecycle policy and the standard image.',
+ s:[4,2,4,4,3],c:'HHMHH',nt:{}},
+{ab:'Course sites',n:'Four departments ask for course sites on one standard template.',b:'Course sites on standard templates, with one support path.',sp:'Administrators, Depts A, C, G and H',cat:'Teaching and learning technology',
+ why:['Supports teaching across four departments.','Four departments, most undergraduate courses.','Limited risk effect.','Uses the standard course platform and templates.','Template setup and a roster sync fix.'],
+ dup:'Four units request templates. Suggests one template set, not four.',miss:'None.',kp:'Course content and timing.',sh:'The template standard and platform support.',
+ s:[4,5,2,5,4],c:'HHHHH',nt:{}},
+{ab:'Secure enclave',n:'Two research groups need a controlled environment for restricted data.',b:'Studies with restricted data can start, and open findings close.',sp:'Directors, Dept B and Center 1',cat:'Security and compliance',
+ why:['Enables studies that need restricted data.','Two groups, about 30 researchers.','Restricted data needs a controlled environment.','Built on the shared secure environment pattern.','Heavy build with security review and training.'],
+ dup:'Related to the storage request from Center 2. Suggests one joint security review.',miss:'Data classification and IRB reference.',kp:'Study design and who may access the data.',sh:'The secure environment pattern, reviewed by FAS IT governance.',
+ s:[5,2,4,4,2],c:'HHMHM',nt:{2:'Restricted data is the reason for the request, so the partner rated the risk effect at the top.',4:'Security review and training make this a heavy build. The partner lowered it.'}},
+{ab:'Scheduling tool',n:'A department asks for its own scheduling tool.',b:'Less manual scheduling for department staff.',sp:'Administrator, Dept C',cat:'Administrative systems',
+ why:['Little link to research or teaching.','One department, about 20 users.','Limited risk effect.','Not a standard tool. Needs a security review.','Purchase and setup within a quarter.'],
+ dup:'A scheduling feature may already exist in a licensed tool. Asks the unit to confirm the gap.',miss:'Why existing tools do not fit.',kp:'Scheduling rules.',sh:'Sign-in and data standards if a tool is bought.',
+ s:[4,4,2,3,3],c:'MMHHH',nt:{0:'The AI gave credit for the stated time savings. The partner found no research or teaching link.',1:'The form said all department staff. The partner counted about 20 regular users.'}},
+{ab:'Grad workstation pool',n:'Two units share a need for graduate student analysis workstations.',b:'Share of devices within lifecycle policy rises.',sp:'Administrators, Depts D and J',cat:'End-user devices',
+ why:['Graduate students need analysis workstations.','Two units, about 50 students.','Limited risk effect.','Standard image and lifecycle policy.','Purchase and imaging, lead time on equipment.'],
+ dup:'Two units, same need. Suggests one shared pool.',miss:'Device list.',kp:'Who may use the pool.',sh:'The standard image and the lifecycle policy.',
+ s:[4,3,2,4,3],c:'HHHHH',nt:{}},
+{ab:'Seminar room AV',n:'One department asks to upgrade audio and video in a seminar room.',b:'A seminar room that works for hybrid sessions.',sp:'Administrator, Dept F',cat:'End-user devices',
+ why:['Convenience for seminars.','One department, about 40 regular users.','No risk effect.','Uses a supported AV design with exceptions.','Purchase and install around the term.'],
+ dup:'No overlap with other requests.',miss:'Room list.',kp:'Room use.',sh:'AV standards and the support contract.',
+ s:[2,3,1,3,3],c:'HHHHH',nt:{}},
+{ab:'Qualitative licenses',n:'Three units list the same qualitative analysis software.',b:'One license pool, with a lower cost per user.',sp:'Administrators, Depts A, E and I',cat:'Research data and computing',
+ why:['Supports qualitative research methods.','Three units, about 70 users.','Limited risk effect.','Standard licensed software with pooled use.','License change only.'],
+ dup:'Three units name the same product. Suggests one pooled license.',miss:'License counts by unit.',kp:'Which projects use the licenses.',sh:'The pooled license and the vendor agreement.',
+ s:[4,3,2,4,5],c:'HHHHH',nt:{}},
+{ab:'Faculty profile template',n:'All departments need one template for faculty web profiles.',b:'Hours returned to department staff, and consistent profiles.',sp:'Division communications lead',cat:'Administrative systems',
+ why:['Helps faculty work be found and cited.','Every department’s faculty pages.','No risk effect.','Uses the standard web platform and template.','Template and content migration only.'],
+ dup:'Applies to all units. Suggests one shared template, not one per department.',miss:'None.',kp:'Profile content.',sh:'The template and the web standards.',
+ s:[3,4,1,5,5],c:'HHHHH',nt:{}}];
+const RUB=['5 enables research or teaching that cannot happen without it. 3 improves how the work is done. 1 is a convenience.','5 serves most of the Division or every unit. 3 serves several units or a center. 1 serves one small group.','5 closes a security, compliance or continuity risk. 3 reduces a moderate risk. 1 has no risk effect.','5 uses a supported standard service. 3 needs some exceptions. 1 is a new non-standard tool.','5 is a license or configuration change. 3 is a purchase and setup within a quarter. 1 is a multi-quarter build.'];
+const CONF={H:'High',M:'Medium',L:'Low'};
+let RQROWS=[],RQCUR=0,RQTAB=0;
+const dots=n=>`<span class="dots" role="img" aria-label="${n} of 5">${[1,2,3,4,5].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</span>`;
+function aiRank(sc){const rows=REQ.map((r,i)=>({i,n:r[0],s:sc(i),c:r[3]})).sort((a,b)=>b.s-a.s);let left=ENV;rows.forEach((r,k)=>{r.k=k+1;if(r.c>100)r.d='Governance review';else if(r.c<=left){left-=r.c;r.d='Funded'}else r.d='Deferred'});return rows}
+function rqShow(i,tab){RQCUR=i;if(tab!==undefined)RQTAB=tab;const rows=RQROWS,k=rows.findIndex(x=>x.i===i),r=rows[k],q=REQ[i],d=RQD[i],tw=W.reduce((a,b)=>a+b,0)||1,ini=INIT.find(x=>x[0]===q[0]);
+ $('rq-k').textContent=`Request ${k+1} of ${rows.length} in score order · score ${r.s}`;$('rq-t').textContent=q[0];
+ $('rq-tags').innerHTML=`<span class="tag ${r.d[1]}">${r.d[0]}</span>${r.shared?' <span class="tag t-gov">Shared-solution candidate</span>':''}<span class="tag t-def">$${q[3]}K</span>`;
+ $('rq-tabs').innerHTML=['Details','Scoring','AI and review'].map((t,j)=>`<button type="button" data-rqt="${j}" aria-pressed="${j===RQTAB}">${t}</button>`).join('');
+ const nb=(x)=>x?`${x.n} (${x.s})`:'none';let why;
+ if(r.d[0]==='Funded')why=`The envelope had ${k$(r.l0)} left and this request takes ${k$(q[3])}, leaving ${k$(r.l1)}.`;
+ else if(r.d[0]==='Deferred')why=`The envelope had ${k$(r.l0)} left and the request needs ${k$(q[3])}, so it is short by ${k$(q[3]-r.l0)}. It becomes fundable if the envelope grows by that amount, or a higher-ranked request shrinks or leaves.`;
+ else why=`The cost is over the $100K threshold, so FAS IT governance decides. It does not draw on the divisional envelope in this sample.`;
+ let h='';
+ if(RQTAB===0){h=`<dl class="rq-dl"><dt>The need</dt><dd>${d.n}</dd><dt>Expected benefit</dt><dd>${d.b}</dd><dt>Units</dt><dd>${q[1]}</dd><dt>Sponsor</dt><dd>${d.sp}</dd><dt>Program</dt><dd>${d.cat}</dd><dt>Status</dt><dd>${ini?ini[2]+', starts '+ini[4]:'Not yet scheduled'}</dd><dt>Decision</dt><dd><span class="tag ${r.d[1]}">${r.d[0]}</span> Rank ${k+1}. ${why}</dd><dt>Neighbors in rank</dt><dd>One place up: ${nb(rows[k-1])}. One place down: ${nb(rows[k+1])}.</dd><dt>One Harvard</dt><dd><b>Stays with the unit.</b> ${d.kp}<br><b>Shared.</b> ${d.sh}</dd></dl>`}
+ else if(RQTAB===1){let tot=0;const trs=CR.map((c,j)=>{const v=q[2][j],pt=v*W[j]/tw*20,mx=5*W[j]/tw*20;tot+=pt;return `<tr><td>${c[0]}</td><td class="n">${Math.round(W[j]/tw*100)}%</td><td>${dots(v)}</td><td><span class="bar"><i style="width:${mx?pt/mx*100:0}%"></i></span>${pt.toFixed(1)} of ${mx.toFixed(1)}</td><td>${d.why[j]}</td></tr>`}).join('');
+  h=`<div class="scroll"><table class="sc"><thead><tr><th>Criterion</th><th class="n">Weight</th><th>Rating</th><th>Points</th><th>Why this rating</th></tr></thead><tbody>${trs}<tr><td colspan="3"><b>Score</b></td><td colspan="2"><b>${r.s}</b> out of 100 (${tot.toFixed(1)} before rounding)</td></tr></tbody></table></div><p class="source">Score = each rating times its weight, divided by the total weight, times 20, so a five on every criterion is 100. Weights come from the controls above this table. Change them and this view updates.</p><details class="rub"><summary>How a rating is defined</summary><dl class="rq-dl">${CR.map((c,j)=>`<dt>${c[0]}</dt><dd>${RUB[j]}</dd>`).join('')}</dl></details>`}
+ else{const ch=CR.reduce((a,c,j)=>a+(d.s[j]!==q[2][j]?1:0),0);
+  const trs=CR.map((c,j)=>{const a=d.s[j],p=q[2][j],cf=d.c[j],chg=a!==p;return `<tr${chg?' class="chg"':''}><td>${c[0]}</td><td>${dots(a)}</td><td>${CONF[cf]}${cf!=='H'?' <span class="tag t-def">Review first</span>':''}</td><td>${dots(p)}</td><td>${chg?`Changed from ${a} to ${p}. ${d.nt[j]||''}`:'Confirmed as suggested.'}</td></tr>`}).join('');
+  h=`<p class="decide" style="margin-top:0">${ch?`The partner changed ${ch} of 5 AI-suggested ${ch===1?'rating':'ratings'}.`:'The partner confirmed all 5 AI-suggested ratings.'} The score in the table uses the confirmed ratings.</p><div class="scroll"><table class="sc"><thead><tr><th>Draft step</th><th colspan="4">What the AI drafted, and what the person did</th></tr></thead><tbody><tr><td>Program category</td><td colspan="4">${d.cat}. Confirmed.</td></tr><tr><td>Shared-need check</td><td colspan="4">${d.dup} ${r.shared?'Confirmed as a shared-solution candidate.':'No change.'}</td></tr><tr><td>Completeness check</td><td colspan="4">${d.miss==='None.'?'Nothing missing.':'Asked the requester for '+d.miss.charAt(0).toLowerCase()+d.miss.slice(1)}</td></tr></tbody></table></div>
+  <div class="scroll" style="margin-top:10px"><table class="sc"><thead><tr><th>Criterion</th><th>AI suggested</th><th>AI confidence</th><th>Confirmed</th><th>Result</th></tr></thead><tbody>${trs}</tbody></table></div><p class="source">A person confirms every rating before it counts. Medium and low confidence ratings are shown first. Synthetic example. Ratings, notes and sponsors are illustrative.</p>`}
+ $('rq-b').innerHTML=h;$('rq-prev').disabled=k<=0;$('rq-next').disabled=k>=rows.length-1}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-rq],[data-rqt],#rq-prev,#rq-next,#rq-close');if(!t)return;const dl=$('rqDlg');
+ if(t.dataset.rq!==undefined){RQTAB=0;rqShow(+t.dataset.rq,0);dl.showModal();$('rq-close').focus();return}
+ if(t.dataset.rqt!==undefined){rqShow(RQCUR,+t.dataset.rqt);return}
+ const k=RQROWS.findIndex(x=>x.i===RQCUR);if(t.id==='rq-prev'&&k>0){rqShow(RQROWS[k-1].i);return}if(t.id==='rq-next'&&k<RQROWS.length-1){rqShow(RQROWS[k+1].i);return}if(t.id==='rq-close')dl.close()});
+/* AI plan figures */
+function flowSvg(){const bw=92,bh=58,cw=100,lh=84,lx=10;
+ const LN=[['Requester',8],['AI and fixed rules',8+lh+4],['A person',8+2*(lh+4)]];
+ const box=(c,l,lines,k)=>{const x=lx+c*cw,y=LN[l][1]+22,st=k==='p'?`fill="#f9eaec" stroke="#751426" stroke-width="2"`:k==='a'?`fill="#e8eef1" stroke="#416b7d"`:`fill="#fff" stroke="#55636e" stroke-dasharray="4 3"`;
+  return `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="6" ${st}/>`+lines.map((t,i)=>`<text x="${x+bw/2}" y="${y+14+i*11.5}" text-anchor="middle" style="font-size:10px;fill:#22303a;${i===0?'font-weight:700':''}">${t}</text>`).join('')};
+ const S=[[0,0,['1 Submits one','request form'],'q'],[1,1,['2 Checks the form,','drafts summary,','category and','shared needs'],'a'],[2,1,['3 Suggests 1 to 5','ratings with','evidence and','confidence'],'a'],[3,2,['4 Confirms or','changes every','rating, with a','reason if changed'],'p'],[4,1,['5 Ranks and funds','in score order,','by fixed rules'],'a'],[5,2,['6 Approves, or','sends to FAS IT','governance if over','$100K or shared'],'p'],[6,2,['7 Edits and sends','the decision note','the AI drafted'],'p'],[5,1,['Logs every','suggestion, change','and reason'],'a'],[6,0,['Gets the decision.','Can ask for','a person.'],'q']];
+ const ctr=(c,l,side)=>{const x=lx+c*cw,y=LN[l][1]+22;return side==='r'?[x+bw,y+bh/2]:side==='l'?[x,y+bh/2]:side==='t'?[x+bw/2,y]:[x+bw/2,y+bh]};
+ const edge=(a,b)=>{const p=ctr(S[a][0],S[a][1],'r'),q=ctr(S[b][0],S[b][1],'l'),m=(p[0]+q[0])/2;return `<path d="M${p[0]} ${p[1]} H${m} V${q[1]} H${q[0]}" fill="none" stroke="#55636e" stroke-width="1.4" marker-end="url(#ah1)"/>`};
+ let s=`<svg viewBox="0 0 710 ${8+3*(lh+4)+26}" role="img" aria-label="AI-assisted intake flow in three lanes. The requester submits a form. The AI checks it, drafts a summary and suggests ratings. A person confirms every rating. Fixed rules rank and fund in score order. A person approves or sends the item to governance, then edits and sends the decision note.">`+`<defs><marker id="ah1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#55636e"/></marker></defs>`;
+ LN.forEach((l,i)=>{s+=`<rect x="2" y="${l[1]}" width="706" height="${lh}" rx="6" fill="${i===2?'#fdf6f7':i===1?'#f3f7f9':'#fafbfb'}" stroke="#d9e0e3"/><text x="10" y="${l[1]+14}" style="font-size:10.5px;font-weight:700;fill:#55636e">${l[0]}</text>`});
+ S.forEach(b=>{s+=box(...b)});[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]].forEach(e=>{s+=edge(...e)});
+ let a=ctr(6,2,'t'),b=ctr(6,0,'b');s+=`<path d="M${a[0]} ${a[1]} V${b[1]+1}" stroke="#55636e" stroke-width="1.4" marker-end="url(#ah1)"/>`;
+ a=ctr(5,2,'t');b=ctr(5,1,'b');s+=`<path d="M${a[0]} ${a[1]} V${b[1]+1}" stroke="#55636e" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#ah1)"/>`;
+ const ly=8+3*(lh+4)+8;s+=`<rect x="10" y="${ly}" width="14" height="10" rx="2" fill="#e8eef1" stroke="#416b7d"/><text x="30" y="${ly+9}" class="a">AI or rules, draft only</text><rect x="170" y="${ly}" width="14" height="10" rx="2" fill="#f9eaec" stroke="#751426" stroke-width="2"/><text x="190" y="${ly+9}" class="a">A person must act before the next step</text></svg>`;return s}
+function fedSvg(){const bl='#416b7d',mr='#751426';
+ const chips=(arr,y,x0,w,gap,fill)=>arr.map((t,i)=>`<rect x="${x0+i*(w+gap)}" y="${y}" width="${w}" height="24" rx="12" fill="${fill}" stroke="${bl}"/><text x="${x0+i*(w+gap)+w/2}" y="${y+16}" text-anchor="middle" style="font-size:10.5px;fill:#22303a">${t}</text>`).join('');
+ let s=`<svg viewBox="0 0 710 336" role="img" aria-label="One Harvard federated model. Shared standards sit on top and shared services at the bottom. Four divisions sit between them, each deciding its own priorities. Social Science is the division in this sample.">`+`<defs><marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#55636e"/></marker><marker id="ah3" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#55636e"/></marker></defs>`;
+ s+=`<rect x="4" y="4" width="702" height="74" rx="8" fill="#eaf0f3" stroke="${bl}"/><text x="355" y="23" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#22303a">Shared standards, written once and used by every division</text>`+chips(['One intake form','Same scoring criteria','Service catalog','Security baseline','AI use rules'],38,14,126,10,'#fff');
+ const N=[['Social Science Division','this sample',1],['Another division','',0],['Another division','',0],['Another division','',0]];
+ N.forEach((n,i)=>{const x=4+i*178,y=114,w=166,h=122;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${n[2]?'#f9eaec':'#fff'}" stroke="${n[2]?mr:'#55636e'}" stroke-width="${n[2]?2:1}" ${n[2]?'':'stroke-dasharray="5 4"'}/><text x="${x+w/2}" y="${y+18}" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:#22303a">${n[0]}</text>`+(n[1]?`<text x="${x+w/2}" y="${y+31}" text-anchor="middle" class="a">${n[1]}</text>`:'');
+  s+=`<text x="${x+w/2}" y="${y+52}" text-anchor="middle" style="font-size:10px;fill:#22303a">Decides its own</text><text x="${x+w/2}" y="${y+64}" text-anchor="middle" style="font-size:10px;fill:#22303a">priorities, data and choices</text>`;
+  for(let k=0;k<10;k++){const cx=x+18+(k%5)*32,cy=y+86+Math.floor(k/5)*16;s+=`<circle cx="${cx}" cy="${cy}" r="5.5" fill="${n[2]?mr:'#9fb1ba'}" opacity="${n[2]?.85:.7}"/>`}
+  s+=`<text x="${x+w/2}" y="${y+h-4}" text-anchor="middle" class="a" style="font-size:9.5px">${n[2]?'Units and centers':'Units and centers'}</text>`;
+  s+=`<path d="M${x+w/2} 80 V${y-2}" stroke="#55636e" stroke-width="1.3" marker-end="url(#ah2)" marker-start="url(#ah3)" fill="none"/>`;
+  s+=`<path d="M${x+w/2} ${y+h+2} V262" stroke="#55636e" stroke-width="1.3" marker-end="url(#ah2)" marker-start="url(#ah3)" fill="none"/>`;
+  if(i<3)s+=`<path d="M${x+w+2} 176 H${x+w+10}" stroke="#55636e" stroke-width="1.3" marker-end="url(#ah2)" marker-start="url(#ah3)" fill="none"/>`});
+ s+=`<rect x="4" y="264" width="702" height="66" rx="8" fill="#eaf0f3" stroke="${bl}"/><text x="355" y="282" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#22303a">Shared services from HUIT and FAS</text>`+chips(['Research storage','Secure environment','Course platforms','Identity and support'],294,34,150,12,'#fff');
+ return s+'</svg>'}
+function aiStatic(){
+ $('ai-flow').innerHTML=fig('Intake with AI drafting and a person deciding',flowSvg(),'Seven steps. AI and fixed rules prepare the work, and a person acts at three points.','<p>The AI never changes a score, a funding decision or a message on its own. The ranking in step 5 is the same arithmetic used in the table above, applied to the ratings a person confirmed.</p><p>Maroon boxes are steps a person must act on before the next one starts. Every suggestion, change and reason is logged in the request record.</p>');
+ $('ai-fed').innerHTML=fig('One Harvard, federated and not centralized',fedSvg(),'Standards and services are shared. Priorities and decisions stay with each division and unit.','<p>Social Science is the division in this sample. The other divisions are shown only to make the point that each one decides for itself inside the same guardrails.</p><p>A request moves up to a wider table only when three or more units ask for the same thing, when shared data or a security risk is involved, or when it costs over $100K.</p>');
+ const MT={a:['Automatic check','t-ok'],d:['AI drafts','t-gov'],r:['Fixed rules','t-def']},
+ rows=[['Complete the request','a','Checks required fields and asks the requester for what is missing.','Settles any dispute about what was asked.','The requester’s own words stay in the record.'],
+ ['Summarize and categorize','d','Writes a short summary and picks a program category.','Corrects the summary or the category.','The original text sits beside the summary.'],
+ ['Find shared needs','d','Flags similar requests and overlapping licenses.','Decides whether to combine requests.','Flagged at three or more units, before anything is bought.'],
+ ['Suggest ratings','d','Proposes 1 to 5 for each criterion, with evidence and a confidence level.','Confirms or changes every rating and gives a reason for any change.','Low-confidence ratings are shown first.'],
+ ['Rank and fund','r','Nothing. The ranking is arithmetic on confirmed ratings and leadership weights.','Approves the result.','Weights and the envelope are set by leadership, not by AI.'],
+ ['Route to governance','r','Flags items over $100K or shared across divisions.','Sends the item and owns the escalation.','The threshold is written in the rule set.'],
+ ['Tell the requester','d','Drafts the decision note in plain language.','Edits and sends it. The requester can ask for a person.','A named person on every message.'],
+ ['Learn and report','a','Counts changes and flags drift between AI and person ratings.','Reviews the pattern each month.','Agreement and change reasons go in the monthly report.']];
+ $('ai-modes').innerHTML=`<table><thead><tr><th>Step</th><th>What AI or rules do</th><th>What a person does</th><th>Safeguard</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td><span class="tag ${MT[r[1]][1]}">${MT[r[1]][0]}</span><br>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</tbody></table>`}
+function aiDyn(){const n=REQ.length,ncr=CR.length,per=aiRank(i=>scoreOf(REQ[i])),ai=aiRank(i=>scoreOf([0,0,RQD[i].s])),dec=x=>Object.fromEntries(x.map(r=>[r.i,r.d])),pd=dec(per),ad=dec(ai);
+ const agree=CR.map((c,j)=>REQ.reduce((a,r,i)=>a+(RQD[i].s[j]===r[2][j]?1:0),0)),tot=agree.reduce((a,b)=>a+b,0),changed=n*ncr-tot,lowc=RQD.reduce((a,d)=>a+[...d.c].filter(x=>x!=='H').length,0),shared=REQ.filter(r=>r[1].split(',').length>=3||r[1]==='All').length;
+ const dcount=CR.map((c,j)=>n-agree[j]),dmax=Math.max(...dcount),dn=CR.filter((c,j)=>dcount[j]===dmax).map(c=>c[0].toLowerCase()),mostDiff=dmax?`The AI differed most on ${dn.length>1?dn.slice(0,-1).join(', ')+' and '+dn[dn.length-1]:dn[0]}.`:'The AI matched on every criterion.';const diff=per.filter(r=>pd[r.i]!==ad[r.i]),moved=per.filter(r=>r.k!==ai.find(x=>x.i===r.i).k).length;
+ $('ai-kpi').innerHTML=[['Ratings a person changed',`${changed} of ${n*ncr}`,'AI-suggested ratings edited by the partner'],['Agreement',`${Math.round(tot/(n*ncr)*100)}%`,'Proposed level to leave shadow mode is 85%'],['Ratings to review first',`${lowc}`,'Medium or low AI confidence'],['Decisions that would differ',`${diff.length}`,'If AI ratings were used without review']].map(k=>`<div class="tile kpi"><span class="lab">${k[0]}</span><strong>${k[1]}</strong><span class="source" style="margin:0">${k[2]}</span></div>`).join('');
+ $('ai-agree').innerHTML=fig('Agreement by criterion',hbars(CR.map((c,j)=>[c[0],Math.round(agree[j]/n*100)]),{max:100,unit:'%'}),`${tot} of ${n*ncr} ratings matched. ${mostDiff}`,'<p>Each bar is the share of the ten requests where the AI-suggested rating matched the rating the partner confirmed. The partner reads the evidence and the requester’s note. The AI reads the form.</p>');
+ const nm=i=>RQD[i].ab,rh=19,y0=34,H=y0+n*rh+8,col={Funded:'#416b7d',Deferred:'#d8c39b','Governance review':'#b9c9d0'};let sv=`<svg viewBox="0 0 440 ${H}" role="img" aria-label="Rank by person-confirmed ratings against rank by AI-suggested ratings. ${moved} of ${n} requests change rank and ${diff.length} change funding decision."><text x="160" y="14" text-anchor="end" class="l" style="font-weight:700">Person-confirmed</text><text x="290" y="14" class="l" style="font-weight:700">AI-suggested, unreviewed</text>`;
+ per.forEach(r=>{const a=ai.find(x=>x.i===r.i),yl=y0+(r.k-1)*rh,yr=y0+(a.k-1)*rh,mv=r.k!==a.k,dch=pd[r.i]!==ad[r.i];
+  sv+=`<line x1="172" y1="${yl}" x2="278" y2="${yr}" stroke="${mv?'#751426':'#9fb1ba'}" stroke-width="${mv?2:1.2}"/><rect x="164" y="${yl-5}" width="9" height="10" rx="2" fill="${col[pd[r.i]]}"><title>${nm(r.i)}: ${pd[r.i]}</title></rect><rect x="277" y="${yr-5}" width="9" height="10" rx="2" fill="${col[ad[r.i]]}" ${dch?'stroke="#751426" stroke-width="2"':''}><title>${nm(r.i)}: ${ad[r.i]}</title></rect><text x="158" y="${yl+4}" text-anchor="end" class="a" style="font-size:10.5px">${r.k} ${nm(r.i)}</text><text x="292" y="${yr+4}" class="a" style="font-size:10.5px">${a.k} ${nm(r.i)}</text>`});
+ sv+=`<text x="4" y="${H-1}" class="a" style="font-size:9.5px">Blue funded · tan deferred · grey governance · outline = decision changed</text></svg>`;
+ $('ai-rank').innerHTML=fig('Rank with and without the person',sv,`${moved} of ${n} requests change rank and ${diff.length} change decision.`,'<p>This is why a person confirms every rating. The AI ratings differ from the confirmed ones on only a few criteria, but in a ranked list a small change can move a request across the funding line.</p>');
+ $('ai-note').innerHTML=diff.length?`<p class="lab">What the person caught</p><p>${diff.map(r=>`<b>${r.n}</b> would be <b>${ad[r.i].toLowerCase()}</b> instead of <b>${pd[r.i].toLowerCase()}</b>`).join('. ')}. These differences come from ratings the partner changed after reading the requester’s note, which is the case for keeping a person in the loop.</p>`:`<p class="lab">What the person caught</p><p>With the current weights and envelope, the AI ratings alone would fund and defer the same requests, but ${moved} of ${n} requests would change rank. Try a smaller envelope or different weights above to see where the line moves.</p>`;
+ if($('rqDlg')&&$('rqDlg').open)rqShow(RQCUR)}
 /* ---------- roadmap ---------- */
 let CAP=[1050,1050,1050,1050];const DEM=[['Q1',1180],['Q2',980],['Q3',1120],['Q4',860]];
 const ROAD=[['Survey platform consolidation',0,1,'ok'],['Course site templates',0,2,'ok'],['Qualitative licenses',1,1,'ok'],['Graduate workstation pool',1,2,'risk'],['Research storage expansion',2,2,'risk'],['Secure enclave (governance)',2,2,'late'],['Lab computer refresh',3,1,'ok']];
@@ -840,7 +1016,7 @@ document.addEventListener('change',e=>{if(['xtype','xjust','xsec'].includes(e.ta
 /* nav highlight */
 
 /* ---------- sub-index and full index ---------- */
-const IDX=[['intake','Intake',[['Scoring weights and envelope','wctl'],['Ranked requests','sub-rank'],['Funded cost against the envelope','ifig'],['Rule set','sub-rules']]],
+const IDX=[['intake','Intake',[['Scoring weights and envelope','wctl'],['Ranked requests','sub-rank'],['Funded cost against the envelope','ifig'],['Rule set','sub-rules'],['AI automation with a person deciding','intake-ai'],['One Harvard, federated','intake-fed'],['Rollout and guardrails','ai-roll'],['Check the AI against the person','ai-shadow']]],
 ['reports','Reports',[['Weekly escalation brief',"go('reports');setReport(0)"],['Monthly intake report',"go('reports');setReport(1)"],['Quarterly roadmap review',"go('reports');setReport(2)"],['Annual IT investment report',"go('reports');setReport(3)"]]],
 ['roadmap','Roadmap',[['Capacity by quarter','cctl'],['Demand vs HUIT capacity','cfig'],['FY27 roadmap','gfig'],['Critical path','cp-fig']]],
 ['initiatives','Initiatives',[['Four gates','in-gates'],['Programs and outcomes','in-prog'],['Health by initiative','in-table'],['Evidence gates','in-evid'],['Change-control check','in-chg']]],
@@ -864,7 +1040,7 @@ buildNav();
 const secs=['intake','reports','roadmap','initiatives','whatif','investments','forecast','escalations','enterprise','lifecycle','plan','raci','coverage','sources'];
 function spy(){const y=64+innerHeight*.3;let cur=null;secs.forEach(id=>{const el=$(id);if(el&&el.getBoundingClientRect().top<=y)cur=id});document.querySelectorAll('nav .ni>button').forEach(b=>b.setAttribute('aria-current',String(cur&&b.getAttribute('onclick')===`go('${cur}')`)))}
 addEventListener('scroll',spy,{passive:true});
-renderTabs();renderReport();intakeControls();renderIntake();renderRoadmap();renderInvest();renderTriage();exceptionCheck();renderLifecycle();renderShared();renderCoverage();wiRender();renderInit();renderForecast();cpRender();evRender();raciRender();sdRender();spy();
+renderTabs();renderReport();intakeControls();renderIntake();renderRoadmap();renderInvest();renderTriage();exceptionCheck();renderLifecycle();renderShared();renderCoverage();wiRender();renderInit();renderForecast();cpRender();evRender();raciRender();sdRender();aiStatic();aiDyn();spy();
 function goHash(){const id=decodeURIComponent(location.hash.slice(1));if(id&&$(id))go(id)}
 addEventListener('load',()=>setTimeout(goHash,60));addEventListener('hashchange',goHash);
 </script>
